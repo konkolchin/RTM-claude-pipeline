@@ -1,7 +1,7 @@
 {
   "block": "reference_freeze",
   "class": "none",
-  "code_sha": "7b885822de329d814c3073031bd11cd5185a3959",
+  "code_sha": "unknown",
   "gate": "reference_freeze",
   "host_fingerprint": {
     "interpreter": {
@@ -26,14 +26,27 @@
       "layers": "sha256:5148d556d092f816e5da76fe668c982524fe0824c9c1b3fb016471f1ceb08629",
       "name": "sha256:eaaebe57210fa079a794841f1b02adae074755ffdb251f99176c62d04d5e03f1",
       "schema_version": "sha256:09b63aacb6169b53db262160ae18929814a479ebac9e6725e459a33b1db0da23",
-      "selftest": "sha256:e0514e0ab1751e28ecdd5f8a2c4bf690fa662d0fcc2f1df62f7038aa9e904334",
+      "selftest": "sha256:2e2cc86267acdd71c66863ac65f9ad9293902f1b27cda122a75409a7037d9684",
       "targets": "sha256:a106a31484bfd28e2728d779c0e94d0b1f7ed6888e7cd5fb10add5b867018048",
       "test_surface": "sha256:65fa4d13b8f4fc8cc3b25186d2e30518f2ffbe41a72ddecaeac24216fefdeb1c"
     },
-    "recipe_hash_at_freeze": "74e7f3f2535fc08c5834eab047df9f62c53c6df51f345ee748432eb3fc0c64e9",
-    "refs_commit": "9f312b37e0fc0fef04bde6ffda53d96e7904d809",
+    "recipe_hash_at_freeze": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+    "refs_commit": "d7604e4c016b04fe4be3ebd6bce13c7be6e8576a",
     "scope_hash": "sha256:64b9e848658dd0a4744cd778fc10d18cd366c47880d07d6ecc89c7ac4a884438",
     "sums_sha256": "b6d08cb0c004fdb4464c6fda0265fc2d10f7da29625bd82966bb44a84232d98f",
+    "supersedes": {
+      "artifact_commit": "d2a7ab32d4204b60623eea55cf55fc48f2ed24a7",
+      "decision": {
+        "answer": "refreeze 9f312b37e0fc0fef04bde6ffda53d96e7904d809 sha256:b6d08cb0c004fdb4464c6fda0265fc2d10f7da29625bd82966bb44a84232d98f",
+        "at": "2026-12-19T20:17:17+00:00",
+        "decided_by": "kkolchin4",
+        "question": "refreeze_reference",
+        "rationale": "habit"
+      },
+      "generation": 2,
+      "refs_commit": "9f312b37e0fc0fef04bde6ffda53d96e7904d809",
+      "sums_sha256": "b6d08cb0c004fdb4464c6fda0265fc2d10f7da29625bd82966bb44a84232d98f"
+    },
     "target_profiles_hash": {
       "gfx1100": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5"
     },
@@ -43,9 +56,9 @@
     }
   },
   "pins_hash": "sha256:a99e7363cfaa74f4380cfe1bba6bd959205d22a467900eb457fbb4c72b347932",
-  "recipe_hash": "74e7f3f2535fc08c5834eab047df9f62c53c6df51f345ee748432eb3fc0c64e9",
+  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "common",
-  "timestamp": "2026-12-19T16:27:19+00:00"
+  "timestamp": "2026-12-19T20:17:20+00:00"
 }
