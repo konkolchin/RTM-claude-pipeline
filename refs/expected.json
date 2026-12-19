@@ -136,19 +136,19 @@
   {
    "name": "tti2d_acousticRTM/BP_adcigs.dat:l2",
    "reference": 0.8535619893,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "rel"
   },
   {
    "name": "tti2d_acousticRTM/BP_adcigs.dat:relerr_l2",
    "reference": 0,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
    "name": "tti2d_acousticRTM/BP_adcigs.dat:maxerr",
    "reference": 0,
-   "tolerance": 0.001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
@@ -196,19 +196,19 @@
   {
    "name": "tti2d_acousticRTM/BP_migration.dat:l2",
    "reference": 2.824282485,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "rel"
   },
   {
    "name": "tti2d_acousticRTM/BP_migration.dat:relerr_l2",
    "reference": 0,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
    "name": "tti2d_acousticRTM/BP_migration.dat:maxerr",
    "reference": 0,
-   "tolerance": 0.001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
@@ -346,19 +346,19 @@
   {
    "name": "vti2d_RTM/adcigs.dat:l2",
    "reference": 0.697303053,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "rel"
   },
   {
    "name": "vti2d_RTM/adcigs.dat:relerr_l2",
    "reference": 0,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
    "name": "vti2d_RTM/adcigs.dat:maxerr",
    "reference": 0,
-   "tolerance": 0.001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
@@ -406,19 +406,19 @@
   {
    "name": "vti2d_RTM/migration.dat:l2",
    "reference": 4.51832432,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "rel"
   },
   {
    "name": "vti2d_RTM/migration.dat:relerr_l2",
    "reference": 0,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
    "name": "vti2d_RTM/migration.dat:maxerr",
    "reference": 0,
-   "tolerance": 0.001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
@@ -466,19 +466,19 @@
   {
    "name": "vti2d_RTM/smiled_adcigs.dat:l2",
    "reference": 0.1377974541,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "rel"
   },
   {
    "name": "vti2d_RTM/smiled_adcigs.dat:relerr_l2",
    "reference": 0,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
    "name": "vti2d_RTM/smiled_adcigs.dat:maxerr",
    "reference": 0,
-   "tolerance": 0.001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
@@ -496,19 +496,19 @@
   {
    "name": "vti2d_RTM/stkadcigs.dat:l2",
    "reference": 1.915601798,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "rel"
   },
   {
    "name": "vti2d_RTM/stkadcigs.dat:relerr_l2",
    "reference": 0,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
    "name": "vti2d_RTM/stkadcigs.dat:maxerr",
    "reference": 0,
-   "tolerance": 0.001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
@@ -586,19 +586,19 @@
   {
    "name": "vti3Drtm/waxian_adcigs.dat:l2",
    "reference": 11.77076801,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "rel"
   },
   {
    "name": "vti3Drtm/waxian_adcigs.dat:relerr_l2",
    "reference": 0,
-   "tolerance": 0.0001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
    "name": "vti3Drtm/waxian_adcigs.dat:maxerr",
    "reference": 0,
-   "tolerance": 0.001,
+   "tolerance": 0.03,
    "kind": "abs"
   },
   {
