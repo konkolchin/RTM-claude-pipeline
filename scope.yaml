@@ -56,7 +56,7 @@ answered:
   "machine.containers": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was probe: docker --version (29.1.3; user in group docker); podman absent)"
   "machine.own_local_card": "probe: core.own_card: no card read, the host is not the project's alone"
   "verification.mode": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
-  "git.agent_may": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
+  "git.agent_may": "person: kkolchin4, in chat: \"yes, push to git.remote\""
   "done.recipients": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
   "machine.sudo": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
   "optimization.level": "person: accepted proposal (\"yes\")"
@@ -127,7 +127,7 @@ machine:
                           # No gate reads it: the claim itself (core.own_card) stops the series
 git:
   remote: "https://github.com/konkolchin/RTM-claude-pipeline" # where the project repository lives
-  agent_may: ["commit"]   # list of what the agent may do in git
+  agent_may: ["commit", "push"] # list of what the agent may do in git
 done:
   definition: "verdict 0 reproduced on the Instinct target" # what counts as done
   recipients: ["kkolchin4"] # list of who receives what
