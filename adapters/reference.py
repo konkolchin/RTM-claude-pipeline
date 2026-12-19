@@ -207,7 +207,9 @@ def do_run(tree: Path, out: Path, target: str) -> int:
             return 2
         env["ROCR_VISIBLE_DEVICES"] = uuid
     rocprof = shutil.which("rocprofv3") or "/opt/rocm/bin/rocprofv3"
-    measured, failures, summary = [], [], {"target": target, "arch": arch, "mask": env or "inherited",
+    # the mask the cases run under, named: set here, or the UUID the core's gate already set
+    mask = {"ROCR_VISIBLE_DEVICES": env.get("ROCR_VISIBLE_DEVICES") or os.environ["ROCR_VISIBLE_DEVICES"]}
+    measured, failures, summary = [], [], {"target": target, "arch": arch, "mask": mask,
                                            "bindir": str(bindir), "cases": {}}
     for cid, frozen in table["cases"].items():
         case = rc.CASE_BY_ID[cid]
