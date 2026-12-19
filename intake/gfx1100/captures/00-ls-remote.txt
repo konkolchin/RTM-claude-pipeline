@@ -1,0 +1,10 @@
+# command: git ls-remote https://github.com/Rtoax/2D3D-TI-FD-RTM-cuda
+# cwd: /home/amd/enablement/rtm-amd-enablement
+# date_utc: 2026-12-19T11:01:21Z
+# host: amd-rx7900xtx
+# ----
+8ff789ca8fb5acc08a672561722488077b50ae8a	HEAD
+8ff789ca8fb5acc08a672561722488077b50ae8a	refs/heads/master
+182c6ca503c9fa52513ab12702be5ba06fd4546d	refs/pull/6/head
+bbe99090f6560ddbc8a352971edb90c156fadcb8	refs/pull/6/merge
+# exit_code: 0

@@ -1,0 +1,10 @@
+# command: ls -la vti2d_FD_RTM tti2d_acousticFD vti3Dfd 2>&1; ./vti2d_FD_RTM
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/rtm
+# date_utc: 2026-12-19T11:01:28Z
+# host: amd-rx7900xtx
+# ----
+ls: cannot access 'vti2d_FD_RTM': No such file or directory
+ls: cannot access 'tti2d_acousticFD': No such file or directory
+ls: cannot access 'vti3Dfd': No such file or directory
+bash: line 1: ./vti2d_FD_RTM: No such file or directory
+# exit_code: 127

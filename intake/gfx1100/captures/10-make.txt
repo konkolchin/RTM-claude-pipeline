@@ -1,0 +1,9 @@
+# command: make
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/rtm
+# date_utc: 2026-12-19T11:01:28Z
+# host: amd-rx7900xtx
+# ----
+/usr/local/cuda-12.9/bin/nvcc -c -o Toa_gpu_2dtti_fd_1orderfunction.o Toa_gpu_2dtti_fd_1orderfunction.cu -Wno-deprecated-gpu-targets
+make: /usr/local/cuda-12.9/bin/nvcc: No such file or directory
+make: *** [Makefile:23: Toa_gpu_2dtti_fd_1orderfunction.o] Error 127
+# exit_code: 2

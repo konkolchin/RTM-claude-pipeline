@@ -1,0 +1,7 @@
+# command: git status --porcelain; echo '(end of status)'
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/rtm
+# date_utc: 2026-12-19T11:01:28Z
+# host: amd-rx7900xtx
+# ----
+(end of status)
+# exit_code: 0

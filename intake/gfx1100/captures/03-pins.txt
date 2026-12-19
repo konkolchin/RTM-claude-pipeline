@@ -1,0 +1,7 @@
+# command: python3.10 -I .core/bin/aec core.pins pins.yaml
+# cwd: /home/amd/enablement/rtm-amd-enablement
+# date_utc: 2026-12-19T11:01:22Z
+# host: amd-rx7900xtx
+# ----
+validate-pins: OK -- /home/amd/enablement/rtm-amd-enablement/pins.yaml fully pinned
+# exit_code: 0

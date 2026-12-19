@@ -1,0 +1,9 @@
+# command: command -v nvcc || echo 'nvcc: not on PATH'; ls -d /usr/local/cuda* 2>&1; dpkg -l | grep -iE 'cuda-toolkit|nvidia-cuda' || echo 'no CUDA toolkit package installed'
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/rtm
+# date_utc: 2026-12-19T11:01:28Z
+# host: amd-rx7900xtx
+# ----
+nvcc: not on PATH
+ls: cannot access '/usr/local/cuda*': No such file or directory
+no CUDA toolkit package installed
+# exit_code: 0

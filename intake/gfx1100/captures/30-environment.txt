@@ -1,0 +1,18 @@
+# command: uname -srm; grep PRETTY_NAME /etc/os-release; cat /opt/rocm/.info/version; /opt/rocm/bin/hipcc --version | head -3; python3.10 --version; g++ --version | head -1; lspci -nn | grep -iE 'vga|display'; cat /sys/class/kfd/kfd/topology/nodes/1/properties | grep -E 'gfx_target_version|simd_count'
+# cwd: /home/amd/enablement/rtm-amd-enablement
+# date_utc: 2026-12-19T11:03:57Z
+# host: amd-rx7900xtx
+# ----
+Linux 6.8.0-138-generic x86_64
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+7.0.2
+HIP version: 7.0.51831-7c9236b16
+AMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.0.2 25385 0dda3adf56766e0aac0d03173ced3759e1ffecbc)
+Target: x86_64-unknown-linux-gnu
+Python 3.10.12
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 31 [Radeon RX 7900 XT/7900 XTX/7900 GRE/7900M] [1002:744c] (rev c8)
+10:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Raphael [1002:164e] (rev c3)
+simd_count 192
+gfx_target_version 110000
+# exit_code: 0

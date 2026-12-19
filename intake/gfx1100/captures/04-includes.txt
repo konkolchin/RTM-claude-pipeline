@@ -1,0 +1,44 @@
+# command: grep -nE '#include|cufft|cublas|curand|cusparse|thrust::' *.cu; grep -niE 'hip|opencl|sycl|rocm|amd|docker|container' README.md Makefile; echo '(end of grep)'
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/rtm
+# date_utc: 2026-12-19T11:01:22Z
+# host: amd-rx7900xtx
+# ----
+Toa_gpu_2dtti_fd_1orderfunction.cu:22:#include <stdio.h>
+Toa_gpu_2dtti_fd_1orderfunction.cu:23:#include <malloc.h>
+Toa_gpu_2dtti_fd_1orderfunction.cu:24:#include <math.h>
+Toa_gpu_2dtti_fd_1orderfunction.cu:25:#include <stdlib.h>
+Toa_gpu_2dtti_fd_1orderfunction.cu:26:#include <string.h>
+Toa_gpu_2dtti_fd_1orderfunction.cu:27:#include <cuda_runtime.h>
+Toa_gpu_2dtti_fd_elastic.cu:10:#include <stdio.h>
+Toa_gpu_2dtti_fd_elastic.cu:11:#include <malloc.h>
+Toa_gpu_2dtti_fd_elastic.cu:12:#include <math.h>
+Toa_gpu_2dtti_fd_elastic.cu:13:#include <stdlib.h>
+Toa_gpu_2dtti_fd_elastic.cu:14:#include <string.h>
+Toa_gpu_2dtti_fd_elastic.cu:15:#include <cuda_runtime.h>
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:22:#include <stdio.h>
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:23:#include <malloc.h>
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:24:#include <math.h>
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:25:#include <stdlib.h>
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:26:#include <string.h>
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:27:#include <cuda_runtime.h>
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:28:#include <stdio.h>
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:29:#include <malloc.h>
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:30:#include <math.h>
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:31:#include <stdlib.h>
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:32:#include <string.h>
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:33:#include <assert.h>
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:34:#include <cuda_runtime.h>
+Toa_gpu_3dvti_fd_1orderfunciton.cu:24:#include <stdio.h>
+Toa_gpu_3dvti_fd_1orderfunciton.cu:25:#include <malloc.h>
+Toa_gpu_3dvti_fd_1orderfunciton.cu:26:#include <math.h>
+Toa_gpu_3dvti_fd_1orderfunciton.cu:27:#include <stdlib.h>
+Toa_gpu_3dvti_fd_1orderfunciton.cu:28:#include <string.h>
+Toa_gpu_3dvti_fd_1orderfunciton.cu:29:#include <cuda_runtime.h>
+Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu:24:#include <stdio.h>
+Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu:25:#include <malloc.h>
+Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu:26:#include <math.h>
+Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu:27:#include <stdlib.h>
+Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu:28:#include <string.h>
+Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu:29:#include <cuda_runtime.h>
+(end of grep)
+# exit_code: 0

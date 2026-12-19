@@ -1,0 +1,16 @@
+{
+  "target": "gfx1100",
+  "decision": "barrier",
+  "f1_status": "PASS",
+  "observed_barrier": "The only published build is the Makefile, which hardcodes /usr/local/cuda-12.9/bin/nvcc and compiles CUDA-only sources (cuda_runtime.h, <<<>>> launches); there is no HIP, OpenCL or SYCL backend, so nothing builds or runs on ROCm. Translated to HIP, the sources compile for gfx1100 except one file, whose string-literal/macro concatenation (\"...\"ANSI_RESET) clang rejects as an error where GCC only warns.",
+  "conditions": {
+    "installed": false,
+    "completed": false,
+    "gpu_kernels_executed": false,
+    "correct": false
+  },
+  "reasons": [
+    "false: installed, completed, gpu_kernels_executed, correct",
+    "barrier: The only published build is the Makefile, which hardcodes /usr/local/cuda-12.9/bin/nvcc and compiles CUDA-only sources (cuda_runtime.h, <<<>>> launches); there is no HIP, OpenCL or SYCL backend, so nothing builds or runs on ROCm. Translated to HIP, the sources compile for gfx1100 except one file, whose string-literal/macro concatenation (\"...\"ANSI_RESET) clang rejects as an error where GCC only warns."
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "target": "gfx1100",
+  "scenario": "The six upstream FD/RTM programs (tti2d_acousticFD, tti2d_elasticFD, tti2d_acousticRTM, vti2d_FD_RTM, vti3Dfd, vti3Drtm) running their CUDA-runtime kernels on the AMD GPU through HIP on ROCm 7.0.2 (explicit GPU backend: the only backend the code has is the GPU one; there is no CPU path)",
+  "source_revision": "8ff789ca8fb5acc08a672561722488077b50ae8a",
+  "environment": {
+    "gpu": "AMD Radeon RX 7900 series (Navi 31, gfx1100), KFD node 1, simd_count 192",
+    "os": "Ubuntu 22.04.5 LTS",
+    "kernel": "Linux 6.8.0-138-generic",
+    "rocm": "7.0.2",
+    "hipcc": "HIP 7.0.51831-7c9236b16, AMD clang 20.0.0git roc-7.0.2",
+    "gxx": "11.4.0",
+    "python": "3.10.12",
+    "packages": "none: the library has no package dependencies (CUDA runtime only)",
+    "capture": "intake/gfx1100/captures/30-environment.txt"
+  },
+  "install_commands": [
+    {
+      "command": "make",
+      "exit_code": 2,
+      "capture": "intake/gfx1100/captures/10-make.txt",
+      "sha256": "6603b4f8e612abed4d85284678710b67d2ec36e031081b30fb85d914710ddfa3"
+    },
+    {
+      "command": "command -v nvcc; ls -d /usr/local/cuda*; dpkg -l | grep cuda",
+      "exit_code": 0,
+      "capture": "intake/gfx1100/captures/11-nvcc-absent.txt",
+      "sha256": "0ede6e909fdea42a1b30e93eafa41e03051534a470021934c5b2c55252eb8327"
+    }
+  ],
+  "run_command": [
+    {
+      "command": "./vti2d_FD_RTM (after the failed build)",
+      "exit_code": 127,
+      "capture": "intake/gfx1100/captures/12-run.txt",
+      "sha256": "df8ded1a244029f6132eb416dec8334c24ce0e9859dff1c756f7902883be7345"
+    }
+  ],
+  "gpu_provenance": [],
+  "correctness_result": [],
+  "evidence_artifacts": [
+    "intake/gfx1100/captures/00-ls-remote.txt",
+    "intake/gfx1100/captures/01-releases.txt",
+    "intake/gfx1100/captures/02-checkout.txt",
+    "intake/gfx1100/captures/03-pins.txt",
+    "intake/gfx1100/captures/13-status.txt",
+    "intake/gfx1100/captures/20-hipify.txt",
+    "intake/gfx1100/captures/30-environment.txt",
+    "intake/LICENSE"
+  ],
+  "installed": false,
+  "completed": false,
+  "gpu_kernels_executed": false,
+  "correct": false,
+  "observed_barrier": "The only published build is the Makefile, which hardcodes /usr/local/cuda-12.9/bin/nvcc and compiles CUDA-only sources (cuda_runtime.h, <<<>>> launches); there is no HIP, OpenCL or SYCL backend, so nothing builds or runs on ROCm. Translated to HIP, the sources compile for gfx1100 except one file, whose string-literal/macro concatenation (\"...\"ANSI_RESET) clang rejects as an error where GCC only warns.",
+  "barrier_evidence": [
+    {
+      "command": "make",
+      "exit_code": 2,
+      "capture": "intake/gfx1100/captures/10-make.txt",
+      "sha256": "6603b4f8e612abed4d85284678710b67d2ec36e031081b30fb85d914710ddfa3"
+    },
+    {
+      "command": "command -v nvcc; ls -d /usr/local/cuda*; dpkg -l | grep cuda",
+      "exit_code": 0,
+      "capture": "intake/gfx1100/captures/11-nvcc-absent.txt",
+      "sha256": "0ede6e909fdea42a1b30e93eafa41e03051534a470021934c5b2c55252eb8327"
+    },
+    {
+      "command": "grep includes / CUDA libraries / HIP|OpenCL|SYCL|container mentions in *.cu README.md Makefile",
+      "exit_code": 0,
+      "capture": "intake/gfx1100/captures/04-includes.txt",
+      "sha256": "6d3a0f5940d71fc79d2b033ed0997462764c80ab0a2fd7ca2963ef80815a78ab"
+    },
+    {
+      "command": "hipify-perl each .cu into work/intake/hipify-check; hipcc --offload-arch=gfx1100 -c each",
+      "exit_code": 1,
+      "capture": "intake/gfx1100/captures/21-hipcc-compile.txt",
+      "sha256": "382552a1ff6c4e6fe6e429be98f862e138e0793702da3eb0a94b4006d3dac810"
+    },
+    {
+      "command": "hipcc --offload-arch=gfx1100 -Wno-reserved-user-defined-literal -c Toa_gpu2DvtiFdRtmAdcigsLaplace.hip.cpp",
+      "exit_code": 0,
+      "capture": "intake/gfx1100/captures/22-hipcc-literal-flag.txt",
+      "sha256": "d1d364488f47ae3a8455354318edc3f94a94f9cc4b2112258f3e393ab96efe47"
+    }
+  ],
+  "barrier_specific_to_amd": {
+    "value": true,
+    "reason": "On a CUDA host the documented route (nvcc, with GCC as host compiler) builds these sources: GCC accepts the one construct clang rejects (warning only, exit 0), and the hipified sources compile for gfx1100 once that strictness is relaxed, so the code is buildable and the obstacle is that it is written for CUDA only and needs translation to HIP plus one clang-strictness fix",
+    "evidence": [
+      {
+        "command": "hipify-perl each .cu into work/intake/hipify-check; hipcc --offload-arch=gfx1100 -c each",
+        "exit_code": 1,
+        "capture": "intake/gfx1100/captures/21-hipcc-compile.txt",
+        "sha256": "382552a1ff6c4e6fe6e429be98f862e138e0793702da3eb0a94b4006d3dac810"
+      },
+      {
+        "command": "hipcc --offload-arch=gfx1100 -Wno-reserved-user-defined-literal -c Toa_gpu2DvtiFdRtmAdcigsLaplace.hip.cpp",
+        "exit_code": 0,
+        "capture": "intake/gfx1100/captures/22-hipcc-literal-flag.txt",
+        "sha256": "d1d364488f47ae3a8455354318edc3f94a94f9cc4b2112258f3e393ab96efe47"
+      },
+      {
+        "command": "g++ -std=c++17 -c literal_repro.cpp",
+        "exit_code": 0,
+        "capture": "intake/gfx1100/captures/23-gxx-literal.txt",
+        "sha256": "7bda2fb5000289cb839420f3cd8aaf003366e4e0c3142364bf543a266d74838b"
+      }
+    ]
+  },
+  "third_party_routes": [],
+  "alternatives_checked": [
+    {
+      "kind": "documented_gpu_extra",
+      "route": "make (the only documented build: nvcc from CUDA 12.9)",
+      "status": "checked",
+      "outcome": "fails: nvcc not present on the AMD host; no other GPU option is documented",
+      "evidence": [
+        {
+          "command": "make",
+          "exit_code": 2,
+          "capture": "intake/gfx1100/captures/10-make.txt",
+          "sha256": "6603b4f8e612abed4d85284678710b67d2ec36e031081b30fb85d914710ddfa3"
+        },
+        {
+          "command": "command -v nvcc; ls -d /usr/local/cuda*; dpkg -l | grep cuda",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/11-nvcc-absent.txt",
+          "sha256": "0ede6e909fdea42a1b30e93eafa41e03051534a470021934c5b2c55252eb8327"
+        }
+      ]
+    },
+    {
+      "kind": "vendor_package",
+      "route": "AMD package of a CUDA library dependency (e.g. rocFFT/hipBLAS)",
+      "status": "not_applicable",
+      "outcome": "the code uses no CUDA library, only the CUDA runtime; there is no dependency for AMD to package, and AMD publishes no package of this program",
+      "evidence": [
+        {
+          "command": "grep includes / CUDA libraries / HIP|OpenCL|SYCL|container mentions in *.cu README.md Makefile",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/04-includes.txt",
+          "sha256": "6d3a0f5940d71fc79d2b033ed0997462764c80ab0a2fd7ca2963ef80815a78ab"
+        }
+      ]
+    },
+    {
+      "kind": "vendor_container",
+      "route": "AMD ROCm container image",
+      "status": "not_applicable",
+      "outcome": "a ROCm container ships HIP, not nvcc or the CUDA runtime this Makefile requires; it would fail the same build as this host",
+      "evidence": [
+        {
+          "command": "grep includes / CUDA libraries / HIP|OpenCL|SYCL|container mentions in *.cu README.md Makefile",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/04-includes.txt",
+          "sha256": "6d3a0f5940d71fc79d2b033ed0997462764c80ab0a2fd7ca2963ef80815a78ab"
+        },
+        {
+          "command": "make",
+          "exit_code": 2,
+          "capture": "intake/gfx1100/captures/10-make.txt",
+          "sha256": "6603b4f8e612abed4d85284678710b67d2ec36e031081b30fb85d914710ddfa3"
+        }
+      ]
+    },
+    {
+      "kind": "portable_layer",
+      "route": "a portable backend the project supports (HIP, OpenCL, SYCL, Kokkos)",
+      "status": "not_applicable",
+      "outcome": "the project supports none: CUDA only",
+      "evidence": [
+        {
+          "command": "grep includes / CUDA libraries / HIP|OpenCL|SYCL|container mentions in *.cu README.md Makefile",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/04-includes.txt",
+          "sha256": "6d3a0f5940d71fc79d2b033ed0997462764c80ab0a2fd7ca2963ef80815a78ab"
+        }
+      ]
+    }
+  ],
+  "skipped_tests": []
+}

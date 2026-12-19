@@ -10,10 +10,10 @@ schema_version: project.v1
 name: rtm
 components:
   - name: rtm
-    source: ~        # fill: the upstream git URL
-    sha: ~           # fill: the pinned upstream commit, 40 hex, in quotes ("...")
+    source: https://github.com/Rtoax/2D3D-TI-FD-RTM-cuda
+    sha: "8ff789ca8fb5acc08a672561722488077b50ae8a"
     patches: patches/rtm
-targets: [~]       # fill: target ids, each with a profile in the core's amd/targets/
+targets: [gfx1100]
 adapters:
   test_runner: [python3.10, adapters/test_runner.py]
   reference:   [python3.10, adapters/reference.py]

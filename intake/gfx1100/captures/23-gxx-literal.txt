@@ -1,0 +1,14 @@
+# command: cat literal_repro.cpp; g++ --version | head -1; g++ -std=c++17 -c -o /dev/null literal_repro.cpp; echo "g++ exit $?"
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/hipify-check
+# date_utc: 2026-12-19T11:03:50Z
+# host: amd-rx7900xtx
+# ----
+#define R "x"
+#include <cstdio>
+int main(){printf("a"R "\n");}
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+literal_repro.cpp:3:19: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]
+    3 | int main(){printf("a"R "\n");}
+      |                   ^
+g++ exit 0
+# exit_code: 0

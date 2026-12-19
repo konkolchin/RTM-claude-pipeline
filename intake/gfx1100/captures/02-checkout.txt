@@ -1,0 +1,22 @@
+# command: git checkout -q 8ff789ca8fb5acc08a672561722488077b50ae8a && git rev-parse HEAD && git ls-tree -r --name-only HEAD
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/rtm
+# date_utc: 2026-12-19T11:01:22Z
+# host: amd-rx7900xtx
+# ----
+8ff789ca8fb5acc08a672561722488077b50ae8a
+.gitignore
+LICENSE
+Makefile
+Procedure.svg
+README.md
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
+Toa_gpu_2dtti_fd_1orderfunction.cu
+Toa_gpu_2dtti_fd_elastic.cu
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
+Toa_gpu_3dvti_fd_1orderfunciton.cu
+Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+fwi.png
+migration.png
+poyntingvector.png
+waveequation.png
+# exit_code: 0

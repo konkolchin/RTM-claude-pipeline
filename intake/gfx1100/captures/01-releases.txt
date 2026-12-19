@@ -1,0 +1,8 @@
+# command: gh api repos/Rtoax/2D3D-TI-FD-RTM-cuda/releases --jq 'length' ; gh api repos/Rtoax/2D3D-TI-FD-RTM-cuda/tags --jq 'length'
+# cwd: /home/amd/enablement/rtm-amd-enablement
+# date_utc: 2026-12-19T11:01:21Z
+# host: amd-rx7900xtx
+# ----
+0
+0
+# exit_code: 0

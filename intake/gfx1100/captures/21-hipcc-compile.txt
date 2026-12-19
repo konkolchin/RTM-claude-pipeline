@@ -1,0 +1,16 @@
+# command: rc=0; for f in *.hip.cpp; do /opt/rocm/bin/hipcc --offload-arch=gfx1100 -c -o ${f%.hip.cpp}.o $f 2>&1 | grep -E 'error|warning: .*(undefined|implicit)' | head -20; r=${PIPESTATUS[0]}; echo "$f: hipcc -c exit $r"; [ $r -ne 0 ] && rc=1; done; exit $rc
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/hipify-check
+# date_utc: 2026-12-19T11:03:30Z
+# host: amd-rx7900xtx
+# ----
+Toa_gpu_2dtti_fd_1orderfunction.hip.cpp: hipcc -c exit 0
+Toa_gpu_2dtti_fd_elastic.hip.cpp: hipcc -c exit 0
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.hip.cpp: hipcc -c exit 0
+Toa_gpu2DvtiFdRtmAdcigsLaplace.hip.cpp:53:43: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+Toa_gpu2DvtiFdRtmAdcigsLaplace.hip.cpp:59:41: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+Toa_gpu2DvtiFdRtmAdcigsLaplace.hip.cpp:65:42: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+208 warnings and 3 errors generated when compiling for gfx1100.
+Toa_gpu2DvtiFdRtmAdcigsLaplace.hip.cpp: hipcc -c exit 1
+Toa_gpu_3dvti_fd_1orderfunciton.hip.cpp: hipcc -c exit 0
+Toa_gpu_3dvti_rtm_adcigs_1orderfunction.hip.cpp: hipcc -c exit 0
+# exit_code: 1

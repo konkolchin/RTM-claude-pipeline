@@ -1,0 +1,37 @@
+# command: for f in /home/amd/enablement/rtm-amd-enablement/work/intake/rtm/*.cu; do b=$(basename $f .cu); /opt/rocm/bin/hipify-perl $f > $b.hip.cpp; echo "$b: hipify exit $?"; done; /opt/rocm/bin/hipify-perl -examine /home/amd/enablement/rtm-amd-enablement/work/intake/rtm/*.cu 2>&1 | tail -25
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/hipify-check
+# date_utc: 2026-12-19T11:01:35Z
+# host: amd-rx7900xtx
+# ----
+Toa_gpu_2dtti_fd_1orderfunction: hipify exit 0
+Toa_gpu_2dtti_fd_elastic: hipify exit 0
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton: hipify exit 0
+Toa_gpu2DvtiFdRtmAdcigsLaplace: hipify exit 0
+Toa_gpu_3dvti_fd_1orderfunciton: hipify exit 0
+Toa_gpu_3dvti_rtm_adcigs_1orderfunction: hipify exit 0
+  acosf => acosf: 3
+  clock => clock: 20
+  cos => cos: 28
+  cosf => cosf: 9
+  cudaDeviceReset => hipDeviceReset: 2
+  cudaError_t => hipError_t: 7
+  cudaFree => hipFree: 232
+  cudaGetErrorString => hipGetErrorString: 7
+  cudaGetLastError => hipGetLastError: 6
+  cudaMalloc => hipMalloc: 252
+  cudaMemcpy => hipMemcpy: 56
+  cudaMemcpyDeviceToHost => hipMemcpyDeviceToHost: 30
+  cudaMemcpyHostToDevice => hipMemcpyHostToDevice: 26
+  cudaMemset => hipMemset: 171
+  cudaSetDevice => hipSetDevice: 7
+  cudaSuccess => hipSuccess: 7
+  cuda_runtime.h => hip/hip_runtime.h: 6
+  exp => exp: 18
+  log => log: 17
+  min => min: 7
+  pow => pow: 76
+  sin => sin: 15
+  sqrt => sqrt: 1
+  sqrtf => sqrtf: 45
+
+# exit_code: 0

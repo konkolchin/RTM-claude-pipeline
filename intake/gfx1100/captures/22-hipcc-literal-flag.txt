@@ -1,0 +1,8 @@
+# command: /opt/rocm/bin/hipcc --offload-arch=gfx1100 -Wno-reserved-user-defined-literal -c -o Toa_gpu2DvtiFdRtmAdcigsLaplace.o Toa_gpu2DvtiFdRtmAdcigsLaplace.hip.cpp 2>&1 | grep -cE 'warning' ; echo "hipcc -c exit ${PIPESTATUS[0]}"; exit ${PIPESTATUS[0]}
+# cwd: /home/amd/enablement/rtm-amd-enablement/work/intake/hipify-check
+# date_utc: 2026-12-19T11:03:49Z
+# host: amd-rx7900xtx
+# ----
+418
+hipcc -c exit 0
+# exit_code: 0
