@@ -1,0 +1,291 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "try.v1 -- one change tried at one level, kept or dropped",
+  "description": "Written by core.milestone try to evidence/tries/<level>/<n>.json. The candidate is judged by the reference gate first; only a green candidate is timed, by an interleaved A/B bench on one card. The core keeps it iff gain > threshold, threshold = max(0.02, 2 * max(cv_a, cv_b)), with at least 7 runs a side (core.bench.AB_MIN_REPEATS); core.levels recomputes the decision from a_s and b_s, refuses a summary they do not give, an `order` that is not the timed runs (A B A B ... from A, no warm-up) and any number in `ab` that is not finite (json reads NaN and Infinity). A timed series that stopped early (run_ab stops at the first red or void run, warm-ups included) is still recorded, not kept, with `why` red-repeat or void-repeat and `ab` holding the runs that ran: each of median_a, median_b, cv_a, cv_b and gain is null exactly where core.bench.keep_decision over a_s and b_s gives none (no run for a median, fewer than 2 for a CV, an empty side for the gain), and threshold is null iff cv_a or cv_b is. A stopped series names the run it ended at in `stopped_at` (present iff `why` is red-repeat, void-repeat or too-few-runs). `why` is kept iff `kept`; `ab` is null iff `why` is accuracy. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "level",
+    "n",
+    "kind",
+    "candidate_sha256",
+    "forecast_sha256",
+    "reason",
+    "target",
+    "device_uuid",
+    "card_role",
+    "accuracy",
+    "ab",
+    "kept",
+    "why",
+    "wall_s"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "try.v1"
+    },
+    "level": {
+      "enum": [
+        "L2",
+        "L3"
+      ]
+    },
+    "n": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "enum": [
+        "patch",
+        "runtime"
+      ]
+    },
+    "candidate_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "forecast_sha256": {
+      "allOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ],
+      "description": "sha256 of the registered forecast this try ran under; close refuses when the forecast file no longer has it"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the agent's reason for the change"
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device_uuid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "card_role": {
+      "enum": [
+        "development",
+        "acceptance"
+      ]
+    },
+    "accuracy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "worst"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "green",
+            "red"
+          ]
+        },
+        "worst": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "metric",
+              "deviation",
+              "tolerance",
+              "kind"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deviation": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "kind": {
+                "enum": [
+                  "abs",
+                  "rel"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ab": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "order",
+            "a_s",
+            "b_s",
+            "median_a",
+            "median_b",
+            "cv_a",
+            "cv_b",
+            "gain",
+            "threshold"
+          ],
+          "properties": {
+            "order": {
+              "type": "array",
+              "description": "the timed runs as they ran: A B A B ... from A, one A for each time in a_s and one B for each in b_s. The warm-ups are not listed: it is core.bench.run_ab's order without its two warm-up entries (and without a last run that left no time); core.levels refuses any other",
+              "items": {
+                "enum": [
+                  "A",
+                  "B"
+                ]
+              }
+            },
+            "a_s": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "b_s": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "median_a": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "median_b": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "cv_a": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "cv_b": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "gain": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "threshold": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0.02
+            }
+          }
+        }
+      ],
+      "description": "null iff `why` is accuracy: the reference gate refused the candidate, so it was not timed. A series stopped red or void keeps here the runs that ran, with a summary number null where core.bench.keep_decision over a_s and b_s gives none, and threshold null iff a CV is"
+    },
+    "kept": {
+      "type": "boolean"
+    },
+    "why": {
+      "enum": [
+        "kept",
+        "accuracy",
+        "below-threshold",
+        "red-repeat",
+        "void-repeat",
+        "too-few-runs"
+      ]
+    },
+    "stopped_at": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run",
+        "side",
+        "warmup",
+        "cause"
+      ],
+      "properties": {
+        "run": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "the run's place among all of core.bench.run_ab's runs, from 1, the two warm-ups counted (1 is A's warm-up, 2 B's, 3 the first timed A)"
+        },
+        "side": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "warmup": {
+          "type": "boolean"
+        },
+        "cause": {
+          "enum": [
+            "red",
+            "void",
+            "too-few-runs"
+          ]
+        }
+      },
+      "description": "present iff `why` is red-repeat, void-repeat or too-few-runs: the run the series ended at (run_ab stops at the first red or void run, warm-ups included; under too few runs the last that ran), its cause the why's (red, void, too-few-runs). core.levels refuses a run whose side or warm-up is not its place in A B A B ..., or that is not the end of ab.order"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "wall_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "profile": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^evidence/profiles/L[123]-[1-9][0-9]*\\.json$",
+      "description": "the newest profile of the try's level committed in HEAD at its entry (null: none); core.milestone_try's stop on dropped tries with no new profile signal reads it. Absent in a record from before it"
+    },
+    "profile_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "the sha256 of the profile's committed bytes at the try's entry (null with profile null); a profile whose committed bytes differ since brings no signal"
+    },
+    "at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "the UTC time of the try's entry; the close's cost line counts the level's wall hours from the first try's. Absent in a record from before it"
+    }
+  }
+}

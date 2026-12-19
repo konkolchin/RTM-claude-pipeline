@@ -1,0 +1,272 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "runtime.v1 -- the kept non-source changes of a port (patches/runtime.yaml)",
+  "description": "Environment and compiler settings a level kept, applied by the core: build.env and build.device_flags at build time, run.env at run time. The file is not frozen; it is counted in the recipe hash when present. The core owns the device mask, the search paths and the loader. build.env and run.env refuse the same names, because run.env reaches the frozen judging adapter as well as the port and a runtime compile (hipRTC, comgr) finds its toolchain through the same paths a build does: the set the trial kits use (core.levels.ENV_REFUSED, ENV_REFUSED_PREFIX, ENV_REFUSED_PART: the card mask, PATH, HOME, TMPDIR, the shell's own variables, any LD_*, PYTHON*, AEC_*, BASH*, GCONV*, MALLOC_*, ROCPROFILER*, HSA_OVERRIDE_GFX_VERSION and any name containing FLAGS, COMPILER_LAUNCHER, _FOR_BUILD or ARCHS); and every search path: any name containing PATH, or DIR, DIRS, ROOT, HOME, containing LIB, TOOL, PLUGIN, PRELOAD or AUDIT); runtime compiles (HIPRTC_*, AMD_COMGR_*, HIPCC*); the toolchain (CC, CXX, CPP, HIPCXX, CUDACXX, CUDAHOSTCXX, LD, AR, AS, NM, RANLIB, OBJCOPY, OBJDUMP, STRIP, HIPHOSTCXX, FC, ASM, OBJC, OBJCXX, MAKEFILES, MAKEFLAGS, CONFIG_SITE, CONFIG_SHELL, ISPC, SWIFTC, RC, F77, F90, CXXCPP, OBJCPP, NASM, YASM, M4, CC_LD, CXX_LD, NVCC_*, CMAKE_*, HCC_*, PKG_CONFIG*, CCACHE_*, CCC_* (CCC_OVERRIDE_OPTIONS edits the compiler line), ASM*, HIP_CLANG*, HIP_PATH*, HIP_PLATFORM*, HIP_COMPILER*, HIP_RUNTIME*, HIP_ROCCLR*, HIP_DEVICE_LIB*, DEVICE_LIB*, ROCM_*, LLVM_*, CLANG*, any name containing FLAGS, COMPILER_LAUNCHER, _FOR_BUILD or ARCHS); and every search path: any name containing PATH, or DIR, DIRS, ROOT, HOME, PREFIX, FILE or FILES as an underscore-separated part. One kind of path is kept: a library cache, a name with CACHE as such a part (ROCFFT_RTC_CACHE_PATH, MIOPEN_CUSTOM_CACHE_DIR), whose value must lie inside the project's work/, written relative to the project root (work/<part>/..., no part starting with a dot). Tuning families stay open: HSA_*, HIP_* that are not paths, AMD_*, GPU_*, ROCFFT_*, ROCBLAS_*, MIOPEN_*, OMP_* and the like. Flags go through build.device_flags only, which is an allowlist of shapes (-O0..-O3, -Os, -f<name>[=v], -m<name>[=v], -D<NAME>[=v]) minus plugins, profiling (-fprofile*, -fauto-profile, -fcs-profile*), instrumentation, coverage, sanitizers, modules, offload and target selection, relocatable device code, linker choice, files read as input (-frandomize-layout-seed-file), -march, -mcpu and -mllvm. core.levels enforces the same rules in code, and that every env name and every flag has a line in notes saying why it is kept. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "runtime.v1"
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "env": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Z_][A-Z0-9_]*$",
+            "not": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "AMD_LOG_LEVEL",
+                    "AMD_LOG_MASK",
+                    "CDPATH",
+                    "CPATH",
+                    "CUDA_VISIBLE_DEVICES",
+                    "ENV",
+                    "GLOBIGNORE",
+                    "GPU_DEVICE_ORDINAL",
+                    "HIP_VISIBLE_DEVICES",
+                    "HOME",
+                    "HSA_OVERRIDE_GFX_VERSION",
+                    "HWLOC_COMPONENTS",
+                    "IFS",
+                    "LIBRARY_PATH",
+                    "LOCPATH",
+                    "NLSPATH",
+                    "OMP_NUM_THREADS",
+                    "PATH",
+                    "PROMPT_COMMAND",
+                    "PS4",
+                    "ROCR_VISIBLE_DEVICES",
+                    "SHELL",
+                    "SHELLOPTS",
+                    "TMPDIR",
+                    "TZDIR",
+                    "CC",
+                    "CXX",
+                    "CPP",
+                    "HIPCXX",
+                    "CUDACXX",
+                    "CUDAHOSTCXX",
+                    "LD",
+                    "AR",
+                    "AS",
+                    "NM",
+                    "RANLIB",
+                    "OBJCOPY",
+                    "OBJDUMP",
+                    "STRIP",
+                    "HIPHOSTCXX",
+                    "FC",
+                    "ASM",
+                    "OBJC",
+                    "OBJCXX",
+                    "MAKEFILES",
+                    "MAKEFLAGS",
+                    "CONFIG_SITE",
+                    "CONFIG_SHELL",
+                    "ISPC",
+                    "SWIFTC",
+                    "RC",
+                    "F77",
+                    "F90",
+                    "CXXCPP",
+                    "OBJCPP",
+                    "NASM",
+                    "YASM",
+                    "M4",
+                    "CC_LD",
+                    "CXX_LD"
+                  ]
+                },
+                {
+                  "pattern": "^(LD_|PYTHON|AEC_|OMPI_|OPAL_|PMIX_|ROCP_|BASH|GCONV|MALLOC_|GLIBC_|ROCPROFILER|OCL_|PERL|RUBY|NODE_|HIPRTC_|AMD_COMGR_|HIPCC)"
+                },
+                {
+                  "pattern": "(LIB|TOOL|PLUGIN|PRELOAD|AUDIT)"
+                },
+                {
+                  "pattern": "\\s"
+                },
+                {
+                  "pattern": "^(HIPCC|HIP_CLANG|HIP_PATH|HIP_PLATFORM|HIP_COMPILER|HIP_RUNTIME|HIP_ROCCLR|HIP_DEVICE_LIB|DEVICE_LIB|ROCM_|LLVM_|CLANG|CMAKE_|HCC_|PKG_CONFIG|CCACHE_|CCC_|ASM|NVCC_)"
+                },
+                {
+                  "pattern": "(FLAGS|COMPILER_LAUNCHER|_FOR_BUILD|ARCHS)"
+                },
+                {
+                  "pattern": "^(?!(.*_)?CACHE(_|$)).*(PATH|(^|_)(DIR|DIRS|ROOT|HOME|PREFIX|FILE|FILES)(_|$))"
+                }
+              ]
+            }
+          },
+          "patternProperties": {
+            "^(?=(.*_)?CACHE(_|$)).*(PATH|(^|_)(DIR|DIRS|ROOT|HOME|PREFIX|FILE|FILES)(_|$))": {
+              "type": "string",
+              "maxLength": 4096,
+              "not": {
+                "pattern": "[\\n\\r\\u0000]"
+              },
+              "pattern": "^work(/[A-Za-z0-9_+-][A-Za-z0-9_.+-]*)+$"
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 4096,
+            "not": {
+              "pattern": "[\\n\\r\\u0000]"
+            }
+          }
+        },
+        "device_flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(-O[0-3s]|-[fm][a-z0-9][a-z0-9_.+-]*(=[A-Za-z0-9_.,+-]+)?|-D[A-Za-z_][A-Za-z0-9_]*(=[A-Za-z0-9_.,+-]*)?)$",
+            "not": {
+              "anyOf": [
+                {
+                  "pattern": "^-(fplugin|fpass-plugin|fprofile|fauto-profile|fsanitize|march|mcpu|mllvm|fxray|finstrument|fcs-profile|fcoverage|fmodule|fprebuilt|fopenmp-targets|foffload|fgpu-rdc|fgpu-sanitize|ftime-trace|fcrash|fembed|fuse-ld|frandomize-layout-seed-file)"
+                },
+                {
+                  "pattern": "\\s"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "env": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Z_][A-Z0-9_]*$",
+            "not": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "AMD_LOG_LEVEL",
+                    "AMD_LOG_MASK",
+                    "CDPATH",
+                    "CPATH",
+                    "CUDA_VISIBLE_DEVICES",
+                    "ENV",
+                    "GLOBIGNORE",
+                    "GPU_DEVICE_ORDINAL",
+                    "HIP_VISIBLE_DEVICES",
+                    "HOME",
+                    "HSA_OVERRIDE_GFX_VERSION",
+                    "HWLOC_COMPONENTS",
+                    "IFS",
+                    "LIBRARY_PATH",
+                    "LOCPATH",
+                    "NLSPATH",
+                    "OMP_NUM_THREADS",
+                    "PATH",
+                    "PROMPT_COMMAND",
+                    "PS4",
+                    "ROCR_VISIBLE_DEVICES",
+                    "SHELL",
+                    "SHELLOPTS",
+                    "TMPDIR",
+                    "TZDIR",
+                    "CC",
+                    "CXX",
+                    "CPP",
+                    "HIPCXX",
+                    "CUDACXX",
+                    "CUDAHOSTCXX",
+                    "LD",
+                    "AR",
+                    "AS",
+                    "NM",
+                    "RANLIB",
+                    "OBJCOPY",
+                    "OBJDUMP",
+                    "STRIP",
+                    "HIPHOSTCXX",
+                    "FC",
+                    "ASM",
+                    "OBJC",
+                    "OBJCXX",
+                    "MAKEFILES",
+                    "MAKEFLAGS",
+                    "CONFIG_SITE",
+                    "CONFIG_SHELL",
+                    "ISPC",
+                    "SWIFTC",
+                    "RC",
+                    "F77",
+                    "F90",
+                    "CXXCPP",
+                    "OBJCPP",
+                    "NASM",
+                    "YASM",
+                    "M4",
+                    "CC_LD",
+                    "CXX_LD"
+                  ]
+                },
+                {
+                  "pattern": "^(LD_|PYTHON|AEC_|OMPI_|OPAL_|PMIX_|ROCP_|BASH|GCONV|MALLOC_|GLIBC_|ROCPROFILER|OCL_|PERL|RUBY|NODE_|HIPRTC_|AMD_COMGR_|HIPCC)"
+                },
+                {
+                  "pattern": "(LIB|TOOL|PLUGIN|PRELOAD|AUDIT)"
+                },
+                {
+                  "pattern": "\\s"
+                },
+                {
+                  "pattern": "^(HIPCC|HIP_CLANG|HIP_PATH|HIP_PLATFORM|HIP_COMPILER|HIP_RUNTIME|HIP_ROCCLR|HIP_DEVICE_LIB|DEVICE_LIB|ROCM_|LLVM_|CLANG|CMAKE_|HCC_|PKG_CONFIG|CCACHE_|CCC_|ASM|NVCC_)"
+                },
+                {
+                  "pattern": "(FLAGS|COMPILER_LAUNCHER|_FOR_BUILD|ARCHS)"
+                },
+                {
+                  "pattern": "^(?!(.*_)?CACHE(_|$)).*(PATH|(^|_)(DIR|DIRS|ROOT|HOME|PREFIX|FILE|FILES)(_|$))"
+                }
+              ]
+            }
+          },
+          "patternProperties": {
+            "^(?=(.*_)?CACHE(_|$)).*(PATH|(^|_)(DIR|DIRS|ROOT|HOME|PREFIX|FILE|FILES)(_|$))": {
+              "type": "string",
+              "maxLength": 4096,
+              "not": {
+                "pattern": "[\\n\\r\\u0000]"
+              },
+              "pattern": "^work(/[A-Za-z0-9_+-][A-Za-z0-9_.+-]*)+$"
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 4096,
+            "not": {
+              "pattern": "[\\n\\r\\u0000]"
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "keyed by env name or by flag text: the reason it is kept"
+    }
+  }
+}

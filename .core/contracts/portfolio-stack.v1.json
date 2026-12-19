@@ -1,0 +1,196 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "portfolio-stack.v1 -- the level's kept patches together, against the series without them",
+  "description": "Written by core.portfolio stack to evidence/portfolio-stack/L3.json (a later run replaces it). A is the series with the level's kept patches set aside, B the series as it is; both timed interleaved by core.bench.run_ab at the try's repeats. It reports only: stacked beside the product of the kept tries' own speed-ups (singles). Each patch was kept by its own try; core.milestone close still decides. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "level",
+    "portfolio_sha256",
+    "target",
+    "device_uuid",
+    "kept",
+    "singles",
+    "product_of_singles",
+    "stacked",
+    "ab",
+    "status",
+    "adds_up",
+    "best_single",
+    "measured_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "portfolio-stack.v1"
+    },
+    "level": {
+      "const": "L3"
+    },
+    "portfolio_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device_uuid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kept": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "singles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "n",
+          "speedup"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "speedup": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "product_of_singles": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "stacked": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "ab": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "order",
+            "a_s",
+            "b_s",
+            "median_a",
+            "median_b",
+            "cv_a",
+            "cv_b",
+            "gain",
+            "threshold"
+          ],
+          "properties": {
+            "order": {
+              "type": "array",
+              "description": "the timed runs as they ran: A B A B ... from A, one A for each time in a_s and one B for each in b_s. The warm-ups are not listed: it is core.bench.run_ab's order without its two warm-up entries (and without a last run that left no time); core.levels refuses any other",
+              "items": {
+                "enum": [
+                  "A",
+                  "B"
+                ]
+              }
+            },
+            "a_s": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "b_s": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "median_a": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "median_b": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "cv_a": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "cv_b": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "gain": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "threshold": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0.02
+            }
+          }
+        }
+      ],
+      "description": "null iff `why` is accuracy: the reference gate refused the candidate, so it was not timed. A series stopped red or void keeps here the runs that ran, with a summary number null where core.bench.keep_decision over a_s and b_s gives none, and threshold null iff a CV is"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "red",
+        "void"
+      ]
+    },
+    "adds_up": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "best_single": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "measured_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

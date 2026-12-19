@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-19T10:54:22+00:00",
+  "level": "L1",
+  "entries": [
+    {
+      "field": "optimization.level",
+      "value": "L1",
+      "why": "First goal is a verified correct port of six FD/RTM programs on the card at hand; tuning can be opened after L1 closes"
+    }
+  ],
+  "accepted": {
+    "at": "2026-12-19T10:55:12+00:00",
+    "words": "yes",
+    "written": [
+      "optimization.level"
+    ],
+    "kept": []
+  }
+}

@@ -1,0 +1,507 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "scope.v1 -- an enablement project's onboarding answers (scope.yaml)",
+  "description": "Shape only. Every answer may be null: null, an absent key, a blank string or the string 'unknown' is an unanswered field, and an empty targets list is unanswered too; core.scope lists those, this schema does not. Every property below that is not an object with properties is one required field. Field names follow the F1-F3a candidate record (docs/reference/f1-f3a-candidate-record.md) where they overlap; the record-to-scope mapping is RECORD_MAP in core/scope.py. Self-contained, with no schema references: jsonschema 3.2.0 would resolve them over the network.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "scope.v1"
+    },
+    "library": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "upstream repository URL (record: repository)"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "commit or release (record: revision)"
+        },
+        "workload": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "the concrete computation (record: workload)"
+        },
+        "out_of_scope": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "targets": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+      },
+      "description": "target ids (profiles under amd/targets/). Not the record's free-text target_gpu"
+    },
+    "delivery": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "per_target": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "one delivery per target, or one for all"
+        },
+        "form": {
+          "enum": [
+            "patch_series",
+            "fork_branch",
+            "package",
+            "container",
+            null
+          ]
+        },
+        "upstream_pr": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "third_party_compat_layers": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "may a third-party layer that runs unmodified CUDA on AMD hardware be part of the solution (owner rule 2026-11-18: proposed default false, said aloud)"
+        }
+      }
+    },
+    "verification": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "local",
+            "remote",
+            "rented",
+            null
+          ]
+        },
+        "rental_budget": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "for a rented machine, in USD; 0 when none"
+        },
+        "allow_not_verified": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "target ids (each one of targets) whose cells may stay not verified, so that a run that verified every other target ends pass_partial instead of incomplete. Targets only: never a gate (bench, tests ...), a cell or common. With one target it allows nothing useful: [] there. core.scope check names an entry that is not a target"
+        }
+      }
+    },
+    "rights": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "licence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "distribution_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "record: constraints.distribution_model"
+        }
+      }
+    },
+    "correctness": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reference_source": {
+          "enum": [
+            "cpu",
+            "cuda",
+            "analytical",
+            null
+          ],
+          "description": "record: reference, when it names one of these"
+        },
+        "tolerances": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "metrics and tolerances (record: quality_gate)"
+        },
+        "nvidia_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "autonomy": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "full",
+            "partial",
+            "control",
+            "hitl",
+            "autonomous",
+            null
+          ]
+        },
+        "contact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "budgets": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "iterations": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "llm_spend": {
+          "description": "the agents' LLM spend in USD, or the literal string unlimited: the human's decision that it is not capped. null is unanswered. Nothing in the core enforces either today: the cap is set on the LLM key's workspace by the human.",
+          "anyOf": [
+            {"type": "number", "minimum": 0},
+            {"const": "unlimited"},
+            {"type": "null"}
+          ]
+        },
+        "gpu_credits": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "in USD (record: constraints.gpu_budget_usd)"
+        }
+      }
+    },
+    "optimization": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hyperloom": {
+          "enum": [
+            "required",
+            "wanted",
+            "none",
+            null
+          ],
+          "description": "record: constraints.hyperloom_required true gives required; false leaves it open"
+        },
+        "metric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "record: optimization_metric"
+        },
+        "gain_is_acceptance": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "level": {
+          "enum": ["L1", "L2", "L3", null],
+          "description": "the port level the project aims at: L1 a verified port, L2 launch and runtime tuning that changes nothing of the program's logic, L3 any code change the frozen reference judge passes (kernel bodies, fusion, data layout, host pipeline, algorithm; the owner, 2026-12-15). The person's answer, no default. With L1, go_threshold, attempt, budget and machine.own_local_card need no answer (core.scope.LEVEL_EXEMPT)"
+        },
+        "go_threshold": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^L[23]$": {"type": "number", "minimum": 1}
+          },
+          "description": "per level (L2, L3): a level is go when its forecast upper bound, never the point guess, is at least this speed-up; the draft proposes L2 1.05, L3 1.15 (PROVISIONAL)"
+        },
+        "attempt": {
+          "enum": ["always", "by_forecast", null],
+          "description": "always: every level up to optimization.level is attempted whatever the forecast says (the forecast is still registered, for calibration); by_forecast: a no-go level is not attempted. The person's answer, no default"
+        },
+        "budget": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^L[23]$": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["hours", "attempts"],
+              "properties": {
+                "hours": {"type": "number", "exclusiveMinimum": 0},
+                "attempts": {"type": "integer", "minimum": 1}
+              }
+            }
+          },
+          "description": "a spend field, the person's only: per level (L2, L3) the hours and the attempts it may take"
+        },
+        "portfolio": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "description": "the L3 idea portfolio (core.portfolio); optional: each absent or null key takes the core's default, and min_ideas, min_kinds and trial_repeats never go below 3, select below 2",
+          "properties": {
+            "min_ideas": {"type": ["integer", "null"], "minimum": 1, "description": "default 5"},
+            "max_ideas": {"type": ["integer", "null"], "minimum": 1, "description": "default 10"},
+            "min_kinds": {"type": ["integer", "null"], "minimum": 1, "description": "default 3"},
+            "trial_minutes": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "one trial's box, build and run, default 20"},
+            "trial_repeats": {"type": ["integer", "null"], "minimum": 1, "description": "runs a side in a trial, default 3"},
+            "total_hours": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "all trials together, default a quarter of optimization.budget.L3.hours; apart from the level's own budget"},
+            "select": {"type": ["integer", "null"], "minimum": 1, "description": "the best survivors taken to the full gate, default 3"}
+          }
+        }
+      }
+    },
+    "levels": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "per level (L2, L3), how its try set restarts (core.level_restart): optional, an absent or null key takes the default (manual, 2); only the person sets it (core.scope_draft), and it is read from the frozen scope",
+      "properties": {
+      "L2": {
+        "type": ["object", "null"],
+        "additionalProperties": false,
+        "properties": {
+          "restart_policy": {"enum": ["manual", "on_repin", null], "description": "the person's only (reserved): manual, the default, restarts L2's try set only by core.milestone restart; on_repin also restarts it when the person re-pins the core to a new commit while L2 is the open level (core.level_restart.on_repin)"},
+          "max_restarts": {"type": ["integer", "null"], "minimum": 0, "description": "the person's only (reserved): how many restarts of L2 count, manual and automatic together; default 2"}
+        }
+      },
+      "L3": {
+        "type": ["object", "null"],
+        "additionalProperties": false,
+        "properties": {
+          "restart_policy": {"enum": ["manual", "on_repin", null], "description": "the person's only (reserved): manual, the default, restarts L3's try set only by core.milestone restart; on_repin also restarts it when the person re-pins the core to a new commit while L3 is the open level (core.level_restart.on_repin)"},
+          "max_restarts": {"type": ["integer", "null"], "minimum": 0, "description": "the person's only (reserved): how many restarts of L3 count, manual and automatic together; default 2"}
+        }
+      }
+      }
+    },
+    "confidentiality": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "external_llm": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "rented_machine": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "data": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sets": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "may_leave_host": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "machine": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shared": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sudo": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "containers": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "network": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "own_local_card": {
+          "type": ["boolean", "null"],
+          "description": "a mirror of the host's own-card claim (core.own_card), written by core.scope propose with a probe source, or the person's own statement. No gate reads it: only the root-owned claim stops the GPU series questions. Never drafted, never proposed"
+        }
+      }
+    },
+    "git": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "remote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent_may": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "done": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "definition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recipients": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provisional": {
+      "description": "The answers the agent PROPOSED and the person has not yet confirmed: dotted field paths of this file (correctness.tolerances) or of budgets.yaml (budgets.yaml:per_project.max_iterations). The person confirms an answer by removing its path. core.scope check names each (exit 0: work goes on); core.frozen freeze and the delivery gates refuse while any remain; the verdict's headline says 'provisional scope'. A path that names no field of its file is malformed.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "answered": {
+      "description": "Optional: where the person's answers came from, {field path: source} (a document, a decision and its date). Recorded, not judged.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "portfolio.v1 -- the L3 ideas, registered before their trials",
+  "description": "Written once by core.portfolio register to evidence/portfolios/L3.json and committed before the first trial; never edited after (a trial records the sha256 of these bytes). Made under the registered L3 forecast (forecast_sha256) from the profile it is based on (based_on, the forecast's own). Each idea cites a value of that profile and forecasts its own whole-program ceiling, at most the level's upper_bound. The counts (min_ideas, max_ideas, min_kinds) are the scope's optimization.portfolio with the core's floors; core.portfolio checks them, the ids' uniqueness and the cited fields. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "level",
+    "forecast_sha256",
+    "based_on",
+    "ideas",
+    "registered_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "portfolio.v1"
+    },
+    "level": {
+      "const": "L3"
+    },
+    "forecast_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "based_on": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "ideas": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "target",
+          "ceiling",
+          "why"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,39}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^\\n\\r]*$"
+          },
+          "kind": {
+            "enum": [
+              "host_io",
+              "memory_access",
+              "registers",
+              "cache",
+              "launch_config",
+              "algorithmic"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "host, or the name of a kernel of the profile the forecast is based on"
+          },
+          "ceiling": {
+            "type": "number",
+            "minimum": 1,
+            "description": "the idea's own forecast: its whole-program speed-up at best, at most the level forecast's upper_bound"
+          },
+          "why": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "note"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "description": "a value of the profile: wall_s, breakdown.<part>, kernels[<name>].<field> or counters.<name>"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          }
+        }
+      }
+    },
+    "registered_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

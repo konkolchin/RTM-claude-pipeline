@@ -1,0 +1,283 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "portfolio-trial.v1 -- one rough whole-program trial of one portfolio idea",
+  "description": "Written once by core.portfolio trial to evidence/portfolio-trials/L3/<idea>.json. A is the series, B the series with the candidate last; B is judged by the build and reference gates, then A and B are timed interleaved (core.bench.run_ab) on the level's TARGET, `repeats` runs a side (at least 3). Only the whole program is timed: kernel_timing says so, and no kernel's own number is ever recorded. survived iff the reference passed and the median gain exceeds threshold = max(0.02, 2 * max(cv_a, cv_b)); why survived iff survived. speedup = median_a / median_b. Fewer runs than a try needs (7): a survivor is a candidate for a try, never a keep. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "level",
+    "idea",
+    "idea_kind",
+    "ceiling",
+    "kind",
+    "candidate_sha256",
+    "portfolio_sha256",
+    "forecast_sha256",
+    "target",
+    "device_uuid",
+    "card_role",
+    "repeats",
+    "box_s",
+    "measure",
+    "kernel_timing",
+    "accuracy",
+    "ab",
+    "speedup",
+    "survived",
+    "why",
+    "detail",
+    "wall_s"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "portfolio-trial.v1"
+    },
+    "level": {
+      "const": "L3"
+    },
+    "idea": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,39}$"
+    },
+    "idea_kind": {
+      "enum": [
+        "host_io",
+        "memory_access",
+        "registers",
+        "cache",
+        "launch_config",
+        "algorithmic"
+      ]
+    },
+    "ceiling": {
+      "type": "number",
+      "minimum": 1
+    },
+    "kind": {
+      "enum": [
+        "patch",
+        "runtime"
+      ]
+    },
+    "candidate_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "portfolio_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "forecast_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device_uuid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "card_role": {
+      "enum": [
+        "development",
+        "acceptance"
+      ]
+    },
+    "repeats": {
+      "type": "integer",
+      "minimum": 3
+    },
+    "box_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "measure": {
+      "const": "whole-program"
+    },
+    "kernel_timing": {
+      "const": "none: a trial times the whole program only"
+    },
+    "accuracy": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decision",
+            "worst"
+          ],
+          "properties": {
+            "decision": {
+              "enum": [
+                "green",
+                "red"
+              ]
+            },
+            "worst": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "metric",
+                  "deviation",
+                  "tolerance",
+                  "kind"
+                ],
+                "properties": {
+                  "metric": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "deviation": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "tolerance": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "enum": [
+                      "abs",
+                      "rel"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "null iff the reference gate gave no verdict on B: the build failed, or the box ran out before it"
+    },
+    "ab": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "order",
+            "a_s",
+            "b_s",
+            "median_a",
+            "median_b",
+            "cv_a",
+            "cv_b",
+            "gain",
+            "threshold"
+          ],
+          "properties": {
+            "order": {
+              "type": "array",
+              "description": "the timed runs as they ran: A B A B ... from A, one A for each time in a_s and one B for each in b_s. The warm-ups are not listed: it is core.bench.run_ab's order without its two warm-up entries (and without a last run that left no time); core.levels refuses any other",
+              "items": {
+                "enum": [
+                  "A",
+                  "B"
+                ]
+              }
+            },
+            "a_s": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "b_s": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "median_a": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "median_b": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "cv_a": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "cv_b": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "gain": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "threshold": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0.02
+            }
+          }
+        }
+      ],
+      "description": "null iff `why` is accuracy: the reference gate refused the candidate, so it was not timed. A series stopped red or void keeps here the runs that ran, with a summary number null where core.bench.keep_decision over a_s and b_s gives none, and threshold null iff a CV is"
+    },
+    "speedup": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "survived": {
+      "type": "boolean"
+    },
+    "why": {
+      "enum": [
+        "survived",
+        "below-noise",
+        "slower",
+        "too-few-runs",
+        "red-repeat",
+        "void-repeat",
+        "build",
+        "accuracy",
+        "timeout",
+        "blocked"
+      ]
+    },
+    "detail": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "wall_s": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

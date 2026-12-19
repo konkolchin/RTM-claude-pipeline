@@ -1,0 +1,367 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "profile.v1 -- where the time of one run goes",
+  "description": "Written by core.profile to evidence/profiles/<level>-<n>.json. One run of the reference adapter under rocprofv3: the wall time of the same run without the profiler (wall_s, the shorter of two such runs, the run as the bench times it, so the profiler's own start-up and tear-down are in no part) split into five parts (own kernels, library kernels, copies, init and compile, the CPU rest) that sum to wall_s within 1%, the kernels with their share, and the counters. A count the tool did not give is null with its reason under `missing`, never 0: a counter that reads 0 where traffic must exist is `unavailable`. Own kernels are those of the port's own code objects, never a list the agent supplies. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "level",
+    "target",
+    "device_uuid",
+    "recipe_hash",
+    "runtime_sha256",
+    "wall_s",
+    "breakdown",
+    "kernels",
+    "counters",
+    "tool"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "profile.v1"
+    },
+    "level": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device_uuid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recipe_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "patches/runtime.yaml applied to the run, null when the project has none"
+    },
+    "wall_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "traced_wall_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "the wall of the traced run, the one under the profiler: wall_s is the shorter of two runs without it, so traced_wall_s - wall_s is the profiler's overhead and noise. Absent in profiles written before r386"
+    },
+    "breakdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "own_kernels",
+        "library",
+        "copies",
+        "init_compile",
+        "cpu_other"
+      ],
+      "properties": {
+        "own_kernels": {
+          "type": "number",
+          "minimum": 0
+        },
+        "library": {
+          "type": "number",
+          "minimum": 0
+        },
+        "copies": {
+          "type": "number",
+          "minimum": 0
+        },
+        "init_compile": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cpu_other": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "description": "seconds on the union of intervals: a kernel inside a library call counts once"
+    },
+    "kernels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "own",
+          "time_s",
+          "share",
+          "dispatches",
+          "bytes_read",
+          "bytes_written",
+          "occupancy",
+          "grid",
+          "block"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "own": {
+            "type": "boolean"
+          },
+          "time_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "dispatches": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bytes_read": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "bytes_written": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "occupancy": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "grid": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "block": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "missing": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "bytes_read": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bytes_written": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occupancy": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "description": "why a count is null"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "bytes_read": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "bytes_read"
+              ]
+            },
+            "then": {
+              "required": [
+                "missing"
+              ],
+              "properties": {
+                "missing": {
+                  "required": [
+                    "bytes_read"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "bytes_written": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "bytes_written"
+              ]
+            },
+            "then": {
+              "required": [
+                "missing"
+              ],
+              "properties": {
+                "missing": {
+                  "required": [
+                    "bytes_written"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "occupancy": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "occupancy"
+              ]
+            },
+            "then": {
+              "required": [
+                "missing"
+              ],
+              "properties": {
+                "missing": {
+                  "required": [
+                    "occupancy"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "counters": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_:.\\[\\]]*$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "available",
+                "unavailable"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "argv"
+      ],
+      "properties": {
+        "name": {
+          "const": "rocprofv3"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "argv": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "processes": {
+          "description": "How many processes each pass profiled: the trace pass, then each counter pass in order. A reference run of several programs is merged from every one of them.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trace",
+            "counter_passes"
+          ],
+          "properties": {
+            "trace": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "counter_passes": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z_]+: "
+      },
+      "description": "what the profile keeps but must not count silently, each its reason's name and a colon first: untraced_over_traced when the run without the profiler took longer than the traced run by more than its two runs differ (cpu_other holds that time)"
+    }
+  }
+}

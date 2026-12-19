@@ -1,0 +1,7 @@
+{"commit": "fa6ab94974fcb2dd5e976f15f03c3a29f73aed8d", "tags": ["contract"], "line": "core.phase and the autonomy contract", "marker": "core/phase.py"}
+{"commit": "780fb1eca903274d3725f58bd492677b28bc343b", "tags": ["contract"], "line": "the delegation levels full, partial and control", "marker": "core/delegation.py"}
+{"commit": "1b7ceae15286a220e77f0e819c625bbb3b7f5dbf", "tags": ["contract"], "line": "the decision log core.choices", "marker": "core/choices.py"}
+{"commit": "746dfdd314fa373bd281690e9767762c30895c44", "tags": ["removes-person-stops"], "line": "r316: a re-pin in flight is one person command, core.init_project repin-and-refreeze (re-pin, re-freeze, series)"}
+{"commit": "7f9477955970a49504cacb65f60f6d369fd0c04f", "tags": ["removes-person-stops", "changes-judgement"], "line": "r315: a build file a test_surface glob matches is judged by its changed lines; a search path, language or dependency pin passes without the person"}
+{"commit": "7bdd4dc7c5724c8fb771e095a7f5888d1a5580ed", "tags": ["removes-person-stops"], "line": "r326: a test-surface stop prints one person command, core.weakening approve"}
+{"commit": "43f1e1dcd43c27a8e939b3b6c791d3ff98bfcd1c", "tags": ["contract", "removes-person-stops"], "line": "r346: core.follow_core check at each safe point; under the person's standing decision follow_core_main the agent re-pins to core main itself", "marker": "core/follow_core.py"}

@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-19T10:54:25+00:00",
+  "fields": [
+    "library.revision",
+    "rights.licence",
+    "delivery.upstream_pr",
+    "verification.allow_not_verified",
+    "rights.distribution_model",
+    "autonomy.contact",
+    "budgets.iterations",
+    "optimization.hyperloom",
+    "optimization.gain_is_acceptance",
+    "optimization.go_threshold",
+    "confidentiality.external_llm",
+    "confidentiality.rented_machine",
+    "data.may_leave_host",
+    "machine.shared",
+    "done.definition",
+    "budgets.yaml:per_work_unit.default.max_iterations",
+    "budgets.yaml:per_work_unit.default.max_wall_clock_s",
+    "budgets.yaml:per_work_unit.default.max_patch_count",
+    "budgets.yaml:per_work_unit.default.max_diff_lines",
+    "budgets.yaml:per_project.max_iterations",
+    "budgets.yaml:per_project.max_wall_clock_s",
+    "budgets.yaml:per_project.max_patch_count",
+    "budgets.yaml:per_project.max_diff_lines"
+  ]
+}

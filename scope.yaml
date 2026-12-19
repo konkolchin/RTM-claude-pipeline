@@ -1,0 +1,133 @@
+# The onboarding scope of this enablement project (schema scope.v1,
+# contracts/scope.schema.json of the core). Every field starts unanswered.
+# The agent fills it in with the human during onboarding, asking in batches
+# (see playbooks/onboarding.md); null, a blank string or `unknown` is no answer. Check with:
+#
+#     python3.10 -I .core/bin/aec core.scope check
+#
+# Exit 0 complete, 1 incomplete (the open fields are named), 2 malformed.
+#
+# An answer the agent PROPOSES and the person has not yet confirmed is listed
+# in `provisional:` below by its field path (budgets caps as
+# budgets.yaml:per_project.max_iterations). check names each and still exits
+# 0, so work goes on; the freeze and the delivery refuse until the person
+# confirms each one by removing it from the list. `answered:` may record
+# where the person's answers came from.
+schema_version: scope.v1
+provisional: []
+answered:
+  "autonomy.mode": "person: kkolchin4, in chat: \"a\""
+  "library.repository": "person: kkolchin4, opening message"
+  "library.revision": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was repo: git ls-remote HEAD (2025-07-18))"
+  "rights.licence": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was repo: LICENSE)"
+  "targets": "person: kkolchin4, opening message: \"The target is the AMD GPU on this machine\""
+  "library.out_of_scope": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was repo: *.cu, Makefile at 8ff789c)"
+  "data.sets": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was repo: *.cu, Makefile at 8ff789c)"
+  "correctness.reference_source": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was repo: *.cu, Makefile at 8ff789c)"
+  "correctness.nvidia_available": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was probe: lspci (only AMD Navi 31 and Raphael iGPU present))"
+  "delivery.third_party_compat_layers": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was default: standard-route rule)"
+  "delivery.per_target": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was default: one delivery for all targets)"
+  "delivery.form": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was default: a patch series over the pinned upstream revision)"
+  "delivery.upstream_pr": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: no upstream pull request unless the person asks)"
+  "verification.allow_not_verified": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: every target must verify (one target))"
+  "rights.distribution_model": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: the patches carry the upstream licence)"
+  "autonomy.contact": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: the person answers in the session)"
+  "budgets.iterations": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
+  "optimization.hyperloom": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: enablement only, no optimisation)"
+  "optimization.metric": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was default: no optimisation, so no metric)"
+  "optimization.gain_is_acceptance": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a speed-up is not the acceptance)"
+  "optimization.go_threshold": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a level is go when its forecast upper bound reaches L2 1.05x, L3 1.15x)"
+  "confidentiality.external_llm": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was policy: open-source/permissive only (the core ports no client-private code))"
+  "confidentiality.rented_machine": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was policy: open-source/permissive only (the core ports no client-private code))"
+  "data.may_leave_host": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was policy: open-source/permissive only (the core ports no client-private code))"
+  "machine.shared": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a host is shared until the person says it is not)"
+  "done.definition": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: the core's verdict, reproduced on the target card)"
+  "budgets.yaml:per_work_unit.default.max_iterations": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_work_unit.default.max_wall_clock_s": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_work_unit.default.max_patch_count": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_work_unit.default.max_diff_lines": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_project.max_iterations": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_project.max_wall_clock_s": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_project.max_patch_count": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_project.max_diff_lines": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
+  "library.workload": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was repo: *.cu, Makefile at 8ff789c)"
+  "correctness.tolerances": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was repo: *.cu, Makefile at 8ff789c)"
+  "machine.network": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was probe: git ls-remote/clone of github.com succeeded)"
+  "machine.containers": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was probe: docker --version (29.1.3; user in group docker); podman absent)"
+  "machine.own_local_card": "probe: core.own_card: no card read, the host is not the project's alone"
+  "verification.mode": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
+  "git.agent_may": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
+  "done.recipients": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
+  "machine.sudo": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
+  "optimization.level": "person: accepted proposal (\"yes\")"
+  "budgets.llm_spend": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
+  "budgets.deadline": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
+  "verification.rental_budget": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
+  "budgets.gpu_credits": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
+  "git.remote": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
+library:
+  repository: "https://github.com/Rtoax/2D3D-TI-FD-RTM-cuda" # upstream repository URL
+  revision: "8ff789ca8fb5acc08a672561722488077b50ae8a" # commit or release
+  workload: "All six upstream programs (tti2d_acousticFD, tti2d_elasticFD, tti2d_acousticRTM, vti2d_FD_RTM, vti3Dfd, vti3Drtm) built with hipcc for the target and run on reduced-size synthetic layered models; judged outputs are shot gathers, snapshots, migration images, illumination and ADCIGs" # the concrete computation
+  out_of_scope: ["the CUDA build path (kept as upstream, not maintained)", "full-size production models (e.g. 625-shot 3D RTM) as a correctness gate", "multi-GPU", "the plotting/PNG assets"] # list of what is out of scope
+targets: ["gfx1100"]      # list of target ids (profiles in amd/targets/)
+delivery:
+  per_target: false       # true: one delivery per target; false: one for all
+  form: "patch_series"    # patch_series | fork_branch | package | container
+  upstream_pr: false      # true if an upstream pull request is intended
+  third_party_compat_layers: false # may a third-party CUDA-on-AMD layer be used; propose false
+verification:
+  mode: "local"           # local | remote | rented
+  rental_budget: 0        # USD for a rented machine; 0 when none
+  allow_not_verified: []    # target ids that may stay not verified (pass_partial); never a gate; [] with one target
+rights:
+  licence: "GPL-3.0-only"
+  distribution_model: "upstream licence"
+correctness:
+  reference_source: "cpu" # cpu | cuda | analytical
+  tolerances: "per output array vs the independent CPU reference: relative L2 error <= 1e-4 and max abs error <= 1e-3 x max|ref|; any NaN or Inf fails" # metrics and tolerances
+  nvidia_available: false # true if an NVIDIA card is available for comparison
+autonomy:
+  mode: "full"            # hitl | autonomous
+  contact: "this agent session" # how to reach the human
+budgets:
+  deadline: "none"
+  iterations: 20
+  llm_spend: "unlimited"  # USD, or unlimited (the human's decision: not capped); nothing in the core enforces it
+  gpu_credits: 0          # USD
+optimization:
+  hyperloom: "none"       # required | wanted | none
+  metric: "none"
+  gain_is_acceptance: false
+  level: "L1"             # L1 | L2 | L3: the port level aimed at; the person's answer. With L1,
+                          # go_threshold, attempt, budget and machine.own_local_card need no answer
+  go_threshold: {"L2": 1.05, "L3": 1.15} # per level: {L2: X, L3: Y}; a level is go when its forecast upper bound
+                          # reaches it; proposed {L2: 1.05, L3: 1.15}
+  attempt: null           # always | by_forecast: attempt every level, or only those the forecast calls go
+  budget: null            # spend, the person's only: {L2: {hours: H, attempts: N}, L3: {...}}
+levels:                   # the person's only, optional: how each level's try set restarts
+  L2:
+    restart_policy: null  # manual (default): only core.milestone restart; on_repin: also your core re-pin
+    max_restarts: null    # restarts that count, manual and automatic together; default 2
+  L3:
+    restart_policy: null
+    max_restarts: null
+confidentiality:
+  external_llm: true      # may code and data go to an external LLM provider
+  rented_machine: true    # may code and data go to a rented machine
+data:
+  sets: ["synthetic layered VTI/TTI models (vel, epsilon, delta, theta), generated deterministically by an adapter script with a fixed seed; upstream ships no model files"] # list of test data sets
+  may_leave_host: true
+machine:
+  shared: true
+  sudo: false
+  containers: true
+  network: true
+  own_local_card: false   # a mirror: core.scope propose copies the host's own-card claim here.
+                          # No gate reads it: the claim itself (core.own_card) stops the series
+git:
+  remote: "https://github.com/konkolchin/RTM-claude-pipeline" # where the project repository lives
+  agent_may: ["commit"]   # list of what the agent may do in git
+done:
+  definition: "verdict 0 reproduced on the Instinct target" # what counts as done
+  recipients: ["kkolchin4"] # list of who receives what

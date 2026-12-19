@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "portfolio-select.v1 -- the survivors taken to the full gate",
+  "description": "Written once by core.portfolio select to evidence/portfolio-select/L3.json, after every idea has a trial or the portfolio's trial budget is spent. selected: the survivors by whole-program speed-up (ties: the higher ceiling, then the id), at most optimization.portfolio.select of them; each then goes through core.milestone try, unchanged. not_selected: every other trial, with its why (ranked-below for a survivor past the count). Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "level",
+    "portfolio_sha256",
+    "selected",
+    "not_selected",
+    "untrialed",
+    "trial_count",
+    "trial_hours",
+    "selected_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "portfolio-select.v1"
+    },
+    "level": {
+      "const": "L3"
+    },
+    "portfolio_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "selected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "idea",
+          "speedup"
+        ],
+        "properties": {
+          "idea": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,39}$"
+          },
+          "speedup": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "not_selected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "idea",
+          "why",
+          "speedup"
+        ],
+        "properties": {
+          "idea": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,39}$"
+          },
+          "speedup": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "why": {
+            "enum": [
+              "ranked-below",
+              "below-noise",
+              "slower",
+              "too-few-runs",
+              "red-repeat",
+              "void-repeat",
+              "build",
+              "accuracy",
+              "timeout",
+              "blocked"
+            ]
+          }
+        }
+      }
+    },
+    "untrialed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,39}$"
+      }
+    },
+    "trial_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "trial_hours": {
+      "type": "number",
+      "minimum": 0
+    },
+    "selected_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

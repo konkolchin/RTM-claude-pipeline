@@ -1,0 +1,515 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "milestone.v1 -- one closed port level",
+  "description": "Written by core.milestone close to evidence/milestones/<level>.json; the project commit that holds the level's series is tagged level/<level>. Accuracy is against the same frozen reference and tolerances at every level. card_role says whether the time was measured on a development or an acceptance card; a development milestone is never an Instinct result. status closed is a measured level, a 0% included; status not_attempted is a level skipped on a no-go forecast under optimization.attempt by_forecast: it has no time, no profile and no measured speed-up, cites its forecast's bound and point guess, carries a reason, and is never a 0%. The tag, commit and runtime_sha256 are what rebuilds the level outside the pipeline. L1 has no forecast and is always closed. The next level's forecast is made from this milestone's profile after the close, so it is not part of the record. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "level",
+    "tag",
+    "commit",
+    "recipe_hash",
+    "runtime_sha256",
+    "target",
+    "card_role",
+    "accuracy",
+    "time",
+    "profile",
+    "changes",
+    "forecast",
+    "forecast_vs_result",
+    "status",
+    "reason",
+    "closed_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "milestone.v1"
+    },
+    "level": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "tag": {
+      "enum": [
+        "level/L1",
+        "level/L2",
+        "level/L3"
+      ]
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "recipe_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "card_role": {
+      "enum": [
+        "development",
+        "acceptance"
+      ]
+    },
+    "accuracy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verdict_exit",
+        "worst"
+      ],
+      "properties": {
+        "verdict_exit": {
+          "type": "integer"
+        },
+        "worst": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "metric",
+              "deviation",
+              "tolerance",
+              "kind"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deviation": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "kind": {
+                "enum": [
+                  "abs",
+                  "rel"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "time": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bench",
+            "compare"
+          ],
+          "properties": {
+            "bench": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "compare": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "against",
+                    "exit",
+                    "text"
+                  ],
+                  "properties": {
+                    "against": {
+                      "enum": [
+                        "L1",
+                        "L2",
+                        "L3"
+                      ]
+                    },
+                    "exit": {
+                      "type": "integer"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kept",
+        "dropped",
+        "bisected_out"
+      ],
+      "properties": {
+        "kept": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "reason"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "dropped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "reason"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "bisected_out": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "reason"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "forecast": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "forecast_vs_result": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "upper_bound",
+            "point_guess",
+            "measured_speedup"
+          ],
+          "properties": {
+            "upper_bound": {
+              "type": "number",
+              "minimum": 1
+            },
+            "point_guess": {
+              "type": "number",
+              "minimum": 1
+            },
+            "measured_speedup": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "closed",
+        "not_attempted"
+      ]
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ]
+    },
+    "closed_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "not_attempted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "level": {
+            "enum": [
+              "L2",
+              "L3"
+            ]
+          },
+          "time": {
+            "type": "null"
+          },
+          "profile": {
+            "type": "null"
+          },
+          "forecast": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "changes": {
+            "properties": {
+              "kept": {
+                "maxItems": 0
+              },
+              "dropped": {
+                "maxItems": 0
+              },
+              "bisected_out": {
+                "maxItems": 0
+              }
+            }
+          },
+          "forecast_vs_result": {
+            "type": "object",
+            "properties": {
+              "measured_speedup": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "time": {
+            "type": "object"
+          },
+          "reason": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "level": {
+            "const": "L1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "forecast": {
+            "type": "null"
+          },
+          "forecast_vs_result": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "forecast": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "forecast_vs_result": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "closed"
+          },
+          "level": {
+            "enum": [
+              "L2",
+              "L3"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "forecast_vs_result": {
+            "properties": {
+              "measured_speedup": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

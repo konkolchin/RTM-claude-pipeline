@@ -1,0 +1,67 @@
+# Radeon RX 7900 XTX (Navi 31). Written from the live captures in
+# tests/fixtures/amd/gfx1100/ (see the README there); every value below is
+# read from one of them:
+#   arch, wave_size   02-rocminfo.txt and 03-rocminfo-unmasked.txt
+#                     (agent Name, Wavefront Size)
+#   product_match     04-rocm-smi-showproductname.txt (Card Series line;
+#                     it does not hit the integrated GPU's line)
+#   rocm              tests/fixtures/captured/porewise/24-host-facts.txt
+#                     (/opt/rocm/.info/version on the same host, same day)
+id: gfx1100
+family: radeon
+arch: gfx1100
+wave_size: 32
+product_match: 'Card Series:\s+Radeon RX 7900 XTX\s*$'
+rocm: ["7.0.2"]
+verified: true
+# The development card (AGENTS.md: a development host is not the target): a pass on it is a
+# working claim, exit 5; the result that counts is the AMD Instinct's.
+role: development
+captured:
+  command: "rocm-smi --showpids; rocminfo; env -u ROCR_VISIBLE_DEVICES rocminfo; rocm-smi --showproductname"
+  date: "2026-11-18T16:16:07Z"
+  host: amd-rx7900xtx
+# The run wrapper (Task B3c): a device run of this target is sampled by amd.sampler, which
+# writes the telemetry the provenance gate judges. The core substitutes the four
+# placeholders as whole elements; {aec} is the core's bin/aec launcher.
+run_wrapper: ["{python}", "-I", "{aec}", "amd.sampler", "--target", "{target}", "--out", "{telemetry}", "--"]
+# Performance facts for core.forecast (task P2). Device-reported values are read from
+# 02-rocminfo.txt (agent 2, the 7900 XTX); the rest are quoted from AMD's documents.
+# A value derived by arithmetic says so in its source.
+perf:
+  compute_units:
+    value: 96
+    unit: CU
+    source: "rocminfo, tests/fixtures/amd/gfx1100/02-rocminfo.txt, agent gfx1100: 'Compute Unit: 96'"
+  peak_bandwidth_gbs:
+    value: 960
+    unit: GB/s
+    source: "AMD Radeon RX 7900 XTX product page, 'Memory Bandwidth: Up to 960 GB/s', https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html"
+  lds_bytes_per_cu:
+    value: 65536
+    unit: bytes
+    source: "rocminfo, tests/fixtures/amd/gfx1100/02-rocminfo.txt, agent gfx1100 pool 'Segment: GROUP', 'Size: 64(0x40) KB'; AMD RDNA3 ISA guide (15-Aug-2023) section 3.3.4: two 64kB LDS blocks per WGP, one per CU, https://docs.amd.com/v/u/en-US/rdna3-shader-instruction-set-architecture-feb-2023_0"
+  vgprs_per_simd:
+    value: 1536
+    unit: 32-bit VGPRs per SIMD, each wave32 lane wide
+    source: "AMD RDNA3 ISA guide (15-Aug-2023) section 3.3.2.1, 'Devices which have 1536 VGPRs per SIMD' (the guide names no device), https://docs.amd.com/v/u/en-US/rdna3-shader-instruction-set-architecture-feb-2023_0; consistent with ROCm gpu-specs, RX 7900 XTX 'VGPR File 768 KiB' per WGP = 4 SIMDs x 1536 x 32 lanes x 4 B (arithmetic ours), https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html"
+  sgprs_per_wave:
+    value: 106
+    unit: SGPRs per wave
+    source: "AMD RDNA3 ISA guide (15-Aug-2023) section 3.3.1, '106 normal SGPRs', https://docs.amd.com/v/u/en-US/rdna3-shader-instruction-set-architecture-feb-2023_0"
+  wave_sizes:
+    value: [32, 64]
+    unit: lanes
+    source: "AMD RDNA3 ISA guide (15-Aug-2023) section 2.1, wave32 and wave64, https://docs.amd.com/v/u/en-US/rdna3-shader-instruction-set-architecture-feb-2023_0; rocminfo reports the default 'Wavefront Size: 32'"
+  matrix_unit:
+    value: wmma
+    unit: instruction family
+    source: "AMD RDNA3 ISA guide (15-Aug-2023) section 7.9, V_WMMA_* instructions, https://docs.amd.com/v/u/en-US/rdna3-shader-instruction-set-architecture-feb-2023_0"
+  l2_bytes:
+    value: 6291456
+    unit: bytes
+    source: "rocminfo, tests/fixtures/amd/gfx1100/02-rocminfo.txt, agent gfx1100 cache 'L2: 6144(0x1800) KB' (x 1024 bytes)"
+  infinity_cache_bytes:
+    value: 100663296
+    unit: bytes
+    source: "rocminfo, tests/fixtures/amd/gfx1100/02-rocminfo.txt, agent gfx1100 cache 'L3: 98304(0x18000) KB' (x 1024 bytes)"
