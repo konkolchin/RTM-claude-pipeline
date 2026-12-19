@@ -31,11 +31,18 @@ CXXFLAGS = ["-O3"]
 
 
 def target_arch(target: str) -> str:
-    import yaml
+    """The offload arch of a target: its profile's top-level `arch:` when a profile is at hand
+    (read without PyYAML, which a delivery's fresh venv does not have), else the target name
+    itself when it is an arch (gfx...): a delivery carries no core and no target profiles."""
+    import re
     for d in (ROOT / "targets", ROOT / ".core" / "amd" / "targets"):
         f = d / f"{target}.yaml"
         if f.is_file():
-            return yaml.safe_load(f.read_text())["arch"]
+            m = re.search(r"^arch:\s*[\"']?([A-Za-z0-9_:+-]+)", f.read_text(), re.M)
+            if m:
+                return m.group(1)
+    if re.fullmatch(r"gfx[0-9a-f]+", target):
+        return target
     raise FileNotFoundError(f"no target profile for {target!r}")
 
 
