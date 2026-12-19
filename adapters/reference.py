@@ -34,6 +34,16 @@ import rtm_cases as rc  # noqa: E402
 TOL_L2_REL = 1.0e-4
 TOL_RELERR = 1.0e-4
 TOL_MAXERR = 1.0e-3
+# The RTM images (2D migration images and every angle gather): 3e-2 for l2, relerr_l2 and maxerr,
+# the person's decision of 2026-12-19 (kkolchin4). Their cancellation and angle binning make them
+# move by up to ~2e-2 under a change of rounding alone (the frozen CPU code rebuilt with FMA).
+TOL_RTM_IMAGE = 3.0e-2
+RTM_IMAGE_FILES = {
+    ("tti2d_acousticRTM", "BP_migration.dat"), ("tti2d_acousticRTM", "BP_adcigs.dat"),
+    ("vti2d_RTM", "migration.dat"), ("vti2d_RTM", "adcigs.dat"),
+    ("vti2d_RTM", "smiled_adcigs.dat"), ("vti2d_RTM", "stkadcigs.dat"),
+    ("vti3Drtm", "waxian_adcigs.dat"),
+}
 
 
 # ---------------------------------------------------------------- build (CPU, no GPU)
@@ -103,12 +113,14 @@ def do_build(outdir: Path) -> int:
             files[name] = {"sample": rel, "stride": st["stride"], "count": st["count"], "judged": st["judged"],
                            "adcig": case["adcig"].get(name), "cpu_stats": st}
             m = lambda s: rc.metric_name(case["id"], name, s)  # noqa: E731
+            image = (case["id"], name) in RTM_IMAGE_FILES
+            t_l2, t_rel, t_max = (TOL_RTM_IMAGE,) * 3 if image else (TOL_L2_REL, TOL_RELERR, TOL_MAXERR)
             metrics += [
                 {"name": m("count"), "reference": st["count"], "tolerance": 0, "kind": "abs"},
                 {"name": m("nonfinite"), "reference": 0, "tolerance": 0, "kind": "abs"},
-                {"name": m("l2"), "reference": st["l2"], "tolerance": TOL_L2_REL, "kind": "rel"},
-                {"name": m("relerr_l2"), "reference": 0, "tolerance": TOL_RELERR, "kind": "abs"},
-                {"name": m("maxerr"), "reference": 0, "tolerance": TOL_MAXERR, "kind": "abs"},
+                {"name": m("l2"), "reference": st["l2"], "tolerance": t_l2, "kind": "rel"},
+                {"name": m("relerr_l2"), "reference": 0, "tolerance": t_rel, "kind": "abs"},
+                {"name": m("maxerr"), "reference": 0, "tolerance": t_max, "kind": "abs"},
             ]
             if st["nonfinite"]:
                 print(f"[reference build] note: CPU reference {case['id']}/{name} has {st['nonfinite']} "

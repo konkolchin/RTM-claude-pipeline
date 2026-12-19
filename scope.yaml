@@ -51,7 +51,7 @@ answered:
   "budgets.yaml:per_project.max_patch_count": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
   "budgets.yaml:per_project.max_diff_lines": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults) (confirmed; was default: a starting cap, the person tunes it)"
   "library.workload": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was repo: *.cu, Makefile at 8ff789c)"
-  "correctness.tolerances": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was repo: *.cu, Makefile at 8ff789c)"
+  "correctness.tolerances": "person: kkolchin4, in chat: \"Set tolerance to 3e-2 for all\", then chose \"RTM images only\" and option 1"
   "machine.network": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was probe: git ls-remote/clone of github.com succeeded)"
   "machine.containers": "delegated: level full, set by kkolchin4 at 2026-12-19T10:53:00+00:00 (confirmed; was probe: docker --version (29.1.3; user in group docker); podman absent)"
   "machine.own_local_card": "probe: core.own_card: no card read, the host is not the project's alone"
@@ -85,7 +85,7 @@ rights:
   distribution_model: "upstream licence"
 correctness:
   reference_source: "cpu" # cpu | cuda | analytical
-  tolerances: "per output array vs the independent CPU reference: relative L2 error <= 1e-4 and max abs error <= 1e-3 x max|ref|; any NaN or Inf fails" # metrics and tolerances
+  tolerances: "per output array vs the independent CPU reference: relative L2 error <= 1e-4 and max abs error <= 1e-3 x max|ref|; for the RTM images (the 2D migration images and every angle gather) relative L2 error, max abs error and L2 norm <= 3e-2; any NaN or Inf fails" # metrics and tolerances
   nvidia_available: false # true if an NVIDIA card is available for comparison
 autonomy:
   mode: "full"            # hitl | autonomous
