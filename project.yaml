@@ -15,10 +15,10 @@ components:
     patches: patches/rtm
 targets: [gfx1100]
 adapters:
-  test_runner: [python3.10, adapters/test_runner.py]
-  reference:   [python3.10, adapters/reference.py]
+  test_runner: [python3.10, adapters/test_runner.py, "{tree:rtm}"]
+  reference:   [python3.10, adapters/reference.py, "{tree:rtm}"]
   provenance:  [python3.10, adapters/provenance.py]
-  build:       [python3.10, adapters/build.py]
+  build:       [python3.10, adapters/build.py, "{tree:rtm}"]
 layers:
   - id: L0
     title: host
@@ -29,12 +29,19 @@ layers:
     gates:
       - {id: reference_freeze, scope: common, required: true}
       - {id: weakening, scope: common, required: true}
+      - {id: selftest, scope: common, required: true}
   - id: L2
     title: correctness on the GPU
     gates:
+      - {id: build, scope: per_target, required: true}
       - {id: tests, scope: per_target, required: true}
       - {id: reference, scope: per_target, required: true}
       - {id: provenance, scope: per_target, required: true}
+  - id: L3
+    title: delivery
+    gates:
+      - {id: delivery_structure, scope: common, required: true}
+      - {id: delivery_isolated, scope: per_target, required: true}
 # The test surface: everything that decides WHAT is tested and what counts as
 # passing, as globs relative to each component's source tree (the paths a patch
 # names). The weakening gate fences it: a patch series that touches any of it

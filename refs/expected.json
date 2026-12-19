@@ -1,0 +1,755 @@
+{
+ "schema_version": "reference_expected.v1",
+ "metrics": [
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat:count",
+   "reference": 480600,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat:l2",
+   "reference": 3.452909384,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat:count",
+   "reference": 2240000,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat:l2",
+   "reference": 12.08944612,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat:count",
+   "reference": 4978422,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat:l2",
+   "reference": 33049.5751,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat:count",
+   "reference": 5010500,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat:l2",
+   "reference": 51496.16716,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat:count",
+   "reference": 66410500,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat:l2",
+   "reference": 0.8535619893,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat:count",
+   "reference": 1021700,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat:l2",
+   "reference": 9315.576826,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat:count",
+   "reference": 1021700,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat:l2",
+   "reference": 2.824282485,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat:count",
+   "reference": 30603400,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat:l2",
+   "reference": 6.105711224,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_snap.dat:count",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_snap.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_snap.dat:l2",
+   "reference": 0.0,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_snap.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_snap.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat:count",
+   "reference": 40401,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat:l2",
+   "reference": 67429414.77,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/shot.dat:count",
+   "reference": 2011005,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/shot.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/shot.dat:l2",
+   "reference": 967.5814376,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/shot.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat:count",
+   "reference": 2828070,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat:l2",
+   "reference": 0.697303053,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat:count",
+   "reference": 40401,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat:l2",
+   "reference": 71916715.86,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat:count",
+   "reference": 40401,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat:l2",
+   "reference": 4.51832432,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat:count",
+   "reference": 2011005,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat:l2",
+   "reference": 1138.773897,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat:count",
+   "reference": 113120,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat:l2",
+   "reference": 0.1377974541,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat:count",
+   "reference": 40401,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat:l2",
+   "reference": 1.915601798,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:count",
+   "reference": 135992101,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:l2",
+   "reference": 3.209822007,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Dfd/waxian_snap.dat:count",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Dfd/waxian_snap.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Dfd/waxian_snap.dat:l2",
+   "reference": 0.0,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_snap.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Dfd/waxian_snap.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat:count",
+   "reference": 527839065,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat:l2",
+   "reference": 11.77076801,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat:count",
+   "reference": 8120601,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat:l2",
+   "reference": 2982.081525,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat:count",
+   "reference": 8120601,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat:l2",
+   "reference": 151.5046802,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat:count",
+   "reference": 8120601,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat:l2",
+   "reference": 91.37044802,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat:count",
+   "reference": 60641901,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat:l2",
+   "reference": 5.530505923,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_snap.dat:count",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_snap.dat:nonfinite",
+   "reference": 0,
+   "tolerance": 0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_snap.dat:l2",
+   "reference": 0.0,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_snap.dat:relerr_l2",
+   "reference": 0,
+   "tolerance": 0.0001,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_snap.dat:maxerr",
+   "reference": 0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  }
+ ]
+}

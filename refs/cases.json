@@ -1,0 +1,506 @@
+{
+ "cases": {
+  "tti2d_acousticFD": {
+   "argv": [],
+   "env": {},
+   "files": {
+    "thrust_shot_unstable.dat": {
+     "adcig": null,
+     "count": 480600,
+     "cpu_stats": {
+      "count": 480600,
+      "judged": 480600,
+      "l2": 3.452909384,
+      "maxabs": 0.0674052611,
+      "nonfinite": 0,
+      "nsample": 96120,
+      "stride": 5,
+      "sum": 0.00746020925
+     },
+     "judged": 480600,
+     "sample": "samples/tti2d_acousticFD/thrust_shot_unstable.dat.bin",
+     "stride": 5
+    },
+    "thrust_snap_unstable.dat": {
+     "adcig": null,
+     "count": 2240000,
+     "cpu_stats": {
+      "count": 2240000,
+      "judged": 2240000,
+      "l2": 12.08944612,
+      "maxabs": 0.5948028564,
+      "nonfinite": 0,
+      "nsample": 117895,
+      "stride": 19,
+      "sum": 1.916113024
+     },
+     "judged": 2240000,
+     "sample": "samples/tti2d_acousticFD/thrust_snap_unstable.dat.bin",
+     "stride": 19
+    }
+   },
+   "program": "tti2d_acousticFD"
+  },
+  "tti2d_acousticRTM": {
+   "argv": [],
+   "env": {
+    "RTM_NS": "2"
+   },
+   "files": {
+    "BP_adcigs.dat": {
+     "adcig": [
+      65,
+      601
+     ],
+     "count": 66410500,
+     "cpu_stats": {
+      "count": 66410500,
+      "judged": 1021700,
+      "l2": 0.8535619893,
+      "maxabs": 0.1560260707,
+      "nonfinite": 0,
+      "nsample": 92882,
+      "stride": 11,
+      "sum": 0.05442410105
+     },
+     "judged": 1021700,
+     "sample": "samples/tti2d_acousticRTM/BP_adcigs.dat.bin",
+     "stride": 11
+    },
+    "BP_illumination.dat": {
+     "adcig": null,
+     "count": 1021700,
+     "cpu_stats": {
+      "count": 1021700,
+      "judged": 1021700,
+      "l2": 9315.576826,
+      "maxabs": 6541.988281,
+      "nonfinite": 0,
+      "nsample": 92882,
+      "stride": 11,
+      "sum": 1115805.435
+     },
+     "judged": 1021700,
+     "sample": "samples/tti2d_acousticRTM/BP_illumination.dat.bin",
+     "stride": 11
+    },
+    "BP_migration.dat": {
+     "adcig": null,
+     "count": 1021700,
+     "cpu_stats": {
+      "count": 1021700,
+      "judged": 1021700,
+      "l2": 2.824282485,
+      "maxabs": 0.6129022837,
+      "nonfinite": 0,
+      "nsample": 92882,
+      "stride": 11,
+      "sum": -1.726666785e-06
+     },
+     "judged": 1021700,
+     "sample": "samples/tti2d_acousticRTM/BP_migration.dat.bin",
+     "stride": 11
+    },
+    "BP_shot_cal.dat": {
+     "adcig": null,
+     "count": 30603400,
+     "cpu_stats": {
+      "count": 30603400,
+      "judged": 30603400,
+      "l2": 6.105711224,
+      "maxabs": 0.05122018978,
+      "nonfinite": 0,
+      "nsample": 128048,
+      "stride": 239,
+      "sum": 1.422441481
+     },
+     "judged": 30603400,
+     "sample": "samples/tti2d_acousticRTM/BP_shot_cal.dat.bin",
+     "stride": 239
+    },
+    "BP_snap.dat": {
+     "adcig": null,
+     "count": 0,
+     "cpu_stats": {
+      "count": 0,
+      "judged": 0,
+      "l2": 0.0,
+      "maxabs": 0.0,
+      "nonfinite": 0,
+      "nsample": 0,
+      "stride": 1,
+      "sum": 0.0
+     },
+     "judged": 0,
+     "sample": "samples/tti2d_acousticRTM/BP_snap.dat.bin",
+     "stride": 1
+    }
+   },
+   "program": "tti2d_acousticRTM"
+  },
+  "tti2d_elasticFD": {
+   "argv": [],
+   "env": {
+    "RTM_NS": "2"
+   },
+   "files": {
+    "thrust_shot_stable.dat": {
+     "adcig": null,
+     "count": 4978422,
+     "cpu_stats": {
+      "count": 4978422,
+      "judged": 4978422,
+      "l2": 33049.5751,
+      "maxabs": 429.186676,
+      "nonfinite": 0,
+      "nsample": 121425,
+      "stride": 41,
+      "sum": 338925.2382
+     },
+     "judged": 4978422,
+     "sample": "samples/tti2d_elasticFD/thrust_shot_stable.dat.bin",
+     "stride": 41
+    },
+    "thrust_snap_stable.dat": {
+     "adcig": null,
+     "count": 5010500,
+     "cpu_stats": {
+      "count": 5010500,
+      "judged": 5010500,
+      "l2": 51496.16716,
+      "maxabs": 965.5215454,
+      "nonfinite": 0,
+      "nsample": 122208,
+      "stride": 41,
+      "sum": 26417.12306
+     },
+     "judged": 5010500,
+     "sample": "samples/tti2d_elasticFD/thrust_snap_stable.dat.bin",
+     "stride": 41
+    }
+   },
+   "program": "tti2d_elasticFD"
+  },
+  "vti2d_FD": {
+   "argv": [
+    "kind=1"
+   ],
+   "env": {},
+   "files": {
+    "illumination.dat": {
+     "adcig": null,
+     "count": 40401,
+     "cpu_stats": {
+      "count": 40401,
+      "judged": 40401,
+      "l2": 67429414.77,
+      "maxabs": 28687000.0,
+      "nonfinite": 0,
+      "nsample": 40401,
+      "stride": 1,
+      "sum": 3467189177.0
+     },
+     "judged": 40401,
+     "sample": "samples/vti2d_FD/illumination.dat.bin",
+     "stride": 1
+    },
+    "shot.dat": {
+     "adcig": null,
+     "count": 2011005,
+     "cpu_stats": {
+      "count": 2011005,
+      "judged": 2011005,
+      "l2": 967.5814376,
+      "maxabs": 20.27009964,
+      "nonfinite": 0,
+      "nsample": 118295,
+      "stride": 17,
+      "sum": 83.64733115
+     },
+     "judged": 2011005,
+     "sample": "samples/vti2d_FD/shot.dat.bin",
+     "stride": 17
+    }
+   },
+   "program": "vti2d_FD_RTM"
+  },
+  "vti2d_RTM": {
+   "argv": [
+    "kind=2"
+   ],
+   "env": {},
+   "files": {
+    "adcigs.dat": {
+     "adcig": [
+      70,
+      201
+     ],
+     "count": 2828070,
+     "cpu_stats": {
+      "count": 2828070,
+      "judged": 40401,
+      "l2": 0.697303053,
+      "maxabs": 0.07695804075,
+      "nonfinite": 0,
+      "nsample": 40401,
+      "stride": 1,
+      "sum": 21.27760774
+     },
+     "judged": 40401,
+     "sample": "samples/vti2d_RTM/adcigs.dat.bin",
+     "stride": 1
+    },
+    "illumination.dat": {
+     "adcig": null,
+     "count": 40401,
+     "cpu_stats": {
+      "count": 40401,
+      "judged": 40401,
+      "l2": 71916715.86,
+      "maxabs": 30248320.0,
+      "nonfinite": 0,
+      "nsample": 40401,
+      "stride": 1,
+      "sum": 3906828006.0
+     },
+     "judged": 40401,
+     "sample": "samples/vti2d_RTM/illumination.dat.bin",
+     "stride": 1
+    },
+    "migration.dat": {
+     "adcig": null,
+     "count": 40401,
+     "cpu_stats": {
+      "count": 40401,
+      "judged": 40401,
+      "l2": 4.51832432,
+      "maxabs": 0.5463461876,
+      "nonfinite": 0,
+      "nsample": 40401,
+      "stride": 1,
+      "sum": 5.437414075e-07
+     },
+     "judged": 40401,
+     "sample": "samples/vti2d_RTM/migration.dat.bin",
+     "stride": 1
+    },
+    "shot.dat": {
+     "adcig": null,
+     "count": 2011005,
+     "cpu_stats": {
+      "count": 2011005,
+      "judged": 2011005,
+      "l2": 1138.773897,
+      "maxabs": 23.01628876,
+      "nonfinite": 0,
+      "nsample": 118295,
+      "stride": 17,
+      "sum": -347.0411539
+     },
+     "judged": 2011005,
+     "sample": "samples/vti2d_RTM/shot.dat.bin",
+     "stride": 17
+    },
+    "smiled_adcigs.dat": {
+     "adcig": [
+      70,
+      201
+     ],
+     "count": 113120,
+     "cpu_stats": {
+      "count": 113120,
+      "judged": 1809,
+      "l2": 0.1377974541,
+      "maxabs": 0.04835934028,
+      "nonfinite": 0,
+      "nsample": 1809,
+      "stride": 1,
+      "sum": 0.761467554
+     },
+     "judged": 1809,
+     "sample": "samples/vti2d_RTM/smiled_adcigs.dat.bin",
+     "stride": 1
+    },
+    "stkadcigs.dat": {
+     "adcig": null,
+     "count": 40401,
+     "cpu_stats": {
+      "count": 40401,
+      "judged": 40401,
+      "l2": 1.915601798,
+      "maxabs": 0.2507717311,
+      "nonfinite": 0,
+      "nsample": 40401,
+      "stride": 1,
+      "sum": -1.600878932e-07
+     },
+     "judged": 40401,
+     "sample": "samples/vti2d_RTM/stkadcigs.dat.bin",
+     "stride": 1
+    }
+   },
+   "program": "vti2d_FD_RTM"
+  },
+  "vti3Dfd": {
+   "argv": [],
+   "env": {},
+   "files": {
+    "waxian_shot_1501_iso_mute.dat": {
+     "adcig": null,
+     "count": 135992101,
+     "cpu_stats": {
+      "count": 135992101,
+      "judged": 135992101,
+      "l2": 3.209822007,
+      "maxabs": 0.006526655983,
+      "nonfinite": 0,
+      "nsample": 130888,
+      "stride": 1039,
+      "sum": 9.196543354
+     },
+     "judged": 135992101,
+     "sample": "samples/vti3Dfd/waxian_shot_1501_iso_mute.dat.bin",
+     "stride": 1039
+    },
+    "waxian_snap.dat": {
+     "adcig": null,
+     "count": 0,
+     "cpu_stats": {
+      "count": 0,
+      "judged": 0,
+      "l2": 0.0,
+      "maxabs": 0.0,
+      "nonfinite": 0,
+      "nsample": 0,
+      "stride": 1,
+      "sum": 0.0
+     },
+     "judged": 0,
+     "sample": "samples/vti3Dfd/waxian_snap.dat.bin",
+     "stride": 1
+    }
+   },
+   "program": "vti3Dfd"
+  },
+  "vti3Drtm": {
+   "argv": [],
+   "env": {
+    "RTM_NS": "1",
+    "RTM_NSX": "1"
+   },
+   "files": {
+    "waxian_adcigs.dat": {
+     "adcig": [
+      65,
+      201
+     ],
+     "count": 527839065,
+     "cpu_stats": {
+      "count": 527839065,
+      "judged": 8120601,
+      "l2": 11.77076801,
+      "maxabs": 0.131510556,
+      "nonfinite": 0,
+      "nsample": 121203,
+      "stride": 67,
+      "sum": -3683.389356
+     },
+     "judged": 8120601,
+     "sample": "samples/vti3Drtm/waxian_adcigs.dat.bin",
+     "stride": 67
+    },
+    "waxian_illumination.dat": {
+     "adcig": null,
+     "count": 8120601,
+     "cpu_stats": {
+      "count": 8120601,
+      "judged": 8120601,
+      "l2": 2982.081525,
+      "maxabs": 2980.897461,
+      "nonfinite": 0,
+      "nsample": 121203,
+      "stride": 67,
+      "sum": 21953.75248
+     },
+     "judged": 8120601,
+     "sample": "samples/vti3Drtm/waxian_illumination.dat.bin",
+     "stride": 67
+    },
+    "waxian_migration.dat": {
+     "adcig": null,
+     "count": 8120601,
+     "cpu_stats": {
+      "count": 8120601,
+      "judged": 8120601,
+      "l2": 151.5046802,
+      "maxabs": 0.3145389259,
+      "nonfinite": 0,
+      "nsample": 121203,
+      "stride": 67,
+      "sum": 125060.0848
+     },
+     "judged": 8120601,
+     "sample": "samples/vti3Drtm/waxian_migration.dat.bin",
+     "stride": 67
+    },
+    "waxian_migration_laplace.dat": {
+     "adcig": null,
+     "count": 8120601,
+     "cpu_stats": {
+      "count": 8120601,
+      "judged": 8120601,
+      "l2": 91.37044802,
+      "maxabs": 0.8137779832,
+      "nonfinite": 0,
+      "nsample": 121203,
+      "stride": 67,
+      "sum": -3.263816609e-06
+     },
+     "judged": 8120601,
+     "sample": "samples/vti3Drtm/waxian_migration_laplace.dat.bin",
+     "stride": 67
+    },
+    "waxian_shot.dat": {
+     "adcig": null,
+     "count": 60641901,
+     "cpu_stats": {
+      "count": 60641901,
+      "judged": 60641901,
+      "l2": 5.530505923,
+      "maxabs": 0.0342156142,
+      "nonfinite": 0,
+      "nsample": 130977,
+      "stride": 463,
+      "sum": 7.835209571
+     },
+     "judged": 60641901,
+     "sample": "samples/vti3Drtm/waxian_shot.dat.bin",
+     "stride": 463
+    },
+    "waxian_snap.dat": {
+     "adcig": null,
+     "count": 0,
+     "cpu_stats": {
+      "count": 0,
+      "judged": 0,
+      "l2": 0.0,
+      "maxabs": 0.0,
+      "nonfinite": 0,
+      "nsample": 0,
+      "stride": 1,
+      "sum": 0.0
+     },
+     "judged": 0,
+     "sample": "samples/vti3Drtm/waxian_snap.dat.bin",
+     "stride": 1
+    }
+   },
+   "program": "vti3Drtm"
+  }
+ },
+ "schema": "rtm-cases.v1",
+ "source": {
+  "repo": "https://github.com/Rtoax/2D3D-TI-FD-RTM-cuda",
+  "sha": "8ff789ca8fb5acc08a672561722488077b50ae8a"
+ }
+}

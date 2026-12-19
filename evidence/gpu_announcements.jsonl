@@ -1,0 +1,1 @@
+{"at": "2026-12-19T11:18:40+00:00", "device_uuid": "GPU-3b0e1119eaef27ea", "expires_at": "2026-12-19T13:18:40+00:00", "freeze_commit": null, "gates": ["reference", "tests"], "holders": [{"name": "tti2d_elasticFD", "pid": 2692091}], "id": "ann-06835d78ac07", "kind": "announce", "max_passes": 3, "minutes": 90, "target": "gfx1100"}

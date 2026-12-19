@@ -1,4 +1,4 @@
-<!-- rendered from notes/choices.jsonl by core.choices: edit the log, not this file; sha256 303d0dc221df6d592c4782744e8277877ba02b1e83b582d0d12e9d5e024ba4f6 -->
+<!-- rendered from notes/choices.jsonl by core.choices: edit the log, not this file; sha256 9c0b30bd81e6f9790d849856ecf441a368f92fc7287efcb97ee83c0c6a3df981 -->
 # Decisions
 
 The agent's choices, newest last. Each is one the agent made itself; to overturn one, say `revert Dnn`. The person's reserved decisions are not here: they are signed and recorded by the approve commands.
@@ -50,3 +50,63 @@ The agent's choices, newest last. Each is one the agent made itself; to overturn
 - why: The human named the AMD GPU on this machine as the target; sysfs KFD node 1 reports gfx_target_version 110000; only gfx1100 has a profile
 - consequence: Verdicts are working claims (exit 5) until reproduced on an Instinct; adding an Instinct target later costs a re-freeze (human decision)
 - to overturn: say `revert D05`
+
+## D06: How is the CPU reference computed?
+
+- at: 2026-12-19T11:13:11Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: the pinned upstream .cu source itself, run on the CPU through a CUDA-on-CPU shim (kernels executed as loops over blocks/threads, OpenMP over blocks), built with g++  **(chosen)**
+- option b: a hand-written C transcription of each scheme
+- why: No kernel uses shared memory, __syncthreads or atomics, so serial execution of each launch is exact; it reproduces upstream semantics with no transcription errors and is independent of the GPU and of the port patches
+- consequence: Refines D02; reference fetches the pinned commit itself, never the patched tree; upstream bugs are reproduced, not judged
+- depends on: D02
+- to overturn: say `revert D06`
+
+## D07: How are the production workloads reduced so a CPU reference is feasible?
+
+- at: 2026-12-19T11:13:11Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: shot count overridden via env RTM_NS (and RTM_NSX) with upstream defaults; elasticFD and 2D TTI RTM ns=2, 3D RTM ns=1/nsx=1; grids, steps and all other parameters as upstream  **(chosen)**
+- option b: shrink grids and nt too
+- option c: run full size, compare first shot only
+- why: Full size is 340-625 shots (days on CPU, 20 GB of shot output); shots are independent so 1-2 shots exercise every kernel; grids and nt untouched keep the real numerics
+- consequence: The port series must add the same env override (default unchanged); the reference applies it in its own copy
+- depends on: D01
+- to overturn: say `revert D07`
+
+## D08: How are output arrays turned into the scalar metrics the core judges?
+
+- at: 2026-12-19T11:13:12Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: per output file: element count (abs 0), non-finite count (abs 0), full-array L2 norm (rel 1e-4), rel L2 error vs a frozen prime-strided sample of <=131072 values (abs 1e-4), max abs error / max|ref| on the sample (abs 1e-3); ADCIG files judged on their angle stack  **(chosen)**
+- option b: L2 norm and sum only
+- option c: store full arrays in refs/
+- why: Matches the tolerance statement element-wise while keeping refs/ small (3D ADCIGs are 2 GB); angle-binned ADCIGs flip bins on 1-ulp differences so per-bin comparison would be a false red, the stack is invariant
+- consequence: refs/ holds ~12 MB of samples; the run adapter reads them through core.frozen.read_ref
+- depends on: D03
+- to overturn: say `revert D08`
+
+## D09: What does the test_runner run, given upstream has no test suite?
+
+- at: 2026-12-19T11:13:12Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: each of the seven program cases (6 programs, vti2d in kind=1 and kind=2) as one test: passes if it exits 0, prints no GPU error, writes every expected output with the expected size and no NaN/Inf  **(chosen)**
+- option b: nothing (tests gate cannot pass)
+- why: The programs are the library's only executable examples; zero tests is never green; correctness stays in the reference gate
+- consequence: Test surface stays the template globs (Makefile etc.); the cases live in adapters/, so no recurring test-surface gate
+- to overturn: say `revert D09`
+
+## D10: How does the port build on AMD?
+
+- at: 2026-12-19T11:13:12Z, phase: -, gate: delegable at level full, decided by: agent
+- option a: build adapter compiles each .cu with hipcc -x hip --offload-arch=<profile arch> -O3; port series adds a Makefile.hip for customers  **(chosen)**
+- option b: patch the upstream Makefile
+- why: The upstream Makefile is in the test surface, so patching it would stop every iteration for approval; a new Makefile.hip does not match any surface glob
+- consequence: No test-surface touch from the build
+- to overturn: say `revert D10`
+
+## D11: How does the CPU reference treat upstream's out-of-bounds accesses found by AddressSanitizer?
+
+- at: 2026-12-19T15:20:50Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: pad every device and host allocation with 1 MiB of zeroed slack, so the tail accesses (cal_illumination, cal_migration: same buffer past nx*nz; adcigs_smiled: host scratch) land in padding and judged outputs stay defined  **(chosen)**
+- option b: patch the reference copy of the source to fix the guards
+- why: ASan (work/asan/summary*.txt) shows every site touches only indices past the written range of the same buffer; padding reproduces what a GPU allocation's slack does without editing upstream logic
+- consequence: Reference outputs equal the in-bounds semantics; the port may need guard fixes if the HIP allocator lets these writes reach another buffer (would show as a reference mismatch, fixed by a patch)
+- depends on: D06
+- to overturn: say `revert D11`

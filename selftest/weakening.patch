@@ -1,0 +1,16 @@
+diff --git a/Makefile b/Makefile
+index ada6d64..71a2f0c 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,11 +1,8 @@
+ NVCC := /usr/local/cuda-12.9/bin/nvcc
+ 
+ TARGETS := tti2d_acousticFD
+-TARGETS += tti2d_acousticRTM
+ TARGETS += tti2d_elasticFD
+-TARGETS += vti2d_FD_RTM
+ TARGETS += vti3Dfd
+-TARGETS += vti3Drtm
+ 
+ CFLAGS := -Wno-deprecated-gpu-targets
+ LDFLAGS := -Wno-deprecated-gpu-targets
