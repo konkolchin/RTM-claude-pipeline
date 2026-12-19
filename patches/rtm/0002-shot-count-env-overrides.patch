@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kkolchin4 <kkolchin4@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 18:35:22 +0100
+Subject: [PATCH 2/3] Shot-count overrides: RTM_NS / RTM_NSX env variables,
+ read after the built-in assignment (scope D07)
+
+---
+ Toa_gpu_2dtti_fd_elastic.cu                | 1 +
+ Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu | 1 +
+ Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu | 2 ++
+ 3 files changed, 4 insertions(+)
+
+diff --git a/Toa_gpu_2dtti_fd_elastic.cu b/Toa_gpu_2dtti_fd_elastic.cu
+index 96cc9d8..5177599 100644
+--- a/Toa_gpu_2dtti_fd_elastic.cu
++++ b/Toa_gpu_2dtti_fd_elastic.cu
+@@ -336,6 +336,7 @@ int main(int argc,char *argv[])
+     dt=0.0005;
+ 
+     ns=350;
++    { const char *e_ = getenv("RTM_NS"); if (e_) ns = atoi(e_); }
+     fs=nx/ns/2;
+     ds=nx/ns;
+     zs=0;
+diff --git a/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu b/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
+index 513195c..b8f8c10 100644
+--- a/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
++++ b/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
+@@ -602,6 +602,7 @@ int main(int argc,char *argv[])
+     dt=0.0005;
+ 
+     ns=340;
++    { const char *e_ = getenv("RTM_NS"); if (e_) ns = atoi(e_); }
+     fs=nx/ns/2;
+     ds=nx/ns;
+     zs=1;
+diff --git a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+index 703450e..bc33d8b 100644
+--- a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
++++ b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+@@ -741,6 +741,8 @@ int main(int argc,char *argv[])
+     dt=0.0005;
+ 
+     ns=625;          nsx=25;
++    { const char *e_ = getenv("RTM_NSX"); if (e_) nsx = atoi(e_); }
++    { const char *e_ = getenv("RTM_NS"); if (e_) ns = atoi(e_); }
+     // fsx=nx/nsx/2;    dsx=nx/nsx;
+     // fsy=ny/(ns/nsx)/2;    dsy=ny/(ns/nsx);
+     fsx=4;//nx/ns/2;

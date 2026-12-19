@@ -1,0 +1,1662 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kkolchin4 <kkolchin4@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 18:35:22 +0100
+Subject: [PATCH 1/3] Port to HIP: hipify the CUDA runtime calls; space before
+ ANSI_RESET in literal concatenation (clang rejects the literal suffix)
+
+---
+ Toa_gpu2DvtiFdRtmAdcigsLaplace.cu          | 282 ++++++++++-----------
+ Toa_gpu_2dtti_fd_1orderfunction.cu         | 148 +++++------
+ Toa_gpu_2dtti_fd_elastic.cu                |  62 ++---
+ Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu | 182 ++++++-------
+ Toa_gpu_3dvti_fd_1orderfunciton.cu         | 120 ++++-----
+ Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu | 230 ++++++++---------
+ 6 files changed, 512 insertions(+), 512 deletions(-)
+
+diff --git a/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu b/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
+index 3a769a0..2171556 100644
+--- a/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
++++ b/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
+@@ -31,7 +31,7 @@ z*/
+ #include <stdlib.h>
+ #include <string.h>
+ #include <assert.h>
+-#include <cuda_runtime.h>
++#include <hip/hip_runtime.h>
+ 
+ #define ANSI_CYAN    "\x1b[36m"
+ #define ANSI_GREEN   "\x1b[32m"
+@@ -49,19 +49,19 @@ void print_error(const char *message)
+ void print_warning(const char *message)
+ {
+     if(message )
+-        printf(ANSI_YELLOW "  [Warning]  "ANSI_RESET "%s",message);
++        printf(ANSI_YELLOW "  [Warning]  " ANSI_RESET "%s",message);
+ }
+ /*printf info message*/
+ void print_info(const char *message)
+ {
+     if(message )
+-        printf(ANSI_CYAN "     [Info]  "ANSI_RESET "%s", message);
++        printf(ANSI_CYAN "     [Info]  " ANSI_RESET "%s", message);
+ }
+ /*print success message*/
+ void print_success(const char* message)
+ {
+     if(message )
+-        printf(ANSI_GREEN "  [Success]  "ANSI_RESET "%s", message);
++        printf(ANSI_GREEN "  [Success]  " ANSI_RESET "%s", message);
+ }
+ #ifdef pi
+ #pragma message("Already define pi !!!")
+@@ -74,13 +74,13 @@ void print_success(const char* message)
+ #define Nbar 25
+ 
+ #define CHECK_gpu(call)  {                                          \
+-    const cudaError_t error = call;                             \
++    const hipError_t error = call;                             \
+     char msg[1024];            \
+-    if (error != cudaSuccess)  {                                \
++    if (error != hipSuccess)  {                                \
+         sprintf(msg, "Error in: %s:%d: ", __FILE__, __LINE__);  \
+         print_error(msg);                                       \
+         sprintf(msg, "code: %d, reason: %s\n", error,        \
+-                cudaGetErrorString(error));                     \
++                hipGetErrorString(error));                     \
+         print_error(msg);                                       \
+         exit(1);                                                \
+     }                                            \
+@@ -175,10 +175,10 @@ void mBar(float fBar)
+ void check_gpu_error (const char *msg)
+ /* check GPU errors */
+ {
+-    cudaError_t err = cudaGetLastError ();
++    hipError_t err = hipGetLastError ();
+     char message[1024];
+-    if (cudaSuccess != err) {
+-        sprintf(message,"Cuda error: %s: %s\n", msg, cudaGetErrorString(err));
++    if (hipSuccess != err) {
++        sprintf(message,"Cuda error: %s: %s\n", msg, hipGetErrorString(err));
+         print_error(message);
+         exit(0);
+     }
+@@ -1083,39 +1083,39 @@ void FD( char FNvelocity[],
+     shot_Hos=(float*)malloc(nt*nx*sizeof(float));
+ 
+     /* initialize device, default device=0; */
+-    cudaSetDevice(0);
++    hipSetDevice(0);
+     check_gpu_error("Failed to initialize device!");
+-    CHECK_gpu(cudaDeviceReset());
++    CHECK_gpu(hipDeviceReset());
+ 
+     /* malloc the device media memory */
+-    cudaMalloc(&vp, nnz*nnx*sizeof(float));
+-    cudaMalloc(&epsilon, nnz*nnx*sizeof(float));
+-    cudaMalloc(&delta, nnz*nnx*sizeof(float));
++    hipMalloc(&vp, nnz*nnx*sizeof(float));
++    hipMalloc(&epsilon, nnz*nnx*sizeof(float));
++    hipMalloc(&delta, nnz*nnx*sizeof(float));
+ 
+     /* copy the media parameters host memory to device */
+-    cudaMemcpy(vp, v, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-    cudaMemcpy(epsilon, e, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-    cudaMemcpy(delta, d, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
++    hipMemcpy(vp, v, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++    hipMemcpy(epsilon, e, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++    hipMemcpy(delta, d, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
+ 
+     /* source wavefield device memory */
+-    cudaMalloc(&s_u0, nnz*nnx*sizeof(float)); cudaMalloc(&s_u1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_w0, nnz*nnx*sizeof(float)); cudaMalloc(&s_w1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_P, nnz*nnx*sizeof(float));  cudaMalloc(&s_Q, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_px0, nnz*nnx*sizeof(float));cudaMalloc(&s_px1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_pz0, nnz*nnx*sizeof(float));cudaMalloc(&s_pz1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_qx0, nnz*nnx*sizeof(float));cudaMalloc(&s_qx1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_qz0, nnz*nnx*sizeof(float));cudaMalloc(&s_qz1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_u0, nnz*nnx*sizeof(float)); hipMalloc(&s_u1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_w0, nnz*nnx*sizeof(float)); hipMalloc(&s_w1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_P, nnz*nnx*sizeof(float));  hipMalloc(&s_Q, nnz*nnx*sizeof(float));
++    hipMalloc(&s_px0, nnz*nnx*sizeof(float));hipMalloc(&s_px1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_pz0, nnz*nnx*sizeof(float));hipMalloc(&s_pz1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_qx0, nnz*nnx*sizeof(float));hipMalloc(&s_qx1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_qz0, nnz*nnx*sizeof(float));hipMalloc(&s_qz1, nnz*nnx*sizeof(float));
+ 
+     /* boundary absorb coefficient device memory */
+-    cudaMalloc(&coffx1, nnx*sizeof(float));   cudaMalloc(&acoffx1, nnx*sizeof(float));
+-    cudaMalloc(&coffx2, nnx*sizeof(float));   cudaMalloc(&acoffx2, nnx*sizeof(float));
+-    cudaMalloc(&coffz1, nnz*sizeof(float));   cudaMalloc(&acoffz1, nnz*sizeof(float));
+-    cudaMalloc(&coffz2, nnz*sizeof(float));   cudaMalloc(&acoffz2, nnz*sizeof(float));
++    hipMalloc(&coffx1, nnx*sizeof(float));   hipMalloc(&acoffx1, nnx*sizeof(float));
++    hipMalloc(&coffx2, nnx*sizeof(float));   hipMalloc(&acoffx2, nnx*sizeof(float));
++    hipMalloc(&coffz1, nnz*sizeof(float));   hipMalloc(&acoffz1, nnz*sizeof(float));
++    hipMalloc(&coffz2, nnz*sizeof(float));   hipMalloc(&acoffz2, nnz*sizeof(float));
+ 
+-    cudaMalloc(&shot_Dev, nx*nt*sizeof(float));
++    hipMalloc(&shot_Dev, nx*nt*sizeof(float));
+ 
+     /* imaging device memory */
+-    cudaMalloc(&illumination, nz*nx*sizeof(float));
++    hipMalloc(&illumination, nz*nx*sizeof(float));
+ 
+     /* check Nvidia GPU */
+     check_gpu_error("Failed to allocate memory for variables!");
+@@ -1126,7 +1126,7 @@ void FD( char FNvelocity[],
+     initial_coffe<<<(nnz+511)/512, 512>>>(dt,nz,coffz1,coffz2,acoffz1,acoffz2,npml);
+ 
+     /* set Imaging to zero */
+-    cudaMemset(illumination, 0, nz*nx*sizeof(float));
++    hipMemset(illumination, 0, nz*nx*sizeof(float));
+ 
+     clock_t time;
+ 
+@@ -1139,15 +1139,15 @@ void FD( char FNvelocity[],
+         print_info(msg);
+         mBar(1.0*is/(1.0*ns));
+ 
+-        cudaMemset(s_u0, 0, nnz*nnx*sizeof(float));  cudaMemset(s_u1, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_w0, 0, nnz*nnx*sizeof(float));  cudaMemset(s_w1, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_P, 0, nnz*nnx*sizeof(float));   cudaMemset(s_Q, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_px0, 0, nnz*nnx*sizeof(float)); cudaMemset(s_px1, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_pz0, 0, nnz*nnx*sizeof(float)); cudaMemset(s_pz1, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_qx0, 0, nnz*nnx*sizeof(float)); cudaMemset(s_qx1, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_qz0, 0, nnz*nnx*sizeof(float)); cudaMemset(s_qz1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_u0, 0, nnz*nnx*sizeof(float));  hipMemset(s_u1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_w0, 0, nnz*nnx*sizeof(float));  hipMemset(s_w1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_P, 0, nnz*nnx*sizeof(float));   hipMemset(s_Q, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_px0, 0, nnz*nnx*sizeof(float)); hipMemset(s_px1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_pz0, 0, nnz*nnx*sizeof(float)); hipMemset(s_pz1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_qx0, 0, nnz*nnx*sizeof(float)); hipMemset(s_qx1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_qz0, 0, nnz*nnx*sizeof(float)); hipMemset(s_qz1, 0, nnz*nnx*sizeof(float));
+ 
+-        cudaMemset(shot_Dev, 0, nt*nx*sizeof(float));
++        hipMemset(shot_Dev, 0, nt*nx*sizeof(float));
+ 
+         /* forward */
+         for(it=0,t=dt; it<nt; it++,t+=dt) {
+@@ -1170,7 +1170,7 @@ void FD( char FNvelocity[],
+                         (nnx, nnz, nz, npml, illumination, s_P, s_Q);
+ 
+             if(writeSnap && (it%300==0)) {
+-                cudaMemcpy(e, s_P, nnz*nnx*sizeof(float), cudaMemcpyDeviceToHost);
++                hipMemcpy(e, s_P, nnz*nnx*sizeof(float), hipMemcpyDeviceToHost);
+                 for(int i = npml; i<nnx-npml; i++)
+                     for(int j = npml; j<nnz-npml; j++)
+                         fwrite(&e[i*nnz+j], 4L, 1, fpSnap);
+@@ -1181,7 +1181,7 @@ void FD( char FNvelocity[],
+         mute_directwave<<<(nt+511)/512, 512>>>
+                         (nx,nt,dt,favg,dx,dz,fs,ds,zs,is,vp,epsilon,shot_Dev,100);
+ 
+-        cudaMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), cudaMemcpyDeviceToHost);
++        hipMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), hipMemcpyDeviceToHost);
+         fwrite(shot_Hos,sizeof(float),nt*nx,fpCalShot);
+ 
+         time = clock() - time;
+@@ -1190,7 +1190,7 @@ void FD( char FNvelocity[],
+     }//is
+ 
+     /* output multi-shot illumination */
+-    cudaMemcpy(e, illumination, nz*nx*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(e, illumination, nz*nx*sizeof(float), hipMemcpyDeviceToHost);
+     fwrite(e,sizeof(float),nx*nz,fpIllunmination);
+ 
+ 
+@@ -1201,22 +1201,22 @@ void FD( char FNvelocity[],
+     fclose(fpIllunmination);
+ 
+     /* device memory free */
+-    cudaFree(coffx1);     cudaFree(acoffx1);
+-    cudaFree(coffx2);     cudaFree(acoffx2);
+-    cudaFree(coffz1);     cudaFree(acoffz1);
+-    cudaFree(coffz2);     cudaFree(acoffz2);
++    hipFree(coffx1);     hipFree(acoffx1);
++    hipFree(coffx2);     hipFree(acoffx2);
++    hipFree(coffz1);     hipFree(acoffz1);
++    hipFree(coffz2);     hipFree(acoffz2);
+ 
+-    cudaFree(s_u0);       cudaFree(s_u1);
+-    cudaFree(s_w0);       cudaFree(s_w1);
+-    cudaFree(s_P);        cudaFree(s_Q);
+-    cudaFree(s_px0);      cudaFree(s_px1);
+-    cudaFree(s_pz0);      cudaFree(s_pz1);
+-    cudaFree(s_qx0);      cudaFree(s_qx1);
+-    cudaFree(s_qz0);      cudaFree(s_qz1);
++    hipFree(s_u0);       hipFree(s_u1);
++    hipFree(s_w0);       hipFree(s_w1);
++    hipFree(s_P);        hipFree(s_Q);
++    hipFree(s_px0);      hipFree(s_px1);
++    hipFree(s_pz0);      hipFree(s_pz1);
++    hipFree(s_qx0);      hipFree(s_qx1);
++    hipFree(s_qz0);      hipFree(s_qz1);
+ 
+-    cudaFree(shot_Dev);
++    hipFree(shot_Dev);
+ 
+-    cudaFree(illumination);
++    hipFree(illumination);
+ 
+     /* host memory free */
+     free(v);
+@@ -1326,54 +1326,54 @@ void RTM(char FNvelocity[],
+     shot_Hos=(float*)malloc(nt*nx*sizeof(float));
+ 
+     /* initialize device, default device=0; */
+-    cudaSetDevice(0);
++    hipSetDevice(0);
+     check_gpu_error("Failed to initialize device!");
+-    CHECK_gpu(cudaDeviceReset());
++    CHECK_gpu(hipDeviceReset());
+ 
+     /* malloc the device media memory */
+-    cudaMalloc(&vp, nnz*nnx*sizeof(float));
+-    cudaMalloc(&epsilon, nnz*nnx*sizeof(float));
+-    cudaMalloc(&delta, nnz*nnx*sizeof(float));
++    hipMalloc(&vp, nnz*nnx*sizeof(float));
++    hipMalloc(&epsilon, nnz*nnx*sizeof(float));
++    hipMalloc(&delta, nnz*nnx*sizeof(float));
+ 
+     /* copy the media parameters host memory to device */
+-    cudaMemcpy(vp, v, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-    cudaMemcpy(epsilon, e, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-    cudaMemcpy(delta, d, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
++    hipMemcpy(vp, v, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++    hipMemcpy(epsilon, e, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++    hipMemcpy(delta, d, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
+ 
+     /* source wavefield device memory */      /* receiver wavefield device memory */
+-    cudaMalloc(&s_u0, nnz*nnx*sizeof(float));  cudaMalloc(&g_u0, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_u1, nnz*nnx*sizeof(float));  cudaMalloc(&g_u1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_w0, nnz*nnx*sizeof(float));  cudaMalloc(&g_w0, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_w1, nnz*nnx*sizeof(float));  cudaMalloc(&g_w1, nnz*nnx*sizeof(float));
+-
+-    cudaMalloc(&s_P, nnz*nnx*sizeof(float));   cudaMalloc(&g_P, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_Q, nnz*nnx*sizeof(float));   cudaMalloc(&g_Q, nnz*nnx*sizeof(float));
+-
+-    cudaMalloc(&s_px0, nnz*nnx*sizeof(float)); cudaMalloc(&g_px0, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_px1, nnz*nnx*sizeof(float)); cudaMalloc(&g_px1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_pz0, nnz*nnx*sizeof(float)); cudaMalloc(&g_pz0, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_pz1, nnz*nnx*sizeof(float)); cudaMalloc(&g_pz1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_qx0, nnz*nnx*sizeof(float)); cudaMalloc(&g_qx0, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_qx1, nnz*nnx*sizeof(float)); cudaMalloc(&g_qx1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_qz0, nnz*nnx*sizeof(float)); cudaMalloc(&g_qz0, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_qz1, nnz*nnx*sizeof(float)); cudaMalloc(&g_qz1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_u0, nnz*nnx*sizeof(float));  hipMalloc(&g_u0, nnz*nnx*sizeof(float));
++    hipMalloc(&s_u1, nnz*nnx*sizeof(float));  hipMalloc(&g_u1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_w0, nnz*nnx*sizeof(float));  hipMalloc(&g_w0, nnz*nnx*sizeof(float));
++    hipMalloc(&s_w1, nnz*nnx*sizeof(float));  hipMalloc(&g_w1, nnz*nnx*sizeof(float));
++
++    hipMalloc(&s_P, nnz*nnx*sizeof(float));   hipMalloc(&g_P, nnz*nnx*sizeof(float));
++    hipMalloc(&s_Q, nnz*nnx*sizeof(float));   hipMalloc(&g_Q, nnz*nnx*sizeof(float));
++
++    hipMalloc(&s_px0, nnz*nnx*sizeof(float)); hipMalloc(&g_px0, nnz*nnx*sizeof(float));
++    hipMalloc(&s_px1, nnz*nnx*sizeof(float)); hipMalloc(&g_px1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_pz0, nnz*nnx*sizeof(float)); hipMalloc(&g_pz0, nnz*nnx*sizeof(float));
++    hipMalloc(&s_pz1, nnz*nnx*sizeof(float)); hipMalloc(&g_pz1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_qx0, nnz*nnx*sizeof(float)); hipMalloc(&g_qx0, nnz*nnx*sizeof(float));
++    hipMalloc(&s_qx1, nnz*nnx*sizeof(float)); hipMalloc(&g_qx1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_qz0, nnz*nnx*sizeof(float)); hipMalloc(&g_qz0, nnz*nnx*sizeof(float));
++    hipMalloc(&s_qz1, nnz*nnx*sizeof(float)); hipMalloc(&g_qz1, nnz*nnx*sizeof(float));
+ 
+     /* boundary absorb coefficient device memory */
+-    cudaMalloc(&coffx1, nnx*sizeof(float));    cudaMalloc(&acoffx1, nnx*sizeof(float));
+-    cudaMalloc(&coffx2, nnx*sizeof(float));    cudaMalloc(&acoffx2, nnx*sizeof(float));
+-    cudaMalloc(&coffz1, nnz*sizeof(float));    cudaMalloc(&acoffz1, nnz*sizeof(float));
+-    cudaMalloc(&coffz2, nnz*sizeof(float));    cudaMalloc(&acoffz2, nnz*sizeof(float));
++    hipMalloc(&coffx1, nnx*sizeof(float));    hipMalloc(&acoffx1, nnx*sizeof(float));
++    hipMalloc(&coffx2, nnx*sizeof(float));    hipMalloc(&acoffx2, nnx*sizeof(float));
++    hipMalloc(&coffz1, nnz*sizeof(float));    hipMalloc(&acoffz1, nnz*sizeof(float));
++    hipMalloc(&coffz2, nnz*sizeof(float));    hipMalloc(&acoffz2, nnz*sizeof(float));
+ 
+     /* boundary wavefield device memory */
+-    cudaMalloc(&P_bndr, nt*(2*nx+2*nz)*sizeof(float));
+-    cudaMalloc(&Q_bndr, nt*(2*nx+2*nz)*sizeof(float));
++    hipMalloc(&P_bndr, nt*(2*nx+2*nz)*sizeof(float));
++    hipMalloc(&Q_bndr, nt*(2*nx+2*nz)*sizeof(float));
+ 
+-    cudaMalloc(&shot_Dev, nx*nt*sizeof(float));
++    hipMalloc(&shot_Dev, nx*nt*sizeof(float));
+ 
+     /* imaging device memory */
+-    cudaMalloc(&migration, nz*nx*sizeof(float));
+-    cudaMalloc(&illumination, nz*nx*sizeof(float));
+-    cudaMalloc(&adcigs, nz*nangle*nx*sizeof(float));
++    hipMalloc(&migration, nz*nx*sizeof(float));
++    hipMalloc(&illumination, nz*nx*sizeof(float));
++    hipMalloc(&adcigs, nz*nangle*nx*sizeof(float));
+ 
+     /* check Nvidia GPU */
+     check_gpu_error("Failed to allocate memory for variables!");
+@@ -1384,9 +1384,9 @@ void RTM(char FNvelocity[],
+     initial_coffe<<<(nnz+511)/512, 512>>>(dt,nz,coffz1,coffz2,acoffz1,acoffz2,npml);
+ 
+     /* set Imaging to zero */
+-    cudaMemset(migration, 0, nz*nx*sizeof(float));
+-    cudaMemset(illumination, 0, nz*nx*sizeof(float));
+-    cudaMemset(adcigs, 0, nz*nangle*nx*sizeof(float));
++    hipMemset(migration, 0, nz*nx*sizeof(float));
++    hipMemset(illumination, 0, nz*nx*sizeof(float));
++    hipMemset(adcigs, 0, nz*nangle*nx*sizeof(float));
+ 
+     clock_t time;
+ 
+@@ -1399,26 +1399,26 @@ void RTM(char FNvelocity[],
+         print_info(msg);
+         mBar(1.0*is/(1.0*ns));
+ 
+-        cudaMemset(s_u0, 0, nnz*nnx*sizeof(float)); cudaMemset(g_u0, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_u1, 0, nnz*nnx*sizeof(float)); cudaMemset(g_u1, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_w0, 0, nnz*nnx*sizeof(float)); cudaMemset(g_w0, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_w1, 0, nnz*nnx*sizeof(float)); cudaMemset(g_w1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_u0, 0, nnz*nnx*sizeof(float)); hipMemset(g_u0, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_u1, 0, nnz*nnx*sizeof(float)); hipMemset(g_u1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_w0, 0, nnz*nnx*sizeof(float)); hipMemset(g_w0, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_w1, 0, nnz*nnx*sizeof(float)); hipMemset(g_w1, 0, nnz*nnx*sizeof(float));
+ 
+-        cudaMemset(s_P, 0, nnz*nnx*sizeof(float));  cudaMemset(g_P, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_Q, 0, nnz*nnx*sizeof(float));  cudaMemset(g_Q, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_P, 0, nnz*nnx*sizeof(float));  hipMemset(g_P, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_Q, 0, nnz*nnx*sizeof(float));  hipMemset(g_Q, 0, nnz*nnx*sizeof(float));
+ 
+-        cudaMemset(s_px0, 0, nnz*nnx*sizeof(float));cudaMemset(g_px0, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_px1, 0, nnz*nnx*sizeof(float));cudaMemset(g_px1, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_pz0, 0, nnz*nnx*sizeof(float));cudaMemset(g_pz0, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_pz1, 0, nnz*nnx*sizeof(float));cudaMemset(g_pz1, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_qx0, 0, nnz*nnx*sizeof(float));cudaMemset(g_qx0, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_qx1, 0, nnz*nnx*sizeof(float));cudaMemset(g_qx1, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_qz0, 0, nnz*nnx*sizeof(float));cudaMemset(g_qz0, 0, nnz*nnx*sizeof(float));
+-        cudaMemset(s_qz1, 0, nnz*nnx*sizeof(float));cudaMemset(g_qz1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_px0, 0, nnz*nnx*sizeof(float));hipMemset(g_px0, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_px1, 0, nnz*nnx*sizeof(float));hipMemset(g_px1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_pz0, 0, nnz*nnx*sizeof(float));hipMemset(g_pz0, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_pz1, 0, nnz*nnx*sizeof(float));hipMemset(g_pz1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_qx0, 0, nnz*nnx*sizeof(float));hipMemset(g_qx0, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_qx1, 0, nnz*nnx*sizeof(float));hipMemset(g_qx1, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_qz0, 0, nnz*nnx*sizeof(float));hipMemset(g_qz0, 0, nnz*nnx*sizeof(float));
++        hipMemset(s_qz1, 0, nnz*nnx*sizeof(float));hipMemset(g_qz1, 0, nnz*nnx*sizeof(float));
+ 
+-        cudaMemset(shot_Dev, 0, nt*nx*sizeof(float));
+-        cudaMemset(P_bndr, 0, nt*(2*nx+2*nz)*sizeof(float));
+-        cudaMemset(Q_bndr, 0, nt*(2*nx+2*nz)*sizeof(float));
++        hipMemset(shot_Dev, 0, nt*nx*sizeof(float));
++        hipMemset(P_bndr, 0, nt*(2*nx+2*nz)*sizeof(float));
++        hipMemset(Q_bndr, 0, nt*(2*nx+2*nz)*sizeof(float));
+ 
+         /* forward */
+         for(it=0,t=dt; it<nt; it++,t+=dt) {
+@@ -1443,7 +1443,7 @@ void RTM(char FNvelocity[],
+                         (nnx, nnz, nz, npml, illumination, s_P, s_Q);
+ 
+             if(writeSnap && (it%300==0)) {
+-                cudaMemcpy(e, s_P, nnz*nnx*sizeof(float), cudaMemcpyDeviceToHost);
++                hipMemcpy(e, s_P, nnz*nnx*sizeof(float), hipMemcpyDeviceToHost);
+                 for(int i = npml; i<nnx-npml; i++)
+                     for(int j = npml; j<nnz-npml; j++)
+                         fwrite(&e[i*nnz+j], 4L, 1, fpSnap);
+@@ -1457,11 +1457,11 @@ void RTM(char FNvelocity[],
+         if(readShot) {
+ 
+             fread(shot_Hos,sizeof(float),nt*nx,fpObsShot);
+-            cudaMemcpy(shot_Dev, shot_Hos, nt*nx*sizeof(float), cudaMemcpyHostToDevice);
++            hipMemcpy(shot_Dev, shot_Hos, nt*nx*sizeof(float), hipMemcpyHostToDevice);
+ 
+         } else {
+ 
+-            cudaMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), cudaMemcpyDeviceToHost);
++            hipMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), hipMemcpyDeviceToHost);
+             fwrite(shot_Hos,sizeof(float),nt*nx,fpCalShot);
+         }
+ 
+@@ -1483,7 +1483,7 @@ void RTM(char FNvelocity[],
+             s_qx0=s_qx1; s_qz0=s_qz1;
+ 
+             if(writeSnap && (it%300==0)) {
+-                cudaMemcpy(e, s_P, nnz*nnx*sizeof(float), cudaMemcpyDeviceToHost);
++                hipMemcpy(e, s_P, nnz*nnx*sizeof(float), hipMemcpyDeviceToHost);
+                 for(int i=npml;i<nnx-npml;i++)
+                     for(int j=npml;j<nnz-npml;j++)
+                         fwrite(&e[i*nnz+j],4L,1,fpSnap);
+@@ -1509,7 +1509,7 @@ void RTM(char FNvelocity[],
+             g_qx0=g_qx1; g_qz0=g_qz1;
+ 
+             if(writeSnap && (it%300==0)) {
+-                cudaMemcpy(e, g_P, nnz*nnx*sizeof(float), cudaMemcpyDeviceToHost);
++                hipMemcpy(e, g_P, nnz*nnx*sizeof(float), hipMemcpyDeviceToHost);
+                 for(int i=npml;i<nnx-npml;i++)
+                     for(int j=npml;j<nnz-npml;j++)
+                         fwrite(&e[i*nnz+j],4L,1,fpSnap);
+@@ -1534,16 +1534,16 @@ void RTM(char FNvelocity[],
+     adcigs_illum<<<(nx*nz*nangle+511)/512, 512>>>(nx, nz, nangle, dangle, adcigs, illumination);
+ 
+     /* output multi-shot migration */
+-    cudaMemcpy(e, migration, nz*nx*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(e, migration, nz*nx*sizeof(float), hipMemcpyDeviceToHost);
+     laplace_filter(1,nz,nx,e,d);
+     fwrite(d,sizeof(float),nx*nz,fpMigration);
+ 
+     /* output multi-shot illumination */
+-    cudaMemcpy(e, illumination, nz*nx*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(e, illumination, nz*nx*sizeof(float), hipMemcpyDeviceToHost);
+     fwrite(e,sizeof(float),nx*nz,fpIllunmination);
+ 
+     /* output multi-shot adcigs */
+-    cudaMemcpy(Atemp, adcigs, nz*nx*nangle*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(Atemp, adcigs, nz*nx*nangle*sizeof(float), hipMemcpyDeviceToHost);
+     fwrite(Atemp,sizeof(float),nz*nx*nangle,fpAdcigs);
+ 
+     /* output adcigs stk migration */
+@@ -1569,38 +1569,38 @@ void RTM(char FNvelocity[],
+     fclose(fpIntervalAdcigs);
+ 
+     /* device memory free */
+-    cudaFree(coffx1);    cudaFree(acoffx1);
+-    cudaFree(coffx2);    cudaFree(acoffx2);
+-    cudaFree(coffz1);    cudaFree(acoffz1);
+-    cudaFree(coffz2);    cudaFree(acoffz2);
++    hipFree(coffx1);    hipFree(acoffx1);
++    hipFree(coffx2);    hipFree(acoffx2);
++    hipFree(coffz1);    hipFree(acoffz1);
++    hipFree(coffz2);    hipFree(acoffz2);
+ 
+-    cudaFree(s_u0);    cudaFree(s_u1);
+-    cudaFree(s_w0);    cudaFree(s_w1);
++    hipFree(s_u0);    hipFree(s_u1);
++    hipFree(s_w0);    hipFree(s_w1);
+ 
+-    cudaFree(s_P);    cudaFree(s_Q);
++    hipFree(s_P);    hipFree(s_Q);
+ 
+-    cudaFree(s_px0);    cudaFree(s_px1);
+-    cudaFree(s_pz0);    cudaFree(s_pz1);
+-    cudaFree(s_qx0);    cudaFree(s_qx1);
+-    cudaFree(s_qz0);    cudaFree(s_qz1);
++    hipFree(s_px0);    hipFree(s_px1);
++    hipFree(s_pz0);    hipFree(s_pz1);
++    hipFree(s_qx0);    hipFree(s_qx1);
++    hipFree(s_qz0);    hipFree(s_qz1);
+ 
+-    cudaFree(g_u0);    cudaFree(g_u1);
+-    cudaFree(g_w0);    cudaFree(g_w1);
++    hipFree(g_u0);    hipFree(g_u1);
++    hipFree(g_w0);    hipFree(g_w1);
+ 
+-    cudaFree(g_P);    cudaFree(g_Q);
++    hipFree(g_P);    hipFree(g_Q);
+ 
+-    cudaFree(g_px0);    cudaFree(g_px1);
+-    cudaFree(g_pz0);    cudaFree(g_pz1);
+-    cudaFree(g_qx0);    cudaFree(g_qx1);
+-    cudaFree(g_qz0);    cudaFree(g_qz1);
++    hipFree(g_px0);    hipFree(g_px1);
++    hipFree(g_pz0);    hipFree(g_pz1);
++    hipFree(g_qx0);    hipFree(g_qx1);
++    hipFree(g_qz0);    hipFree(g_qz1);
+ 
+-    cudaFree(shot_Dev);
++    hipFree(shot_Dev);
+ 
+-    cudaFree(P_bndr);    cudaFree(Q_bndr);
++    hipFree(P_bndr);    hipFree(Q_bndr);
+ 
+-    cudaFree(migration);
+-    cudaFree(illumination);
+-    cudaFree(adcigs);
++    hipFree(migration);
++    hipFree(illumination);
++    hipFree(adcigs);
+ 
+     /* host memory free */
+     free(v);
+diff --git a/Toa_gpu_2dtti_fd_1orderfunction.cu b/Toa_gpu_2dtti_fd_1orderfunction.cu
+index 5f4891e..92c1fc3 100644
+--- a/Toa_gpu_2dtti_fd_1orderfunction.cu
++++ b/Toa_gpu_2dtti_fd_1orderfunction.cu
+@@ -24,7 +24,7 @@
+ #include <math.h>
+ #include <stdlib.h>
+ #include <string.h>
+-#include <cuda_runtime.h>
++#include <hip/hip_runtime.h>
+ 
+ #define pi 3.141592653
+ 
+@@ -38,9 +38,9 @@ __constant__ float c[mm]={1.196289,-0.0797526,0.009570313,-0.0006975447};
+ void check_gpu_error (const char *msg)
+ /*< check GPU errors >*/
+ {
+-	cudaError_t err = cudaGetLastError ();
+-	if (cudaSuccess != err) {
+-		printf("Cuda error: %s: %s\n", msg, cudaGetErrorString (err));
++	hipError_t err = hipGetLastError ();
++	if (hipSuccess != err) {
++		printf("Cuda error: %s: %s\n", msg, hipGetErrorString (err));
+ 		exit(0);
+ 	}
+ }
+@@ -376,35 +376,35 @@ int main(int argc,char *argv[])
+ 	pad_vv(nx,nz,nnx,nnz,npml,v);
+ 	pad_vv(nx,nz,nnx,nnz,npml,b);
+ 
+-	cudaSetDevice(0);// initialize device, default device=0;
++	hipSetDevice(0);// initialize device, default device=0;
+ 	check_gpu_error("Failed to initialize device!");
+ 
+ 	/****************************/
+-	cudaMalloc(&vp, nnz*nnx*sizeof(float));
+-	cudaMalloc(&epsilon, nnz*nnx*sizeof(float));
+-	cudaMalloc(&delta, nnz*nnx*sizeof(float));
+-	cudaMalloc(&theta, nnz*nnx*sizeof(float));
+-	cudaMemcpy(vp, v, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-	cudaMemcpy(epsilon, e, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-	cudaMemcpy(delta, d, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-	cudaMemcpy(theta, b, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
++	hipMalloc(&vp, nnz*nnx*sizeof(float));
++	hipMalloc(&epsilon, nnz*nnx*sizeof(float));
++	hipMalloc(&delta, nnz*nnx*sizeof(float));
++	hipMalloc(&theta, nnz*nnx*sizeof(float));
++	hipMemcpy(vp, v, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++	hipMemcpy(epsilon, e, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++	hipMemcpy(delta, d, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++	hipMemcpy(theta, b, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
+ 	/****************************/
+-	cudaMalloc(&u0, nnz*nnx*sizeof(float));    cudaMalloc(&u1, nnz*nnx*sizeof(float));
+-	cudaMalloc(&w0, nnz*nnx*sizeof(float));    cudaMalloc(&w1, nnz*nnx*sizeof(float));
++	hipMalloc(&u0, nnz*nnx*sizeof(float));    hipMalloc(&u1, nnz*nnx*sizeof(float));
++	hipMalloc(&w0, nnz*nnx*sizeof(float));    hipMalloc(&w1, nnz*nnx*sizeof(float));
+ 
+-	cudaMalloc(&P, nnz*nnx*sizeof(float));     cudaMalloc(&Q, nnz*nnx*sizeof(float));
++	hipMalloc(&P, nnz*nnx*sizeof(float));     hipMalloc(&Q, nnz*nnx*sizeof(float));
+ 
+-	cudaMalloc(&px0, nnz*nnx*sizeof(float));   cudaMalloc(&px1, nnz*nnx*sizeof(float));
+-	cudaMalloc(&pz0, nnz*nnx*sizeof(float));   cudaMalloc(&pz1, nnz*nnx*sizeof(float));
+-	cudaMalloc(&qx0, nnz*nnx*sizeof(float));   cudaMalloc(&qx1, nnz*nnx*sizeof(float));
+-	cudaMalloc(&qz0, nnz*nnx*sizeof(float));   cudaMalloc(&qz1, nnz*nnx*sizeof(float));
++	hipMalloc(&px0, nnz*nnx*sizeof(float));   hipMalloc(&px1, nnz*nnx*sizeof(float));
++	hipMalloc(&pz0, nnz*nnx*sizeof(float));   hipMalloc(&pz1, nnz*nnx*sizeof(float));
++	hipMalloc(&qx0, nnz*nnx*sizeof(float));   hipMalloc(&qx1, nnz*nnx*sizeof(float));
++	hipMalloc(&qz0, nnz*nnx*sizeof(float));   hipMalloc(&qz1, nnz*nnx*sizeof(float));
+ 
+-	cudaMalloc(&coffx1, nnx*sizeof(float));     cudaMalloc(&coffx2, nnx*sizeof(float));
+-	cudaMalloc(&coffz1, nnz*sizeof(float));     cudaMalloc(&coffz2, nnz*sizeof(float));
+-	cudaMalloc(&acoffx1, nnx*sizeof(float));    cudaMalloc(&acoffx2, nnx*sizeof(float));
+-	cudaMalloc(&acoffz1, nnz*sizeof(float));    cudaMalloc(&acoffz2, nnz*sizeof(float));
++	hipMalloc(&coffx1, nnx*sizeof(float));     hipMalloc(&coffx2, nnx*sizeof(float));
++	hipMalloc(&coffz1, nnz*sizeof(float));     hipMalloc(&coffz2, nnz*sizeof(float));
++	hipMalloc(&acoffx1, nnx*sizeof(float));    hipMalloc(&acoffx2, nnx*sizeof(float));
++	hipMalloc(&acoffz1, nnz*sizeof(float));    hipMalloc(&acoffz2, nnz*sizeof(float));
+ 
+-	cudaMalloc(&shot_Dev, nx*nt*sizeof(float));
++	hipMalloc(&shot_Dev, nx*nt*sizeof(float));
+ 	/******************************/
+ 	check_gpu_error("Failed to allocate memory for variables!");
+ 
+@@ -421,24 +421,24 @@ int main(int argc,char *argv[])
+ 	{
+ 		printf("---   IS=%3d  \n",is);
+ 
+-		cudaMemset(u0, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(u1, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(w0, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(w1, 0, nnz*nnx*sizeof(float));
++		hipMemset(u0, 0, nnz*nnx*sizeof(float));
++		hipMemset(u1, 0, nnz*nnx*sizeof(float));
++		hipMemset(w0, 0, nnz*nnx*sizeof(float));
++		hipMemset(w1, 0, nnz*nnx*sizeof(float));
+ 
+-		cudaMemset(P, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(Q, 0, nnz*nnx*sizeof(float));
++		hipMemset(P, 0, nnz*nnx*sizeof(float));
++		hipMemset(Q, 0, nnz*nnx*sizeof(float));
+ 
+-		cudaMemset(px0, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(px1, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(pz0, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(pz1, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(qx0, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(qx1, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(qz0, 0, nnz*nnx*sizeof(float));
+-		cudaMemset(qz1, 0, nnz*nnx*sizeof(float));
++		hipMemset(px0, 0, nnz*nnx*sizeof(float));
++		hipMemset(px1, 0, nnz*nnx*sizeof(float));
++		hipMemset(pz0, 0, nnz*nnx*sizeof(float));
++		hipMemset(pz1, 0, nnz*nnx*sizeof(float));
++		hipMemset(qx0, 0, nnz*nnx*sizeof(float));
++		hipMemset(qx1, 0, nnz*nnx*sizeof(float));
++		hipMemset(qz0, 0, nnz*nnx*sizeof(float));
++		hipMemset(qz1, 0, nnz*nnx*sizeof(float));
+ 
+-		cudaMemset(shot_Dev, 0, nt*nx*sizeof(float));
++		hipMemset(shot_Dev, 0, nt*nx*sizeof(float));
+ 
+ 		for(it=0,t=dt;it<nt;it++,t+=dt)
+ 		{
+@@ -454,13 +454,13 @@ int main(int argc,char *argv[])
+ 
+ 			if((is==1)&&(it%100==0)&&it!=0)
+ 			{
+-				cudaMemcpy(e, P, nnz*nnx*sizeof(float), cudaMemcpyDeviceToHost);
++				hipMemcpy(e, P, nnz*nnx*sizeof(float), hipMemcpyDeviceToHost);
+ 				//fseek(fpsnap,(int)(it/100)*(nnx)*(nnz)*4L,0);
+ 				fwrite(e,4L,nnx*nnz,fpsnap);
+ 			}
+ 		}//it loop end
+ 		// mute_directwave<<<(nx*nt+511)/512, 512>>>(nx,nt,dt,favg,dx,dz,fs,ds,zs,is,vp,epsilu,theta,shot_Dev,30);
+-		cudaMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), cudaMemcpyDeviceToHost);
++		hipMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), hipMemcpyDeviceToHost);
+ 		fseek(fpshot,(is-1)*nt*nx*sizeof(float),0);
+ 		fwrite(shot_Hos,sizeof(float),nt*nx,fpshot);
+ 
+@@ -476,38 +476,38 @@ int main(int argc,char *argv[])
+ 	fclose(fpsnap);
+ 	fclose(fpshot);
+ 	/***********free*************/
+-	cudaFree(coffx1);
+-	cudaFree(coffx2);
+-	cudaFree(coffz1);
+-	cudaFree(coffz2);
+-	cudaFree(acoffx1);
+-	cudaFree(acoffx2);
+-	cudaFree(acoffz1);
+-	cudaFree(acoffz2);
+-
+-	cudaFree(u0);
+-	cudaFree(u1);
+-	cudaFree(w0);
+-	cudaFree(w1);
+-
+-	cudaFree(P);
+-	cudaFree(Q);
+-
+-	cudaFree(px0);
+-	cudaFree(px1);
+-	cudaFree(pz0);
+-	cudaFree(pz1);
+-	cudaFree(qx0);
+-	cudaFree(qx1);
+-	cudaFree(qz0);
+-	cudaFree(qz1);
+-
+-	cudaFree(shot_Dev);
+-
+-	cudaFree(vp);
+-	cudaFree(epsilon);
+-	cudaFree(delta);
+-	cudaFree(theta);
++	hipFree(coffx1);
++	hipFree(coffx2);
++	hipFree(coffz1);
++	hipFree(coffz2);
++	hipFree(acoffx1);
++	hipFree(acoffx2);
++	hipFree(acoffz1);
++	hipFree(acoffz2);
++
++	hipFree(u0);
++	hipFree(u1);
++	hipFree(w0);
++	hipFree(w1);
++
++	hipFree(P);
++	hipFree(Q);
++
++	hipFree(px0);
++	hipFree(px1);
++	hipFree(pz0);
++	hipFree(pz1);
++	hipFree(qx0);
++	hipFree(qx1);
++	hipFree(qz0);
++	hipFree(qz1);
++
++	hipFree(shot_Dev);
++
++	hipFree(vp);
++	hipFree(epsilon);
++	hipFree(delta);
++	hipFree(theta);
+ 	/***************host free*****************/
+ 	free(v);
+ 	free(e);
+diff --git a/Toa_gpu_2dtti_fd_elastic.cu b/Toa_gpu_2dtti_fd_elastic.cu
+index 67b00df..96cc9d8 100644
+--- a/Toa_gpu_2dtti_fd_elastic.cu
++++ b/Toa_gpu_2dtti_fd_elastic.cu
+@@ -12,7 +12,7 @@
+ #include <math.h>
+ #include <stdlib.h>
+ #include <string.h>
+-#include <cuda_runtime.h>
++#include <hip/hip_runtime.h>
+ 
+ #define pi 3.141592653
+ 
+@@ -26,9 +26,9 @@ __constant__ float stencil[5]={-205.0/72.0,8.0/5.0,-1.0/5.0,8.0/315.0,-1.0/560.0
+ void check_gpu_error (const char *msg)
+ /*< check GPU errors >*/
+ {
+-    cudaError_t err = cudaGetLastError ();
+-    if (cudaSuccess != err) {
+-	printf("Cuda error: %s: %s\n", msg, cudaGetErrorString (err));
++    hipError_t err = hipGetLastError ();
++    if (hipSuccess != err) {
++	printf("Cuda error: %s: %s\n", msg, hipGetErrorString (err));
+ 	exit(0);
+     }
+ }
+@@ -359,26 +359,26 @@ int main(int argc,char *argv[])
+         pad_vv(nx,nz,nnx,nnz,npd,th);
+         pad_vv(nx,nz,nnx,nnz,npd,s);
+ 
+-        cudaSetDevice(0);// initialize device, default device=0;
++        hipSetDevice(0);// initialize device, default device=0;
+ 	 check_gpu_error("Failed to initialize device!");
+ 
+ /****************************/
+-        cudaMalloc(&vp, nnz*nnx*sizeof(float));
+-        cudaMalloc(&theta, nnz*nnx*sizeof(float));
+-        cudaMalloc(&vs, nnz*nnx*sizeof(float));
+-        cudaMalloc(&epsilon, nnz*nnx*sizeof(float));
+-        cudaMalloc(&delta, nnz*nnx*sizeof(float));
+-	 cudaMemcpy(vp, v, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-	 cudaMemcpy(vs, s, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-	 cudaMemcpy(epsilon, e, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-	 cudaMemcpy(delta, d, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-	 cudaMemcpy(theta, th, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
++        hipMalloc(&vp, nnz*nnx*sizeof(float));
++        hipMalloc(&theta, nnz*nnx*sizeof(float));
++        hipMalloc(&vs, nnz*nnx*sizeof(float));
++        hipMalloc(&epsilon, nnz*nnx*sizeof(float));
++        hipMalloc(&delta, nnz*nnx*sizeof(float));
++	 hipMemcpy(vp, v, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++	 hipMemcpy(vs, s, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++	 hipMemcpy(epsilon, e, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++	 hipMemcpy(delta, d, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++	 hipMemcpy(theta, th, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
+ /****************************/
+ 
+-        cudaMalloc(&P0, nnz*nnx*sizeof(float));     cudaMalloc(&Q0, nnz*nnx*sizeof(float));
+-        cudaMalloc(&P1, nnz*nnx*sizeof(float));     cudaMalloc(&Q1, nnz*nnx*sizeof(float));
++        hipMalloc(&P0, nnz*nnx*sizeof(float));     hipMalloc(&Q0, nnz*nnx*sizeof(float));
++        hipMalloc(&P1, nnz*nnx*sizeof(float));     hipMalloc(&Q1, nnz*nnx*sizeof(float));
+ 
+-        cudaMalloc(&shot_Dev, nx*nt*sizeof(float));
++        hipMalloc(&shot_Dev, nx*nt*sizeof(float));
+ /******************************/
+ 	 check_gpu_error("Failed to allocate memory for variables!");
+         printf("--------------------------------------------------------\n");
+@@ -389,10 +389,10 @@ int main(int argc,char *argv[])
+     {
+          printf("---   IS=%3d  \n",is);
+ 
+-     cudaMemset(P0, 0, nnz*nnx*sizeof(float));      cudaMemset(Q0, 0, nnz*nnx*sizeof(float));
+-     cudaMemset(P1, 0, nnz*nnx*sizeof(float));      cudaMemset(Q1, 0, nnz*nnx*sizeof(float));
++     hipMemset(P0, 0, nnz*nnx*sizeof(float));      hipMemset(Q0, 0, nnz*nnx*sizeof(float));
++     hipMemset(P1, 0, nnz*nnx*sizeof(float));      hipMemset(Q1, 0, nnz*nnx*sizeof(float));
+ 
+-     cudaMemset(shot_Dev, 0, nt*nx*sizeof(float));
++     hipMemset(shot_Dev, 0, nt*nx*sizeof(float));
+ 
+      for(it=0,t=dt;it<nt;it++,t+=dt)
+      {
+@@ -407,13 +407,13 @@ int main(int argc,char *argv[])
+ 
+            if((is==1)&&(it%300==0)&&it!=0)
+             {
+-	       cudaMemcpy(e, P0, nnz*nnx*sizeof(float), cudaMemcpyDeviceToHost);
++	       hipMemcpy(e, P0, nnz*nnx*sizeof(float), hipMemcpyDeviceToHost);
+              // fseek(fpsnap,(int)(it/1200)*(nnx)*(nnz)*4L,0);
+               fwrite(e,4L,nnx*nnz,fpsnap);
+             }
+      }//it loop end
+       mute_directwave<<<(nx*nt+511)/512, 512>>>(nx,nt,dt,favg,dx,dz,fs,ds,zs,is,vp,epsilon,shot_Dev,30);
+-      cudaMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), cudaMemcpyDeviceToHost);
++      hipMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), hipMemcpyDeviceToHost);
+       fseek(fpshot,(is-1)*nt*nx*sizeof(float),0);
+       fwrite(shot_Hos,sizeof(float),nt*nx,fpshot);
+ 
+@@ -430,16 +430,16 @@ int main(int argc,char *argv[])
+           fclose(fpsnap);   fclose(fpshot);
+ /***********free*************/
+ 
+-       cudaFree(P0);            cudaFree(Q0);
+-       cudaFree(P1);            cudaFree(Q1);
++       hipFree(P0);            hipFree(Q0);
++       hipFree(P1);            hipFree(Q1);
+ 
+-       cudaFree(shot_Dev);
++       hipFree(shot_Dev);
+ 
+-       cudaFree(vp);
+-       cudaFree(theta);
+-       cudaFree(vs);
+-       cudaFree(epsilon);
+-       cudaFree(delta);
++       hipFree(vp);
++       hipFree(theta);
++       hipFree(vs);
++       hipFree(epsilon);
++       hipFree(delta);
+ /***************host free*****************/
+ 	free(v);	free(e);	free(d);    free(s);   free(th);
+        free(shot_Hos);
+diff --git a/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu b/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
+index e7a829c..513195c 100644
+--- a/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
++++ b/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
+@@ -24,7 +24,7 @@
+ #include <math.h>
+ #include <stdlib.h>
+ #include <string.h>
+-#include <cuda_runtime.h>
++#include <hip/hip_runtime.h>
+ 
+ #define pi 3.141592653
+ 
+@@ -38,9 +38,9 @@ __constant__ float c[mm]={1.196289,-0.0797526,0.009570313,-0.0006975447};
+ void check_gpu_error (const char *msg)
+ /*< check GPU errors >*/
+ {
+-    cudaError_t err = cudaGetLastError ();
+-    if (cudaSuccess != err) {
+-	printf("Cuda error: %s: %s\n", msg, cudaGetErrorString (err));
++    hipError_t err = hipGetLastError ();
++    if (hipSuccess != err) {
++	printf("Cuda error: %s: %s\n", msg, hipGetErrorString (err));
+ 	exit(0);
+     }
+ }
+@@ -628,51 +628,51 @@ int main(int argc,char *argv[])
+     pad_vv(nx,nz,nnx,nnz,npml,v);
+     pad_vv(nx,nz,nnx,nnz,npml,b);
+ 
+-    cudaSetDevice(0);// initialize device, default device=0;
++    hipSetDevice(0);// initialize device, default device=0;
+     check_gpu_error("Failed to initialize device!");
+ 
+     /****************************/
+-    cudaMalloc(&vp, nnz*nnx*sizeof(float));
+-    cudaMalloc(&epsilu, nnz*nnx*sizeof(float));
+-    cudaMalloc(&deta, nnz*nnx*sizeof(float));
+-    cudaMalloc(&theta, nnz*nnx*sizeof(float));
+-    cudaMemcpy(vp, v, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-    cudaMemcpy(epsilu, e, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-    cudaMemcpy(deta, d, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
+-    cudaMemcpy(theta, b, nnz*nnx*sizeof(float), cudaMemcpyHostToDevice);
++    hipMalloc(&vp, nnz*nnx*sizeof(float));
++    hipMalloc(&epsilu, nnz*nnx*sizeof(float));
++    hipMalloc(&deta, nnz*nnx*sizeof(float));
++    hipMalloc(&theta, nnz*nnx*sizeof(float));
++    hipMemcpy(vp, v, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++    hipMemcpy(epsilu, e, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++    hipMemcpy(deta, d, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
++    hipMemcpy(theta, b, nnz*nnx*sizeof(float), hipMemcpyHostToDevice);
+     /****************************/
+-    cudaMalloc(&s_u0, nnz*nnx*sizeof(float));    cudaMalloc(&s_u1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_w0, nnz*nnx*sizeof(float));    cudaMalloc(&s_w1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_u0, nnz*nnx*sizeof(float));    hipMalloc(&s_u1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_w0, nnz*nnx*sizeof(float));    hipMalloc(&s_w1, nnz*nnx*sizeof(float));
+ 
+-    cudaMalloc(&s_P, nnz*nnx*sizeof(float));     cudaMalloc(&s_Q, nnz*nnx*sizeof(float));
++    hipMalloc(&s_P, nnz*nnx*sizeof(float));     hipMalloc(&s_Q, nnz*nnx*sizeof(float));
+ 
+-    cudaMalloc(&s_px0, nnz*nnx*sizeof(float));   cudaMalloc(&s_px1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_pz0, nnz*nnx*sizeof(float));   cudaMalloc(&s_pz1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_qx0, nnz*nnx*sizeof(float));   cudaMalloc(&s_qx1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&s_qz0, nnz*nnx*sizeof(float));   cudaMalloc(&s_qz1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_px0, nnz*nnx*sizeof(float));   hipMalloc(&s_px1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_pz0, nnz*nnx*sizeof(float));   hipMalloc(&s_pz1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_qx0, nnz*nnx*sizeof(float));   hipMalloc(&s_qx1, nnz*nnx*sizeof(float));
++    hipMalloc(&s_qz0, nnz*nnx*sizeof(float));   hipMalloc(&s_qz1, nnz*nnx*sizeof(float));
+ 
+-    cudaMalloc(&g_u0, nnz*nnx*sizeof(float));    cudaMalloc(&g_u1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&g_w0, nnz*nnx*sizeof(float));    cudaMalloc(&g_w1, nnz*nnx*sizeof(float));
++    hipMalloc(&g_u0, nnz*nnx*sizeof(float));    hipMalloc(&g_u1, nnz*nnx*sizeof(float));
++    hipMalloc(&g_w0, nnz*nnx*sizeof(float));    hipMalloc(&g_w1, nnz*nnx*sizeof(float));
+ 
+-    cudaMalloc(&g_P, nnz*nnx*sizeof(float));     cudaMalloc(&g_Q, nnz*nnx*sizeof(float));
++    hipMalloc(&g_P, nnz*nnx*sizeof(float));     hipMalloc(&g_Q, nnz*nnx*sizeof(float));
+ 
+-    cudaMalloc(&g_px0, nnz*nnx*sizeof(float));   cudaMalloc(&g_px1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&g_pz0, nnz*nnx*sizeof(float));   cudaMalloc(&g_pz1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&g_qx0, nnz*nnx*sizeof(float));   cudaMalloc(&g_qx1, nnz*nnx*sizeof(float));
+-    cudaMalloc(&g_qz0, nnz*nnx*sizeof(float));   cudaMalloc(&g_qz1, nnz*nnx*sizeof(float));
++    hipMalloc(&g_px0, nnz*nnx*sizeof(float));   hipMalloc(&g_px1, nnz*nnx*sizeof(float));
++    hipMalloc(&g_pz0, nnz*nnx*sizeof(float));   hipMalloc(&g_pz1, nnz*nnx*sizeof(float));
++    hipMalloc(&g_qx0, nnz*nnx*sizeof(float));   hipMalloc(&g_qx1, nnz*nnx*sizeof(float));
++    hipMalloc(&g_qz0, nnz*nnx*sizeof(float));   hipMalloc(&g_qz1, nnz*nnx*sizeof(float));
+ 
+-    cudaMalloc(&coffx1, nnx*sizeof(float));     cudaMalloc(&coffx2, nnx*sizeof(float));
+-    cudaMalloc(&coffz1, nnz*sizeof(float));     cudaMalloc(&coffz2, nnz*sizeof(float));
+-    cudaMalloc(&acoffx1, nnx*sizeof(float));    cudaMalloc(&acoffx2, nnx*sizeof(float));
+-    cudaMalloc(&acoffz1, nnz*sizeof(float));    cudaMalloc(&acoffz2, nnz*sizeof(float));
++    hipMalloc(&coffx1, nnx*sizeof(float));     hipMalloc(&coffx2, nnx*sizeof(float));
++    hipMalloc(&coffz1, nnz*sizeof(float));     hipMalloc(&coffz2, nnz*sizeof(float));
++    hipMalloc(&acoffx1, nnx*sizeof(float));    hipMalloc(&acoffx2, nnx*sizeof(float));
++    hipMalloc(&acoffz1, nnz*sizeof(float));    hipMalloc(&acoffz2, nnz*sizeof(float));
+ 
+-    cudaMalloc(&shot_Dev, nx*nt*sizeof(float));
+-    cudaMalloc(&s_P_bndr, nt*(2*nx+2*nz)*sizeof(float));
+-    cudaMalloc(&s_Q_bndr, nt*(2*nx+2*nz)*sizeof(float));
++    hipMalloc(&shot_Dev, nx*nt*sizeof(float));
++    hipMalloc(&s_P_bndr, nt*(2*nx+2*nz)*sizeof(float));
++    hipMalloc(&s_Q_bndr, nt*(2*nx+2*nz)*sizeof(float));
+ 
+-    cudaMalloc(&migration, nz*nx*sizeof(float));
+-    cudaMalloc(&illumination, nz*nx*sizeof(float));
+-    cudaMalloc(&adcigs, nz*na*nxa*sizeof(float));
++    hipMalloc(&migration, nz*nx*sizeof(float));
++    hipMalloc(&illumination, nz*nx*sizeof(float));
++    hipMalloc(&adcigs, nz*na*nxa*sizeof(float));
+     /******************************/
+     check_gpu_error("Failed to allocate memory for variables!");
+ 
+@@ -680,9 +680,9 @@ int main(int argc,char *argv[])
+     initial_coffe<<<(nnx+511)/512, 512>>>(dt,nx,coffx1,coffx2,acoffx1,acoffx2,npml);
+     initial_coffe<<<(nnz+511)/512, 512>>>(dt,nz,coffz1,coffz2,acoffz1,acoffz2,npml);
+ 
+-    cudaMemset(migration, 0, nz*nx*sizeof(float));
+-    cudaMemset(illumination, 0, nz*nx*sizeof(float));
+-    cudaMemset(adcigs, 0, nz*na*nxa*sizeof(float));
++    hipMemset(migration, 0, nz*nx*sizeof(float));
++    hipMemset(illumination, 0, nz*nx*sizeof(float));
++    hipMemset(adcigs, 0, nz*na*nxa*sizeof(float));
+ 
+     printf("--------------------------------------------------------\n");
+     printf("---   \n");
+@@ -692,29 +692,29 @@ int main(int argc,char *argv[])
+     {
+          printf("---   IS=%3d,  ",is);
+         is_t0 = clock();
+-     cudaMemset(s_u0, 0, nnz*nnx*sizeof(float));     cudaMemset(s_u1, 0, nnz*nnx*sizeof(float));
+-     cudaMemset(s_w0, 0, nnz*nnx*sizeof(float));     cudaMemset(s_w1, 0, nnz*nnx*sizeof(float));
++     hipMemset(s_u0, 0, nnz*nnx*sizeof(float));     hipMemset(s_u1, 0, nnz*nnx*sizeof(float));
++     hipMemset(s_w0, 0, nnz*nnx*sizeof(float));     hipMemset(s_w1, 0, nnz*nnx*sizeof(float));
+ 
+-     cudaMemset(s_P, 0, nnz*nnx*sizeof(float));      cudaMemset(s_Q, 0, nnz*nnx*sizeof(float));
++     hipMemset(s_P, 0, nnz*nnx*sizeof(float));      hipMemset(s_Q, 0, nnz*nnx*sizeof(float));
+ 
+-     cudaMemset(s_px0, 0, nnz*nnx*sizeof(float));    cudaMemset(s_px1, 0, nnz*nnx*sizeof(float));
+-     cudaMemset(s_pz0, 0, nnz*nnx*sizeof(float));    cudaMemset(s_pz1, 0, nnz*nnx*sizeof(float));
+-     cudaMemset(s_qx0, 0, nnz*nnx*sizeof(float));    cudaMemset(s_qx1, 0, nnz*nnx*sizeof(float));
+-     cudaMemset(s_qz0, 0, nnz*nnx*sizeof(float));    cudaMemset(s_qz1, 0, nnz*nnx*sizeof(float));
++     hipMemset(s_px0, 0, nnz*nnx*sizeof(float));    hipMemset(s_px1, 0, nnz*nnx*sizeof(float));
++     hipMemset(s_pz0, 0, nnz*nnx*sizeof(float));    hipMemset(s_pz1, 0, nnz*nnx*sizeof(float));
++     hipMemset(s_qx0, 0, nnz*nnx*sizeof(float));    hipMemset(s_qx1, 0, nnz*nnx*sizeof(float));
++     hipMemset(s_qz0, 0, nnz*nnx*sizeof(float));    hipMemset(s_qz1, 0, nnz*nnx*sizeof(float));
+ 
+-     cudaMemset(g_u0, 0, nnz*nnx*sizeof(float));     cudaMemset(g_u1, 0, nnz*nnx*sizeof(float));
+-     cudaMemset(g_w0, 0, nnz*nnx*sizeof(float));     cudaMemset(g_w1, 0, nnz*nnx*sizeof(float));
++     hipMemset(g_u0, 0, nnz*nnx*sizeof(float));     hipMemset(g_u1, 0, nnz*nnx*sizeof(float));
++     hipMemset(g_w0, 0, nnz*nnx*sizeof(float));     hipMemset(g_w1, 0, nnz*nnx*sizeof(float));
+ 
+-     cudaMemset(g_P, 0, nnz*nnx*sizeof(float));      cudaMemset(g_Q, 0, nnz*nnx*sizeof(float));
++     hipMemset(g_P, 0, nnz*nnx*sizeof(float));      hipMemset(g_Q, 0, nnz*nnx*sizeof(float));
+ 
+-     cudaMemset(g_px0, 0, nnz*nnx*sizeof(float));    cudaMemset(g_px1, 0, nnz*nnx*sizeof(float));
+-     cudaMemset(g_pz0, 0, nnz*nnx*sizeof(float));    cudaMemset(g_pz1, 0, nnz*nnx*sizeof(float));
+-     cudaMemset(g_qx0, 0, nnz*nnx*sizeof(float));    cudaMemset(g_qx1, 0, nnz*nnx*sizeof(float));
+-     cudaMemset(g_qz0, 0, nnz*nnx*sizeof(float));    cudaMemset(g_qz1, 0, nnz*nnx*sizeof(float));
++     hipMemset(g_px0, 0, nnz*nnx*sizeof(float));    hipMemset(g_px1, 0, nnz*nnx*sizeof(float));
++     hipMemset(g_pz0, 0, nnz*nnx*sizeof(float));    hipMemset(g_pz1, 0, nnz*nnx*sizeof(float));
++     hipMemset(g_qx0, 0, nnz*nnx*sizeof(float));    hipMemset(g_qx1, 0, nnz*nnx*sizeof(float));
++     hipMemset(g_qz0, 0, nnz*nnx*sizeof(float));    hipMemset(g_qz1, 0, nnz*nnx*sizeof(float));
+ 
+-     cudaMemset(shot_Dev, 0, nt*nx*sizeof(float));
+-     cudaMemset(s_P_bndr, 0, nt*(2*nx+2*nz)*sizeof(float));
+-     cudaMemset(s_Q_bndr, 0, nt*(2*nx+2*nz)*sizeof(float));
++     hipMemset(shot_Dev, 0, nt*nx*sizeof(float));
++     hipMemset(s_P_bndr, 0, nt*(2*nx+2*nz)*sizeof(float));
++     hipMemset(s_Q_bndr, 0, nt*(2*nx+2*nz)*sizeof(float));
+ 
+      for(it=0,t=dt;it<nt;it++,t+=dt)
+      {
+@@ -734,14 +734,14 @@ int main(int argc,char *argv[])
+         cal_illumination<<<(nx*nz+511)/512, 512>>>(nnx, nnz, nz, npml, illumination, s_P, s_Q);
+         /*   if((is==1)&&(it%50==0))
+             {
+-	       cudaMemcpy(e, s_P, nnz*nnx*sizeof(float), cudaMemcpyDeviceToHost);
++	       hipMemcpy(e, s_P, nnz*nnx*sizeof(float), hipMemcpyDeviceToHost);
+               fseek(fpsnap,(int)(it/50)*(nnx)*(nnz)*4L,0);
+               fwrite(e,4L,nnx*nnz,fpsnap);
+             }   */
+      }//it loop end
+ 
+       mute_directwave<<<(nx*nt+511)/512, 512>>>(nx,nt,dt,favg,dx,dz,fs,ds,zs,is,vp,epsilu,theta,shot_Dev,30);
+-      cudaMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), cudaMemcpyDeviceToHost);
++      hipMemcpy(shot_Hos, shot_Dev, nt*nx*sizeof(float), hipMemcpyDeviceToHost);
+       fseek(fpshot,(is-1)*nt*nx*sizeof(float),0);
+       fwrite(shot_Hos,sizeof(float),nt*nx,fpshot);
+ 
+@@ -760,7 +760,7 @@ int main(int argc,char *argv[])
+ 
+       /*     if((is==1)&&(it%50==0))
+             {
+-	       cudaMemcpy(e, s_P, nnz*nnx*sizeof(float), cudaMemcpyDeviceToHost);
++	       hipMemcpy(e, s_P, nnz*nnx*sizeof(float), hipMemcpyDeviceToHost);
+               fseek(fpsnap,(int)(it/50)*(nnx)*(nnz)*4L,0);
+               fwrite(e,4L,nnx*nnz,fpsnap);
+             }  */
+@@ -778,7 +778,7 @@ int main(int argc,char *argv[])
+ 
+     /*       if((is==1)&&(it%50==0))
+             {
+-	       cudaMemcpy(e, g_P, nnz*nnx*sizeof(float), cudaMemcpyDeviceToHost);
++	       hipMemcpy(e, g_P, nnz*nnx*sizeof(float), hipMemcpyDeviceToHost);
+               fseek(fpsnap,(int)(it/50)*(nnx)*(nnz)*4L,0);
+               fwrite(e,4L,nnx*nnz,fpsnap);
+             }   */
+@@ -799,14 +799,14 @@ int main(int argc,char *argv[])
+     adcigs_illum<<<(nxa*nz*na+511)/512, 512>>>(nx, nz, na, da, dcdp, adcigs, illumination);
+ 
+ 
+-    cudaMemcpy(e, migration, nz*nx*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(e, migration, nz*nx*sizeof(float), hipMemcpyDeviceToHost);
+     laplace_filter(1,nz,nx,e,d);
+     fwrite(d,sizeof(float),nx*nz,fpmig);
+ 
+-    cudaMemcpy(e, illumination, nz*nx*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(e, illumination, nz*nx*sizeof(float), hipMemcpyDeviceToHost);
+     fwrite(e,sizeof(float),nx*nz,fpillum);
+ 
+-    cudaMemcpy(Atemp, adcigs, nz*nxa*na*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(Atemp, adcigs, nz*nxa*na*sizeof(float), hipMemcpyDeviceToHost);
+     fwrite(Atemp,sizeof(float),nz*nxa*na,fpadcigs);
+ 
+     end = clock();
+@@ -820,42 +820,42 @@ int main(int argc,char *argv[])
+     /***********close************/
+     fclose(fpsnap);   fclose(fpshot);  fclose(fpmig);  fclose(fpillum);  fclose(fpadcigs);
+     /***********free*************/
+-    cudaFree(coffx1);       cudaFree(coffx2);
+-    cudaFree(coffz1);       cudaFree(coffz2);
+-    cudaFree(acoffx1);      cudaFree(acoffx2);
+-    cudaFree(acoffz1);      cudaFree(acoffz2);
++    hipFree(coffx1);       hipFree(coffx2);
++    hipFree(coffz1);       hipFree(coffz2);
++    hipFree(acoffx1);      hipFree(acoffx2);
++    hipFree(acoffz1);      hipFree(acoffz2);
+ 
+-    cudaFree(s_u0);           cudaFree(s_u1);
+-    cudaFree(s_w0);           cudaFree(s_w1);
++    hipFree(s_u0);           hipFree(s_u1);
++    hipFree(s_w0);           hipFree(s_w1);
+ 
+-    cudaFree(s_P);            cudaFree(s_Q);
++    hipFree(s_P);            hipFree(s_Q);
+ 
+-    cudaFree(s_px0);          cudaFree(s_px1);
+-    cudaFree(s_pz0);          cudaFree(s_pz1);
+-    cudaFree(s_qx0);          cudaFree(s_qx1);
+-    cudaFree(s_qz0);          cudaFree(s_qz1);
++    hipFree(s_px0);          hipFree(s_px1);
++    hipFree(s_pz0);          hipFree(s_pz1);
++    hipFree(s_qx0);          hipFree(s_qx1);
++    hipFree(s_qz0);          hipFree(s_qz1);
+ 
+-    cudaFree(g_u0);           cudaFree(g_u1);
+-    cudaFree(g_w0);           cudaFree(g_w1);
++    hipFree(g_u0);           hipFree(g_u1);
++    hipFree(g_w0);           hipFree(g_w1);
+ 
+-    cudaFree(g_P);            cudaFree(g_Q);
++    hipFree(g_P);            hipFree(g_Q);
+ 
+-    cudaFree(g_px0);          cudaFree(g_px1);
+-    cudaFree(g_pz0);          cudaFree(g_pz1);
+-    cudaFree(g_qx0);          cudaFree(g_qx1);
+-    cudaFree(g_qz0);          cudaFree(g_qz1);
++    hipFree(g_px0);          hipFree(g_px1);
++    hipFree(g_pz0);          hipFree(g_pz1);
++    hipFree(g_qx0);          hipFree(g_qx1);
++    hipFree(g_qz0);          hipFree(g_qz1);
+ 
+-    cudaFree(shot_Dev);
+-    cudaFree(s_P_bndr);        cudaFree(s_Q_bndr);
++    hipFree(shot_Dev);
++    hipFree(s_P_bndr);        hipFree(s_Q_bndr);
+ 
+-    cudaFree(migration);
+-    cudaFree(illumination);
+-    cudaFree(adcigs);
++    hipFree(migration);
++    hipFree(illumination);
++    hipFree(adcigs);
+ 
+-    cudaFree(vp);
+-    cudaFree(epsilu);
+-    cudaFree(deta);
+-    cudaFree(theta);
++    hipFree(vp);
++    hipFree(epsilu);
++    hipFree(deta);
++    hipFree(theta);
+     /***************host free*****************/
+     free(v);	free(e);	free(d);free(b);
+     free(shot_Hos);   free(Atemp);
+diff --git a/Toa_gpu_3dvti_fd_1orderfunciton.cu b/Toa_gpu_3dvti_fd_1orderfunciton.cu
+index 5a3af1b..9ca370b 100644
+--- a/Toa_gpu_3dvti_fd_1orderfunciton.cu
++++ b/Toa_gpu_3dvti_fd_1orderfunciton.cu
+@@ -26,7 +26,7 @@
+ #include <math.h>
+ #include <stdlib.h>
+ #include <string.h>
+-#include <cuda_runtime.h>
++#include <hip/hip_runtime.h>
+ 
+ #define pi 3.141592653
+ 
+@@ -43,9 +43,9 @@ __constant__ float c[mm]={1.196289,-0.0797526,0.009570313,-0.0006975447};
+ void check_gpu_error (const char *msg)
+ /*< check GPU errors >*/
+ {
+-      cudaError_t err = cudaGetLastError ();
+-      if (cudaSuccess != err) {
+-            printf("Cuda error: %s: %s\n", msg, cudaGetErrorString (err));
++      hipError_t err = hipGetLastError ();
++      if (hipSuccess != err) {
++            printf("Cuda error: %s: %s\n", msg, hipGetErrorString (err));
+             exit(0);
+       }
+ }
+@@ -456,7 +456,7 @@ int main(int argc,char *argv[])
+         pad_vv(nx,ny,nz,nnx,nny,nnz,npml,d);
+         pad_vv(nx,ny,nz,nnx,nny,nnz,npml,v);
+ 
+-        cudaSetDevice(0);// initialize device, default device=0;
++        hipSetDevice(0);// initialize device, default device=0;
+ 	 check_gpu_error("Failed to initialize device!");
+ 
+ 	dim3 Xdimg, dimg, dimb;
+@@ -467,34 +467,34 @@ int main(int argc,char *argv[])
+ 	dimb.x=BlockSize1;
+ 	dimb.y=BlockSize2;
+ /****************************/
+-        cudaMalloc(&vp, nnz*nnx*nny*sizeof(float));
+-        cudaMalloc(&epsilon, nnz*nnx*nny*sizeof(float));
+-        cudaMalloc(&delta, nnz*nnx*nny*sizeof(float));
+-	 cudaMemcpy(vp, v, nnz*nnx*nny*sizeof(float), cudaMemcpyHostToDevice);
+-	 cudaMemcpy(epsilon, e, nnz*nnx*nny*sizeof(float), cudaMemcpyHostToDevice);
+-	 cudaMemcpy(delta, d, nnz*nnx*nny*sizeof(float), cudaMemcpyHostToDevice);
++        hipMalloc(&vp, nnz*nnx*nny*sizeof(float));
++        hipMalloc(&epsilon, nnz*nnx*nny*sizeof(float));
++        hipMalloc(&delta, nnz*nnx*nny*sizeof(float));
++	 hipMemcpy(vp, v, nnz*nnx*nny*sizeof(float), hipMemcpyHostToDevice);
++	 hipMemcpy(epsilon, e, nnz*nnx*nny*sizeof(float), hipMemcpyHostToDevice);
++	 hipMemcpy(delta, d, nnz*nnx*nny*sizeof(float), hipMemcpyHostToDevice);
+ /****************************/
+-        cudaMalloc(&s_u0, nnz*nnx*nny*sizeof(float));    cudaMalloc(&s_u1, nnz*nnx*nny*sizeof(float));
+-        cudaMalloc(&s_v0, nnz*nnx*nny*sizeof(float));    cudaMalloc(&s_v1, nnz*nnx*nny*sizeof(float));
+-        cudaMalloc(&s_w0, nnz*nnx*nny*sizeof(float));    cudaMalloc(&s_w1, nnz*nnx*nny*sizeof(float));
+-
+-        cudaMalloc(&s_P, nnz*nnx*nny*sizeof(float));     cudaMalloc(&s_Q, nnz*nnx*nny*sizeof(float));
+-
+-        cudaMalloc(&s_px0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_px1, nnz*nnx*nny*sizeof(float));
+-        cudaMalloc(&s_py0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_py1, nnz*nnx*nny*sizeof(float));
+-        cudaMalloc(&s_pz0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_pz1, nnz*nnx*nny*sizeof(float));
+-        cudaMalloc(&s_qx0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_qx1, nnz*nnx*nny*sizeof(float));
+-        cudaMalloc(&s_qy0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_qy1, nnz*nnx*nny*sizeof(float));
+-        cudaMalloc(&s_qz0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_qz1, nnz*nnx*nny*sizeof(float));
+-
+-        cudaMalloc(&coffx1, nnx*sizeof(float));     cudaMalloc(&coffx2, nnx*sizeof(float));
+-        cudaMalloc(&coffy1, nnx*sizeof(float));     cudaMalloc(&coffy2, nnx*sizeof(float));
+-        cudaMalloc(&coffz1, nnz*sizeof(float));     cudaMalloc(&coffz2, nnz*sizeof(float));
+-        cudaMalloc(&acoffx1, nnx*sizeof(float));    cudaMalloc(&acoffx2, nnx*sizeof(float));
+-        cudaMalloc(&acoffy1, nnx*sizeof(float));    cudaMalloc(&acoffy2, nnx*sizeof(float));
+-        cudaMalloc(&acoffz1, nnz*sizeof(float));    cudaMalloc(&acoffz2, nnz*sizeof(float));
+-
+-        cudaMalloc(&shot_Dev, nx*ny*nt*sizeof(float));
++        hipMalloc(&s_u0, nnz*nnx*nny*sizeof(float));    hipMalloc(&s_u1, nnz*nnx*nny*sizeof(float));
++        hipMalloc(&s_v0, nnz*nnx*nny*sizeof(float));    hipMalloc(&s_v1, nnz*nnx*nny*sizeof(float));
++        hipMalloc(&s_w0, nnz*nnx*nny*sizeof(float));    hipMalloc(&s_w1, nnz*nnx*nny*sizeof(float));
++
++        hipMalloc(&s_P, nnz*nnx*nny*sizeof(float));     hipMalloc(&s_Q, nnz*nnx*nny*sizeof(float));
++
++        hipMalloc(&s_px0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_px1, nnz*nnx*nny*sizeof(float));
++        hipMalloc(&s_py0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_py1, nnz*nnx*nny*sizeof(float));
++        hipMalloc(&s_pz0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_pz1, nnz*nnx*nny*sizeof(float));
++        hipMalloc(&s_qx0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_qx1, nnz*nnx*nny*sizeof(float));
++        hipMalloc(&s_qy0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_qy1, nnz*nnx*nny*sizeof(float));
++        hipMalloc(&s_qz0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_qz1, nnz*nnx*nny*sizeof(float));
++
++        hipMalloc(&coffx1, nnx*sizeof(float));     hipMalloc(&coffx2, nnx*sizeof(float));
++        hipMalloc(&coffy1, nnx*sizeof(float));     hipMalloc(&coffy2, nnx*sizeof(float));
++        hipMalloc(&coffz1, nnz*sizeof(float));     hipMalloc(&coffz2, nnz*sizeof(float));
++        hipMalloc(&acoffx1, nnx*sizeof(float));    hipMalloc(&acoffx2, nnx*sizeof(float));
++        hipMalloc(&acoffy1, nnx*sizeof(float));    hipMalloc(&acoffy2, nnx*sizeof(float));
++        hipMalloc(&acoffz1, nnz*sizeof(float));    hipMalloc(&acoffz2, nnz*sizeof(float));
++
++        hipMalloc(&shot_Dev, nx*ny*nt*sizeof(float));
+ /******************************/
+ 	 check_gpu_error("Failed to allocate memory for variables!");
+ 
+@@ -513,20 +513,20 @@ int main(int argc,char *argv[])
+     {
+        //  printf("---   IS=%3d  \n",is);
+ 
+-     cudaMemset(s_u0, 0, nnz*nnx*nny*sizeof(float));     cudaMemset(s_u1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_v0, 0, nnz*nnx*nny*sizeof(float));     cudaMemset(s_v1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_w0, 0, nnz*nnx*nny*sizeof(float));     cudaMemset(s_w1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_u0, 0, nnz*nnx*nny*sizeof(float));     hipMemset(s_u1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_v0, 0, nnz*nnx*nny*sizeof(float));     hipMemset(s_v1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_w0, 0, nnz*nnx*nny*sizeof(float));     hipMemset(s_w1, 0, nnz*nnx*nny*sizeof(float));
+ 
+-     cudaMemset(s_P, 0, nnz*nnx*nny*sizeof(float));      cudaMemset(s_Q, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_P, 0, nnz*nnx*nny*sizeof(float));      hipMemset(s_Q, 0, nnz*nnx*nny*sizeof(float));
+ 
+-     cudaMemset(s_px0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_px1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_py0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_py1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_pz0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_pz1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_qx0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_qx1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_qy0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_qy1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_qz0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_qz1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_px0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_px1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_py0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_py1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_pz0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_pz1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_qx0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_qx1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_qy0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_qy1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_qz0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_qz1, 0, nnz*nnx*nny*sizeof(float));
+ 
+-     cudaMemset(shot_Dev, 0, nt*nx*ny*sizeof(float));
++     hipMemset(shot_Dev, 0, nt*nx*ny*sizeof(float));
+ 
+      for(it=0,t=dt;it<nt;it++,t+=dt)
+      {
+@@ -545,14 +545,14 @@ int main(int argc,char *argv[])
+ 
+            if((is==1)&&(it!=0&&it%300==0))
+             {
+-	       cudaMemcpy(e, s_P, nnz*nnx*nny*sizeof(float), cudaMemcpyDeviceToHost);
++	       hipMemcpy(e, s_P, nnz*nnx*nny*sizeof(float), hipMemcpyDeviceToHost);
+               fseek(fpsnap,(int)(it/300-1)*(nx*ny*nz)*4L,0);
+               window3d(v, e, nz, nx, ny, nnz, nnx, npml);
+               fwrite(v,4L,nx*nz*ny,fpsnap);
+             }
+      }//it loop end
+       mute_directwave<<<Xdimg,dimb>>>(nx,ny,nt,dt,favg,dx,dy,dz,fsx,fsy,dsx,dsy,zs,is,vp,epsilon,shot_Dev,60,nsx);
+-      cudaMemcpy(shot_Hos, shot_Dev, nt*nx*ny*sizeof(float), cudaMemcpyDeviceToHost);
++      hipMemcpy(shot_Hos, shot_Dev, nt*nx*ny*sizeof(float), hipMemcpyDeviceToHost);
+       fseek(fpshot,is*nt*nx*ny*sizeof(float),0);
+       fwrite(shot_Hos,sizeof(float),nt*nx*ny,fpshot);
+ 
+@@ -568,25 +568,25 @@ int main(int argc,char *argv[])
+ /***********close************/
+           fclose(fpsnap);   fclose(fpshot);
+ /***********free*************/
+-       cudaFree(coffx1);       cudaFree(coffx2);
+-       cudaFree(coffz1);       cudaFree(coffz2);
+-       cudaFree(acoffx1);      cudaFree(acoffx2);
+-       cudaFree(acoffz1);      cudaFree(acoffz2);
++       hipFree(coffx1);       hipFree(coffx2);
++       hipFree(coffz1);       hipFree(coffz2);
++       hipFree(acoffx1);      hipFree(acoffx2);
++       hipFree(acoffz1);      hipFree(acoffz2);
+ 
+-       cudaFree(s_u0);           cudaFree(s_u1);
+-       cudaFree(s_v0);           cudaFree(s_v1);
+-       cudaFree(s_w0);           cudaFree(s_w1);
++       hipFree(s_u0);           hipFree(s_u1);
++       hipFree(s_v0);           hipFree(s_v1);
++       hipFree(s_w0);           hipFree(s_w1);
+ 
+-       cudaFree(s_P);            cudaFree(s_Q);
++       hipFree(s_P);            hipFree(s_Q);
+ 
+-       cudaFree(s_px0);          cudaFree(s_px1);
+-       cudaFree(s_py0);          cudaFree(s_py1);
+-       cudaFree(s_pz0);          cudaFree(s_pz1);
+-       cudaFree(s_qx0);          cudaFree(s_qx1);
+-       cudaFree(s_qy0);          cudaFree(s_qy1);
+-       cudaFree(s_qz0);          cudaFree(s_qz1);
++       hipFree(s_px0);          hipFree(s_px1);
++       hipFree(s_py0);          hipFree(s_py1);
++       hipFree(s_pz0);          hipFree(s_pz1);
++       hipFree(s_qx0);          hipFree(s_qx1);
++       hipFree(s_qy0);          hipFree(s_qy1);
++       hipFree(s_qz0);          hipFree(s_qz1);
+ 
+-       cudaFree(shot_Dev);
++       hipFree(shot_Dev);
+ /***************host free*****************/
+ 	free(v);	free(e);	free(d);
+        free(shot_Hos);
+diff --git a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+index c3204ec..703450e 100644
+--- a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
++++ b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+@@ -26,7 +26,7 @@
+ #include <math.h>
+ #include <stdlib.h>
+ #include <string.h>
+-#include <cuda_runtime.h>
++#include <hip/hip_runtime.h>
+ 
+ #define pi 3.141592653
+ 
+@@ -43,9 +43,9 @@ __constant__ float c[mm]={1.196289,-0.0797526,0.009570313,-0.0006975447};
+ void check_gpu_error (const char *msg)
+ /*< check GPU errors >*/
+ {
+-    cudaError_t err = cudaGetLastError ();
+-    if (cudaSuccess != err) {
+-        printf("Cuda error: %s: %s\n", msg, cudaGetErrorString (err));
++    hipError_t err = hipGetLastError ();
++    if (hipSuccess != err) {
++        printf("Cuda error: %s: %s\n", msg, hipGetErrorString (err));
+         exit(0);
+     }
+ }
+@@ -771,7 +771,7 @@ int main(int argc,char *argv[])
+     pad_vv(nx,ny,nz,nnx,nny,nnz,npml,d);
+     pad_vv(nx,ny,nz,nnx,nny,nnz,npml,v);
+ 
+-    cudaSetDevice(0);// initialize device, default device=0;
++    hipSetDevice(0);// initialize device, default device=0;
+     check_gpu_error("Failed to initialize device!");
+ 
+     dim3 dimg, Xdimg, Adimg, dimb;
+@@ -784,54 +784,54 @@ int main(int argc,char *argv[])
+     dimb.x=BlockSize1;
+     dimb.y=BlockSize2;
+     /****************************/
+-    cudaMalloc(&vp, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&epsilu, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&deta, nnz*nnx*nny*sizeof(float));
+-    cudaMemcpy(vp, v, nnz*nnx*nny*sizeof(float), cudaMemcpyHostToDevice);
+-    cudaMemcpy(epsilu, e, nnz*nnx*nny*sizeof(float), cudaMemcpyHostToDevice);
+-    cudaMemcpy(deta, d, nnz*nnx*nny*sizeof(float), cudaMemcpyHostToDevice);
++    hipMalloc(&vp, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&epsilu, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&deta, nnz*nnx*nny*sizeof(float));
++    hipMemcpy(vp, v, nnz*nnx*nny*sizeof(float), hipMemcpyHostToDevice);
++    hipMemcpy(epsilu, e, nnz*nnx*nny*sizeof(float), hipMemcpyHostToDevice);
++    hipMemcpy(deta, d, nnz*nnx*nny*sizeof(float), hipMemcpyHostToDevice);
+     /****************************/
+-    cudaMalloc(&s_u0, nnz*nnx*nny*sizeof(float));    cudaMalloc(&s_u1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&s_v0, nnz*nnx*nny*sizeof(float));    cudaMalloc(&s_v1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&s_w0, nnz*nnx*nny*sizeof(float));    cudaMalloc(&s_w1, nnz*nnx*nny*sizeof(float));
+-
+-    cudaMalloc(&s_P, nnz*nnx*nny*sizeof(float));     cudaMalloc(&s_Q, nnz*nnx*nny*sizeof(float));
+-
+-    cudaMalloc(&s_px0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_px1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&s_py0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_py1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&s_pz0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_pz1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&s_qx0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_qx1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&s_qy0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_qy1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&s_qz0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&s_qz1, nnz*nnx*nny*sizeof(float));
+-
+-    cudaMalloc(&g_u0, nnz*nnx*nny*sizeof(float));    cudaMalloc(&g_u1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&g_v0, nnz*nnx*nny*sizeof(float));    cudaMalloc(&g_v1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&g_w0, nnz*nnx*nny*sizeof(float));    cudaMalloc(&g_w1, nnz*nnx*nny*sizeof(float));
+-
+-    cudaMalloc(&g_P, nnz*nnx*nny*sizeof(float));     cudaMalloc(&g_Q, nnz*nnx*nny*sizeof(float));
+-
+-    cudaMalloc(&g_px0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&g_px1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&g_py0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&g_py1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&g_pz0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&g_pz1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&g_qx0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&g_qx1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&g_qy0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&g_qy1, nnz*nnx*nny*sizeof(float));
+-    cudaMalloc(&g_qz0, nnz*nnx*nny*sizeof(float));   cudaMalloc(&g_qz1, nnz*nnx*nny*sizeof(float));
+-
+-    cudaMalloc(&coffx1, nnx*sizeof(float));     cudaMalloc(&coffx2, nnx*sizeof(float));
+-    cudaMalloc(&coffy1, nnx*sizeof(float));     cudaMalloc(&coffy2, nnx*sizeof(float));
+-    cudaMalloc(&coffz1, nnz*sizeof(float));     cudaMalloc(&coffz2, nnz*sizeof(float));
+-    cudaMalloc(&acoffx1, nnx*sizeof(float));    cudaMalloc(&acoffx2, nnx*sizeof(float));
+-    cudaMalloc(&acoffy1, nnx*sizeof(float));    cudaMalloc(&acoffy2, nnx*sizeof(float));
+-    cudaMalloc(&acoffz1, nnz*sizeof(float));    cudaMalloc(&acoffz2, nnz*sizeof(float));
+-
+-    cudaMalloc(&s_P_bndr, nt*(2*nx*ny+2*nz*ny+2*nx*nz)*sizeof(float));
+-    cudaMalloc(&s_Q_bndr, nt*(2*nx*ny+2*nz*ny+2*nx*nz)*sizeof(float));
+-
+-    cudaMalloc(&migration, nz*nx*ny*sizeof(float));
+-    cudaMalloc(&illumination, nz*nx*ny*sizeof(float));
+-    cudaMalloc(&adcigs, nz*nxa*nya*na*sizeof(float));
+-
+-    cudaMalloc(&shot_Dev, nx*ny*nt*sizeof(float));
++    hipMalloc(&s_u0, nnz*nnx*nny*sizeof(float));    hipMalloc(&s_u1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&s_v0, nnz*nnx*nny*sizeof(float));    hipMalloc(&s_v1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&s_w0, nnz*nnx*nny*sizeof(float));    hipMalloc(&s_w1, nnz*nnx*nny*sizeof(float));
++
++    hipMalloc(&s_P, nnz*nnx*nny*sizeof(float));     hipMalloc(&s_Q, nnz*nnx*nny*sizeof(float));
++
++    hipMalloc(&s_px0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_px1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&s_py0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_py1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&s_pz0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_pz1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&s_qx0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_qx1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&s_qy0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_qy1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&s_qz0, nnz*nnx*nny*sizeof(float));   hipMalloc(&s_qz1, nnz*nnx*nny*sizeof(float));
++
++    hipMalloc(&g_u0, nnz*nnx*nny*sizeof(float));    hipMalloc(&g_u1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&g_v0, nnz*nnx*nny*sizeof(float));    hipMalloc(&g_v1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&g_w0, nnz*nnx*nny*sizeof(float));    hipMalloc(&g_w1, nnz*nnx*nny*sizeof(float));
++
++    hipMalloc(&g_P, nnz*nnx*nny*sizeof(float));     hipMalloc(&g_Q, nnz*nnx*nny*sizeof(float));
++
++    hipMalloc(&g_px0, nnz*nnx*nny*sizeof(float));   hipMalloc(&g_px1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&g_py0, nnz*nnx*nny*sizeof(float));   hipMalloc(&g_py1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&g_pz0, nnz*nnx*nny*sizeof(float));   hipMalloc(&g_pz1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&g_qx0, nnz*nnx*nny*sizeof(float));   hipMalloc(&g_qx1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&g_qy0, nnz*nnx*nny*sizeof(float));   hipMalloc(&g_qy1, nnz*nnx*nny*sizeof(float));
++    hipMalloc(&g_qz0, nnz*nnx*nny*sizeof(float));   hipMalloc(&g_qz1, nnz*nnx*nny*sizeof(float));
++
++    hipMalloc(&coffx1, nnx*sizeof(float));     hipMalloc(&coffx2, nnx*sizeof(float));
++    hipMalloc(&coffy1, nnx*sizeof(float));     hipMalloc(&coffy2, nnx*sizeof(float));
++    hipMalloc(&coffz1, nnz*sizeof(float));     hipMalloc(&coffz2, nnz*sizeof(float));
++    hipMalloc(&acoffx1, nnx*sizeof(float));    hipMalloc(&acoffx2, nnx*sizeof(float));
++    hipMalloc(&acoffy1, nnx*sizeof(float));    hipMalloc(&acoffy2, nnx*sizeof(float));
++    hipMalloc(&acoffz1, nnz*sizeof(float));    hipMalloc(&acoffz2, nnz*sizeof(float));
++
++    hipMalloc(&s_P_bndr, nt*(2*nx*ny+2*nz*ny+2*nx*nz)*sizeof(float));
++    hipMalloc(&s_Q_bndr, nt*(2*nx*ny+2*nz*ny+2*nx*nz)*sizeof(float));
++
++    hipMalloc(&migration, nz*nx*ny*sizeof(float));
++    hipMalloc(&illumination, nz*nx*ny*sizeof(float));
++    hipMalloc(&adcigs, nz*nxa*nya*na*sizeof(float));
++
++    hipMalloc(&shot_Dev, nx*ny*nt*sizeof(float));
+     /******************************/
+     check_gpu_error("Failed to allocate memory for variables!");
+ 
+@@ -840,9 +840,9 @@ int main(int argc,char *argv[])
+     initial_coffe<<<(nny+511)/512, 512>>>(dt,ny,coffy1,coffy2,acoffy1,acoffy2,npml);
+     initial_coffe<<<(nnz+511)/512, 512>>>(dt,nz,coffz1,coffz2,acoffz1,acoffz2,npml);
+ 
+-    cudaMemset(migration, 0, nz*nx*ny*sizeof(float));
+-    cudaMemset(illumination, 0, nz*nx*ny*sizeof(float));
+-    cudaMemset(adcigs, 0, nz*na*nxa*nya*sizeof(float));
++    hipMemset(migration, 0, nz*nx*ny*sizeof(float));
++    hipMemset(illumination, 0, nz*nx*ny*sizeof(float));
++    hipMemset(adcigs, 0, nz*na*nxa*nya*sizeof(float));
+ 
+     printf("--------------------------------------------------------\n");
+     printf("---   \n");
+@@ -854,36 +854,36 @@ int main(int argc,char *argv[])
+        //  printf("---   IS=%3d  \n",is);
+      is_t0 = clock();
+ 
+-     cudaMemset(s_u0, 0, nnz*nnx*nny*sizeof(float));     cudaMemset(s_u1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_v0, 0, nnz*nnx*nny*sizeof(float));     cudaMemset(s_v1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_w0, 0, nnz*nnx*nny*sizeof(float));     cudaMemset(s_w1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_u0, 0, nnz*nnx*nny*sizeof(float));     hipMemset(s_u1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_v0, 0, nnz*nnx*nny*sizeof(float));     hipMemset(s_v1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_w0, 0, nnz*nnx*nny*sizeof(float));     hipMemset(s_w1, 0, nnz*nnx*nny*sizeof(float));
+ 
+-     cudaMemset(s_P, 0, nnz*nnx*nny*sizeof(float));      cudaMemset(s_Q, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_P, 0, nnz*nnx*nny*sizeof(float));      hipMemset(s_Q, 0, nnz*nnx*nny*sizeof(float));
+ 
+-     cudaMemset(s_px0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_px1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_py0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_py1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_pz0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_pz1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_qx0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_qx1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_qy0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_qy1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(s_qz0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(s_qz1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_px0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_px1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_py0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_py1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_pz0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_pz1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_qx0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_qx1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_qy0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_qy1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(s_qz0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(s_qz1, 0, nnz*nnx*nny*sizeof(float));
+ 
+-     cudaMemset(g_u0, 0, nnz*nnx*nny*sizeof(float));     cudaMemset(g_u1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(g_v0, 0, nnz*nnx*nny*sizeof(float));     cudaMemset(g_v1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(g_w0, 0, nnz*nnx*nny*sizeof(float));     cudaMemset(g_w1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_u0, 0, nnz*nnx*nny*sizeof(float));     hipMemset(g_u1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_v0, 0, nnz*nnx*nny*sizeof(float));     hipMemset(g_v1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_w0, 0, nnz*nnx*nny*sizeof(float));     hipMemset(g_w1, 0, nnz*nnx*nny*sizeof(float));
+ 
+-     cudaMemset(g_P, 0, nnz*nnx*nny*sizeof(float));      cudaMemset(g_Q, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_P, 0, nnz*nnx*nny*sizeof(float));      hipMemset(g_Q, 0, nnz*nnx*nny*sizeof(float));
+ 
+-     cudaMemset(g_px0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(g_px1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(g_py0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(g_py1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(g_pz0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(g_pz1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(g_qx0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(g_qx1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(g_qy0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(g_qy1, 0, nnz*nnx*nny*sizeof(float));
+-     cudaMemset(g_qz0, 0, nnz*nnx*nny*sizeof(float));    cudaMemset(g_qz1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_px0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(g_px1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_py0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(g_py1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_pz0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(g_pz1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_qx0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(g_qx1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_qy0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(g_qy1, 0, nnz*nnx*nny*sizeof(float));
++     hipMemset(g_qz0, 0, nnz*nnx*nny*sizeof(float));    hipMemset(g_qz1, 0, nnz*nnx*nny*sizeof(float));
+ 
+-     cudaMemset(s_P_bndr, 0, nt*(2*nx*ny+2*nz*ny+2*nx*nz)*sizeof(float));
+-     cudaMemset(s_Q_bndr, 0, nt*(2*nx*ny+2*nz*ny+2*nx*nz)*sizeof(float));
++     hipMemset(s_P_bndr, 0, nt*(2*nx*ny+2*nz*ny+2*nx*nz)*sizeof(float));
++     hipMemset(s_Q_bndr, 0, nt*(2*nx*ny+2*nz*ny+2*nx*nz)*sizeof(float));
+ 
+-     cudaMemset(shot_Dev, 0, nt*nx*ny*sizeof(float));
++     hipMemset(shot_Dev, 0, nt*nx*ny*sizeof(float));
+ 
+     for(it=0,t=dt;it<nt;it++,t+=dt)
+     {
+@@ -901,7 +901,7 @@ int main(int argc,char *argv[])
+ 
+         /*       if((is==0)&&(it!=0&&it%100==0))
+         {
+-        cudaMemcpy(e, s_P, nnz*nnx*nny*sizeof(float), cudaMemcpyDeviceToHost);
++        hipMemcpy(e, s_P, nnz*nnx*nny*sizeof(float), hipMemcpyDeviceToHost);
+         //  fseek(fpsnap,(int)(it/100-1)*(nx*ny*nz)*4L,0);
+         window3d(v, e, nz, nx, ny, nnz, nnx, npml);
+         fwrite(v,4L,nx*nz*ny,fpsnap);
+@@ -911,7 +911,7 @@ int main(int argc,char *argv[])
+     mute_directwave<<<Xdimg,dimb>>>(nx,ny,nt,dt,favg,dx,dy,dz,fsx,fsy,dsx,dsy,zs,is,vp,epsilu,shot_Dev,70,nsx);
+ 
+     //   if(is==0){
+-    cudaMemcpy(shot_Hos, shot_Dev, nt*nx*ny*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(shot_Hos, shot_Dev, nt*nx*ny*sizeof(float), hipMemcpyDeviceToHost);
+     // fseek(fpshot,is*nt*nx*ny*sizeof(float),0);
+     fwrite(shot_Hos,sizeof(float),nt*nx*ny,fpshot);
+     //   }
+@@ -927,7 +927,7 @@ int main(int argc,char *argv[])
+ 
+         /*     if((is==0)&&(it!=0&&it%100==0))
+         {
+-        cudaMemcpy(e, s_P, nnz*nnx*nny*sizeof(float), cudaMemcpyDeviceToHost);
++        hipMemcpy(e, s_P, nnz*nnx*nny*sizeof(float), hipMemcpyDeviceToHost);
+         // fseek(fpsnap,(int)(it/100-1)*(nx*ny*nz)*4L,0);
+         window3d(v, e, nz, nx, ny, nnz, nnx, npml);
+         fwrite(v,4L,nx*nz*ny,fpsnap);
+@@ -941,7 +941,7 @@ int main(int argc,char *argv[])
+ 
+         /*       if((is==0)&&(it!=0&&it%100==0))
+         {
+-        cudaMemcpy(e, g_P, nnz*nnx*nny*sizeof(float), cudaMemcpyDeviceToHost);
++        hipMemcpy(e, g_P, nnz*nnx*nny*sizeof(float), hipMemcpyDeviceToHost);
+         //  fseek(fpsnap,(int)(it/100-1)*(nx*ny*nz)*4L,0);
+         window3d(v, e, nz, nx, ny, nnz, nnx, npml);
+         fwrite(v,4L,nx*nz*ny,fpsnap);
+@@ -961,15 +961,15 @@ int main(int argc,char *argv[])
+     migration_illum<<<dimg,dimb>>>(nnx,nny,nnz,nx,ny,nz,npml,illumination,migration);
+     adcigs_illum<<<Adimg,dimb>>>(nnx,nny,nnz,nx,ny,nz,npml,na,adcigs,dcdp,illumination);
+ 
+-    cudaMemcpy(v, illumination, nz*nx*ny*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(v, illumination, nz*nx*ny*sizeof(float), hipMemcpyDeviceToHost);
+     fwrite(v,4L,nx*nz*ny,fpillum);
+ 
+-    cudaMemcpy(v, migration, nz*nx*ny*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(v, migration, nz*nx*ny*sizeof(float), hipMemcpyDeviceToHost);
+     fwrite(v,4L,nx*nz*ny,fpmig);
+     laplace_3d_filter(1, nz, nx, ny, v, e);
+     fwrite(e,4L,nx*nz*ny,fpmigla);
+ 
+-    cudaMemcpy(Atemp, adcigs, nz*nxa*nya*na*sizeof(float), cudaMemcpyDeviceToHost);
++    hipMemcpy(Atemp, adcigs, nz*nxa*nya*na*sizeof(float), hipMemcpyDeviceToHost);
+     fwrite(Atemp,sizeof(float),nz*nxa*nya*na,fpadcigs);
+ 
+ 
+@@ -984,45 +984,45 @@ int main(int argc,char *argv[])
+     /***********close************/
+     fclose(fpsnap);   fclose(fpshot);   fclose(fpmig);fclose(fpmigla); fclose(fpillum); fclose(fpadcigs);
+     /***********free*************/
+-    cudaFree(coffx1);       cudaFree(coffx2);
+-    cudaFree(coffz1);       cudaFree(coffz2);
+-    cudaFree(acoffx1);      cudaFree(acoffx2);
+-    cudaFree(acoffz1);      cudaFree(acoffz2);
++    hipFree(coffx1);       hipFree(coffx2);
++    hipFree(coffz1);       hipFree(coffz2);
++    hipFree(acoffx1);      hipFree(acoffx2);
++    hipFree(acoffz1);      hipFree(acoffz2);
+ 
+-    cudaFree(s_u0);           cudaFree(s_u1);
+-    cudaFree(s_v0);           cudaFree(s_v1);
+-    cudaFree(s_w0);           cudaFree(s_w1);
++    hipFree(s_u0);           hipFree(s_u1);
++    hipFree(s_v0);           hipFree(s_v1);
++    hipFree(s_w0);           hipFree(s_w1);
+ 
+-    cudaFree(s_P);            cudaFree(s_Q);
++    hipFree(s_P);            hipFree(s_Q);
+ 
+-    cudaFree(s_px0);          cudaFree(s_px1);
+-    cudaFree(s_py0);          cudaFree(s_py1);
+-    cudaFree(s_pz0);          cudaFree(s_pz1);
+-    cudaFree(s_qx0);          cudaFree(s_qx1);
+-    cudaFree(s_qy0);          cudaFree(s_qy1);
+-    cudaFree(s_qz0);          cudaFree(s_qz1);
++    hipFree(s_px0);          hipFree(s_px1);
++    hipFree(s_py0);          hipFree(s_py1);
++    hipFree(s_pz0);          hipFree(s_pz1);
++    hipFree(s_qx0);          hipFree(s_qx1);
++    hipFree(s_qy0);          hipFree(s_qy1);
++    hipFree(s_qz0);          hipFree(s_qz1);
+ 
+-    cudaFree(g_u0);           cudaFree(g_u1);
+-    cudaFree(g_v0);           cudaFree(g_v1);
+-    cudaFree(g_w0);           cudaFree(g_w1);
++    hipFree(g_u0);           hipFree(g_u1);
++    hipFree(g_v0);           hipFree(g_v1);
++    hipFree(g_w0);           hipFree(g_w1);
+ 
+-    cudaFree(g_P);            cudaFree(g_Q);
++    hipFree(g_P);            hipFree(g_Q);
+ 
+-    cudaFree(g_px0);          cudaFree(g_px1);
+-    cudaFree(g_py0);          cudaFree(g_py1);
+-    cudaFree(g_pz0);          cudaFree(g_pz1);
+-    cudaFree(g_qx0);          cudaFree(g_qx1);
+-    cudaFree(g_qy0);          cudaFree(g_qy1);
+-    cudaFree(g_qz0);          cudaFree(g_qz1);
++    hipFree(g_px0);          hipFree(g_px1);
++    hipFree(g_py0);          hipFree(g_py1);
++    hipFree(g_pz0);          hipFree(g_pz1);
++    hipFree(g_qx0);          hipFree(g_qx1);
++    hipFree(g_qy0);          hipFree(g_qy1);
++    hipFree(g_qz0);          hipFree(g_qz1);
+ 
+-    cudaFree(s_P_bndr);
+-    cudaFree(s_Q_bndr);
++    hipFree(s_P_bndr);
++    hipFree(s_Q_bndr);
+ 
+-    cudaFree(shot_Dev);
++    hipFree(shot_Dev);
+ 
+-    cudaFree(migration);
+-    cudaFree(illumination);
+-    cudaFree(adcigs);
++    hipFree(migration);
++    hipFree(illumination);
++    hipFree(adcigs);
+     /***************host free*****************/
+     free(v);	free(e);	free(d);
+     free(shot_Hos);  free(Atemp);

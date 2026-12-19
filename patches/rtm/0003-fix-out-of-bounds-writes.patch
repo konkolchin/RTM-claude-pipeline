@@ -1,0 +1,73 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kkolchin4 <kkolchin4@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 18:35:43 +0100
+Subject: [PATCH 3/3] Bound the 2D illumination/migration kernels to nx*nz and
+ size the smile-ADCIG scratch buffer: out-of-bounds writes found by ASan
+
+---
+ Toa_gpu2DvtiFdRtmAdcigsLaplace.cu          | 8 +++++---
+ Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu | 4 ++--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu b/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
+index 2171556..d98b079 100644
+--- a/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
++++ b/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
+@@ -703,7 +703,7 @@ __global__ void cal_illumination(int nnx,
+     int ix = id/nz;
+     int iz = id%nz;
+ 
+-    if(id < nnx*nnz) {
++    if(id < (nnx-2*npml)*nz) {  /* the output is nx*nz: nnx*nnz overran it */
+ 
+         illumination[id] += P[iz+npml+nnz*(ix+npml)] * P[iz+npml+nnz*(ix+npml)]
+                            +Q[iz+npml+nnz*(ix+npml)] * Q[iz+npml+nnz*(ix+npml)];
+@@ -728,7 +728,7 @@ __global__ void cal_migration(int nnx,
+     int ix = id/nz;
+     int iz = id%nz;
+ 
+-    if(id<nnx*nnz) {
++    if(id<(nnx-2*npml)*nz) {  /* the output is nx*nz: nnx*nnz overran it */
+ 
+         migration[id] += s[iz+npml+nnz*(ix+npml)] * g[iz+npml+nnz*(ix+npml)];
+     }
+@@ -865,7 +865,8 @@ void adcigs_smiled(int nx,
+     int ix,iz,ia,id,ido;
+     float *temp;
+ 
+-    temp = (float*)malloc(nz*nx/dAdcigs*nangle*sizeof(float));
++    /* one block per ix = 0, dAdcigs, 2*dAdcigs, ... < nx: nx/dAdcigs blocks were too few */
++    temp = (float*)malloc(((nx-1)/dAdcigs+1)*nangle*nz*sizeof(float));
+ 
+     for (ix=0; ix<nx; ix++)  {
+         for (ia=0; ia<nangle; ia++)  {
+@@ -882,6 +883,7 @@ void adcigs_smiled(int nx,
+             }
+         }
+     }
++    free(temp);
+     print_success("Done with smile ADCIGs.\n");
+ }
+ 
+diff --git a/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu b/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
+index b8f8c10..becbb31 100644
+--- a/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
++++ b/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
+@@ -423,7 +423,7 @@ __global__ void cal_migration(int nnx, int nnz, int nz, int npml, float *migrati
+     int ix=id/nz;
+     int iz=id%nz;
+ 
+-    if(id<nnx*nnz)
++    if(id<(nnx-2*npml)*nz)  /* the output is nx*nz: nnx*nnz overran it */
+     {
+         migration[id]+=s[iz+npml+nnz*(ix+npml)]*g[iz+npml+nnz*(ix+npml)];
+     }
+@@ -435,7 +435,7 @@ __global__ void cal_illumination(int nnx, int nnz, int nz, int npml, float *illu
+     int ix=id/nz;
+     int iz=id%nz;
+ 
+-    if(id<nnx*nnz)
++    if(id<(nnx-2*npml)*nz)  /* the output is nx*nz: nnx*nnz overran it */
+     {
+         illumination[id]+=P[iz+npml+nnz*(ix+npml)]*P[iz+npml+nnz*(ix+npml)]+Q[iz+npml+nnz*(ix+npml)]*Q[iz+npml+nnz*(ix+npml)];
+         if(illumination[id]==0)
