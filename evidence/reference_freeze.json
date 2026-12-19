@@ -18,10 +18,10 @@
     "core_commit": "7b885822de329d814c3073031bd11cd5185a3959",
     "project_hash": "sha256:84779f13a30bcb9bb9fcd60c2ec115e3ed93e4db583b1e094f18779c4ad32e1b",
     "project_keys_hash": {
-      "adapters.build": "sha256:afb1e573be1c45fe1ab72bdc58f5709e8b7158194a74223836815d445436e7b8",
-      "adapters.provenance": "sha256:c0fb598e38661d4edbfcb368b6f3491575a3ab4931d4a304f4636b2c0bf52246",
-      "adapters.reference": "sha256:e6d9a929e2fb68801900c505a4c3a2d2652a3ab100aa7f07f630b2cbb60c401c",
-      "adapters.test_runner": "sha256:18c358cb8a72b0a77dc36616b84d07dcd7818e612ad81079fd44b9a07024c82d",
+      "adapters.build": "sha256:3b6fbf34fc8ae31e184efd96334293353682d4b95aea4a146b8d3b94d9497ccd",
+      "adapters.provenance": "sha256:343a416d988162aa82f13d4dbfff1e9fc49072b80f87a8e25eda86796175df9d",
+      "adapters.reference": "sha256:1d864d6bb94de877ec7e2fe904940facef13765f0ee3858a943f22058af9f113",
+      "adapters.test_runner": "sha256:41fad5d6afab01fc8f7877f455e08c609e84a676bade5de491a74aa1dcbc7322",
       "components": "sha256:831f83a4fff0b958b2510268165ed8df6bcef02bf70d8cb820f8f794a8107b19",
       "layers": "sha256:5148d556d092f816e5da76fe668c982524fe0824c9c1b3fb016471f1ceb08629",
       "name": "sha256:eaaebe57210fa079a794841f1b02adae074755ffdb251f99176c62d04d5e03f1",
@@ -31,20 +31,20 @@
       "test_surface": "sha256:65fa4d13b8f4fc8cc3b25186d2e30518f2ffbe41a72ddecaeac24216fefdeb1c"
     },
     "recipe_hash_at_freeze": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
-    "refs_commit": "495cb85c64d422d6dae3b3cde46fc413d84300c5",
+    "refs_commit": "8012e56b386eb2e8e49dc19ee91dea407f95af80",
     "scope_hash": "sha256:5e305381e65d29cbcc50b399cca5e8b1a9d5545347e7b4563a189d8608611ec2",
     "sums_sha256": "3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e",
     "supersedes": {
-      "artifact_commit": "d051787124d4a06a0cd83793d759600c0df6d59e",
+      "artifact_commit": "3b43dba7fdd1f5fec3a47855f10ce7a4085acc96",
       "decision": {
-        "answer": "refreeze 21ee85de7825991653139e393edab668d02796c7 sha256:3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e",
-        "at": "2026-12-19T21:13:37+00:00",
+        "answer": "refreeze 495cb85c64d422d6dae3b3cde46fc413d84300c5 sha256:3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e",
+        "at": "2026-12-19T21:26:40+00:00",
         "decided_by": "kkolchin4",
         "question": "refreeze_reference",
-        "rationale": "42"
+        "rationale": "kawa"
       },
-      "generation": 4,
-      "refs_commit": "21ee85de7825991653139e393edab668d02796c7",
+      "generation": 5,
+      "refs_commit": "495cb85c64d422d6dae3b3cde46fc413d84300c5",
       "sums_sha256": "3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e"
     },
     "target_profiles_hash": {
@@ -60,5 +60,5 @@
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "common",
-  "timestamp": "2026-12-19T21:13:41+00:00"
+  "timestamp": "2026-12-19T21:26:44+00:00"
 }
