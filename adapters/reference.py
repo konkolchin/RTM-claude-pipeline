@@ -209,15 +209,24 @@ def do_run(tree: Path, out: Path, target: str) -> int:
     rocprof = shutil.which("rocprofv3") or "/opt/rocm/bin/rocprofv3"
     # the mask the cases run under, named: set here, or the UUID the core's gate already set
     mask = {"ROCR_VISIBLE_DEVICES": env.get("ROCR_VISIBLE_DEVICES") or os.environ["ROCR_VISIBLE_DEVICES"]}
+    # under core.profile the whole adapter already runs inside the core's rocprofv3 trace (it sets
+    # ROCPROF_TMPDIR and traces into run_dir/trace): a second, nested rocprofv3 per case would write
+    # its own run_*.csv into that same directory and the core's parse refuses two files per process
+    # name. So the own per-case trace (the provenance's) is made only when no profiler is around.
+    under_profiler = bool(os.environ.get("ROCPROF_TMPDIR"))
     measured, failures, summary = [], [], {"target": target, "arch": arch, "mask": mask,
-                                           "bindir": str(bindir), "cases": {}}
+                                           "bindir": str(bindir), "cases": {},
+                                           "own_trace": not under_profiler}
     for cid, frozen in table["cases"].items():
         case = rc.CASE_BY_ID[cid]
         rd = run_dir / "cases" / cid
         trace = run_dir / "trace" / cid
-        if trace.exists():
-            shutil.rmtree(trace)
-        prefix = [rocprof, "--kernel-trace", "--output-format", "csv", "-d", str(trace), "-o", "run", "--"]
+        if under_profiler:
+            prefix = []
+        else:
+            if trace.exists():
+                shutil.rmtree(trace)
+            prefix = [rocprof, "--kernel-trace", "--output-format", "csv", "-d", str(trace), "-o", "run", "--"]
         res = rc.run_program(case, bindir / case["program"], rd, prefix=prefix, extra_env=env)
         missing = [f for f in frozen["files"] if f not in res["outputs"]]
         summary["cases"][cid] = {"exit": res["exit"], "errors": res["error_lines"][:20],
