@@ -1,0 +1,188 @@
+{
+  "block": "bench",
+  "class": "none",
+  "code_sha": "7b885822de329d814c3073031bd11cd5185a3959",
+  "gate": "bench",
+  "host_fingerprint": {
+    "device": {
+      "arch": "gfx1100",
+      "marketing_name": "Radeon RX 7900 XTX",
+      "pci_bus": "0000:03:00.0",
+      "uuid": "GPU-3b0e1119eaef27ea"
+    },
+    "interpreter": {
+      "executable": "/usr/bin/python3.10",
+      "prefix": "/usr",
+      "version": "3.10.12"
+    }
+  },
+  "input_hashes": [
+    "sha256:fd791831f6ec64818462bbec8e64e844a5b23466be0e8b6c46269f48951ea29a"
+  ],
+  "payload": {
+    "device_name": "gfx1100",
+    "device_uuid": "GPU-3b0e1119eaef27ea",
+    "gpu_approved": true,
+    "holders_observed": true,
+    "host": {
+      "cpu_model": "AMD Ryzen 7 7700X 8-Core Processor",
+      "logical_cpus": 16,
+      "machine": "sha256:250d10a3e89ae05a207db1893acb2c8f99d617e8091d7baf4a02b314d8867115",
+      "usable_cpus": 16
+    },
+    "input_hash": "sha256:fd791831f6ec64818462bbec8e64e844a5b23466be0e8b6c46269f48951ea29a",
+    "measurements": {
+      "all": {
+        "max": 51.232169922441244,
+        "median": 51.20546884927899,
+        "min": 51.101873812265694,
+        "n": 5,
+        "spread": 0.13029611017554998,
+        "spread_rel": 0.0025445741070952944
+      },
+      "first": 51.1771220639348,
+      "later": {
+        "max": 51.232169922441244,
+        "median": 51.21082563791424,
+        "min": 51.101873812265694,
+        "n": 4,
+        "spread": 0.13029611017554998,
+        "spread_rel": 0.002544307937872505
+      },
+      "measure": "later.median",
+      "unit": "s"
+    },
+    "own_pids_trusted": true,
+    "problems": [],
+    "project_targets": [
+      "gfx1100"
+    ],
+    "repeats": [
+      {
+        "device_work": {
+          "class": "none",
+          "reasons": [],
+          "status": "pass",
+          "telemetry_sha256": "sha256:213b8a0d1bfc3e9a5b344bd4c275e37daf1b4fd2946168fee4ce24a3601feff4"
+        },
+        "escaped": [],
+        "other_holders": [],
+        "repeat": 1,
+        "result_ok": true,
+        "returncode": 0,
+        "seconds": 51.1771220639348
+      },
+      {
+        "device_work": {
+          "class": "none",
+          "reasons": [],
+          "status": "pass",
+          "telemetry_sha256": "sha256:a9e189b8573acd5e2c200867a51b22ec5175acf71de2dd20e2db4ecc6c08f52a"
+        },
+        "escaped": [],
+        "other_holders": [],
+        "repeat": 2,
+        "result_ok": true,
+        "returncode": 0,
+        "seconds": 51.20546884927899
+      },
+      {
+        "device_work": {
+          "class": "none",
+          "reasons": [],
+          "status": "pass",
+          "telemetry_sha256": "sha256:eb5b41cf8406818dab40ef697ae2c664f6dcae8c590e2c9750abeeada6c7c34d"
+        },
+        "escaped": [],
+        "other_holders": [],
+        "repeat": 3,
+        "result_ok": true,
+        "returncode": 0,
+        "seconds": 51.232169922441244
+      },
+      {
+        "device_work": {
+          "class": "none",
+          "reasons": [],
+          "status": "pass",
+          "telemetry_sha256": "sha256:45153e6b4ca2e4478cd4cc49d0ecd80b76188cd88ed995157221c2a48ec58089"
+        },
+        "escaped": [],
+        "other_holders": [],
+        "repeat": 4,
+        "result_ok": true,
+        "returncode": 0,
+        "seconds": 51.101873812265694
+      },
+      {
+        "device_work": {
+          "class": "none",
+          "reasons": [],
+          "status": "pass",
+          "telemetry_sha256": "sha256:1ab4860d1a87c860467207851beb69c0bb46c9f79f0120bfcb5f9129da273975"
+        },
+        "escaped": [],
+        "other_holders": [],
+        "repeat": 5,
+        "result_ok": true,
+        "returncode": 0,
+        "seconds": 51.216182426549494
+      }
+    ],
+    "run": {
+      "args": {
+        "budget_deadline": false,
+        "cpu_only": false,
+        "gate": "bench",
+        "gpu_approved": true,
+        "root": ".",
+        "target": "gfx1100",
+        "targets_dir": ".core/amd/targets",
+        "timeout": null
+      },
+      "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+      "changed_since_freeze": [],
+      "core_copy": "not independently verified",
+      "freeze_id": "sha256:f4f3db5f609469a507d62ce680d2844030c2c73e8c3adcab166e378352f54c43",
+      "interpreter": "/usr/bin/python3.10",
+      "scratch_of": null,
+      "target_profile_hash": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
+      "targets_dir": {
+        "kind": "core",
+        "path": null
+      }
+    },
+    "subject": "port",
+    "sums_sha256": "3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e",
+    "tools": {
+      "adapter": {
+        "path": "/usr/bin/python3.10",
+        "sha256": "sha256:badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9"
+      },
+      "wrapper": {
+        "path": "{python}",
+        "sha256": null
+      }
+    },
+    "trees": {
+      "rtm": {
+        "base_sha": "8ff789ca8fb5acc08a672561722488077b50ae8a",
+        "patches": [
+          "0001-port-to-hip.patch",
+          "0002-shot-count-env-overrides.patch",
+          "0003-fix-out-of-bounds-writes.patch"
+        ],
+        "path": "work/trees/rtm",
+        "recipe_hash": "5e803231a78bd794dc52bed95c26be3155b0599c7541686adafd02dbd4e9fbfc",
+        "tree_hash": "9197fb767eee78d5b0f4b7fdfffbde2499fa9a6a3772a8f671b5b864bbd10706",
+        "tree_oid": "1bd135953f24e76a307fb452964e263e24a43ac7"
+      }
+    }
+  },
+  "pins_hash": "sha256:a99e7363cfaa74f4380cfe1bba6bd959205d22a467900eb457fbb4c72b347932",
+  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+  "schema_version": "evidence.v2",
+  "status": "pass",
+  "target": "gfx1100",
+  "timestamp": "2026-12-20T20:52:24+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "accuracy": {
+    "verdict_exit": 5,
+    "worst": [
+      {
+        "deviation": 0.02385414378,
+        "kind": "abs",
+        "metric": "vti2d_RTM/adcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 0.02252183856,
+        "kind": "abs",
+        "metric": "vti2d_RTM/stkadcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 0.009159481038,
+        "kind": "abs",
+        "metric": "tti2d_acousticRTM/BP_adcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 0.008490106358,
+        "kind": "abs",
+        "metric": "vti3Drtm/waxian_adcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 2.462541709e-05,
+        "kind": "abs",
+        "metric": "tti2d_elasticFD/thrust_shot_stable.dat:relerr_l2",
+        "tolerance": 0.0001
+      }
+    ]
+  },
+  "card_role": "development",
+  "changes": {
+    "bisected_out": [],
+    "dropped": [],
+    "kept": []
+  },
+  "closed_at": "2026-12-20T20:52:24Z",
+  "commit": "81121d9fd725cce58cb5991499ce80d5b74d8ccb",
+  "forecast": null,
+  "forecast_vs_result": null,
+  "level": "L1",
+  "profile": {
+    "path": "evidence/profiles/L1-3.json",
+    "sha256": "b662542a3a2a08739f52a53da76be99bfda09cf8e25b2d4ff41997e75fdfcea2"
+  },
+  "reason": null,
+  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+  "runtime_sha256": null,
+  "schema_version": "milestone.v1",
+  "status": "closed",
+  "tag": "level/L1",
+  "target": "gfx1100",
+  "time": {
+    "bench": {
+      "path": "evidence/milestones/L1.bench.json",
+      "sha256": "6c1f5f737fb6cb5e5e0dda0700a1457f7999c621b2287343c59454c6ede6fcd2"
+    },
+    "compare": null
+  }
+}
