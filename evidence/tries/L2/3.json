@@ -1,0 +1,84 @@
+{
+ "ab": {
+  "a_s": [
+   51.19549216981977,
+   51.153640074655414,
+   50.98981059901416,
+   51.09339155163616,
+   51.10931282490492,
+   51.001944839954376,
+   51.15822883229703
+  ],
+  "b_s": [
+   52.31173146516085,
+   52.39227167144418,
+   52.35099230892956,
+   52.29203061200678,
+   52.345024296082556,
+   52.36046063620597,
+   52.360797910019755
+  ],
+  "cv_a": 0.0015424061705912775,
+  "cv_b": 0.0006370233485118048,
+  "gain": -0.024294583812513895,
+  "median_a": 51.10931282490492,
+  "median_b": 52.35099230892956,
+  "order": [
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B"
+  ],
+  "threshold": 0.02
+ },
+ "accuracy": {
+  "decision": "green",
+  "worst": [
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_shot_unstable.dat:count",
+    "tolerance": 0.0
+   },
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_shot_unstable.dat:nonfinite",
+    "tolerance": 0.0
+   },
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_snap_unstable.dat:count",
+    "tolerance": 0.0
+   }
+  ]
+ },
+ "at": "2026-12-20T21:19:03Z",
+ "candidate_sha256": "920fa33874ae178d1a75cac5a49c2ce8818ba7242fd1cc476cbadace2a22c858",
+ "card_role": "development",
+ "detail": "median gain -2.4295% does not exceed the threshold 2.0000% = max(2%, 2 x max CV 0.1542%)",
+ "device_uuid": "GPU-3b0e1119eaef27ea",
+ "forecast_sha256": "d8a15f5c17133063b31f5b5ab1924fe7ce6f3bfc10ca4cd9a58a73a7759fc716",
+ "kept": false,
+ "kind": "patch",
+ "level": "L2",
+ "n": 3,
+ "profile": null,
+ "profile_sha256": null,
+ "reason": "3D update_vel/update_stress in 32x16 blocks (z fast): full 128-byte rows per wave32 with the 16-row x reuse of 16x16",
+ "schema_version": "try.v1",
+ "target": "gfx1100",
+ "wall_s": 955.39,
+ "why": "below-threshold"
+}
