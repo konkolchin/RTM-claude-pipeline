@@ -42,6 +42,10 @@ layers:
     gates:
       - {id: delivery_structure, scope: common, required: true}
       - {id: delivery_isolated, scope: per_target, required: true}
+  - id: L4
+    title: timing
+    gates:
+      - {id: bench, scope: per_target, required: true}
 # The test surface: everything that decides WHAT is tested and what counts as
 # passing, as globs relative to each component's source tree (the paths a patch
 # names). The weakening gate fences it: a patch series that touches any of it
