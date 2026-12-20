@@ -1,0 +1,88 @@
+{
+  "amdahl": {
+    "addressable_s": 33.33414638,
+    "bound": 2.9236489245390618,
+    "parts": [
+      {
+        "basis": "launch configuration and __launch_bounds__ change how own kernels run, not their code",
+        "part": "own_kernels",
+        "seconds": 32.749718649
+      },
+      {
+        "basis": "library plan options, and the library choice through build, link or runtime configuration",
+        "part": "library",
+        "seconds": 0.0
+      },
+      {
+        "basis": "caches (kernel and code-object caches) and launch overheads",
+        "part": "init_compile",
+        "seconds": 0.584427731
+      }
+    ]
+  },
+  "based_on": {
+    "path": "evidence/profiles/L1-3.json",
+    "sha256": "b662542a3a2a08739f52a53da76be99bfda09cf8e25b2d4ff41997e75fdfcea2"
+  },
+  "cuda_original": "BlockSize1=BlockSize2=16 fixed for every 2D-tiled launch (lines 33-34): a generic NVIDIA tile, not tuned to the input size or to wave32 and 128-byte lines",
+  "decided_by": "rule",
+  "decision": "go",
+  "kernels": [
+    {
+      "achieved_bw_gbs": null,
+      "actual_bytes": null,
+      "compulsory_bytes": 6723289286720.0,
+      "compulsory_bytes_formula": "(12 + 8) * nnx * nny * nnz * 4",
+      "missing": "no byte counts in the profile (FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root); WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root))",
+      "name": "_Z13update_stressiiiiiiffffPfS_S_S_S_S_iS_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_iiiiiiib",
+      "params": {
+        "nnx": 241,
+        "nny": 241,
+        "nnz": 241
+      },
+      "peak_bw_gbs": 960.0,
+      "ratio": null
+    },
+    {
+      "achieved_bw_gbs": null,
+      "actual_bytes": null,
+      "compulsory_bytes": 2689315714688.0,
+      "compulsory_bytes_formula": "(5 + 3) * nnx * nny * nnz * 4",
+      "missing": "no byte counts in the profile (FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root); WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root))",
+      "name": "_Z10update_veliiiiiiiffffPfS_S_S_S_S_S_S_S_S_S_S_S_S_",
+      "params": {
+        "nnx": 241,
+        "nny": 241,
+        "nnz": 241
+      },
+      "peak_bw_gbs": 960.0,
+      "ratio": null
+    },
+    {
+      "achieved_bw_gbs": null,
+      "actual_bytes": null,
+      "compulsory_bytes": null,
+      "compulsory_bytes_formula": "(none stated)",
+      "missing": "no compulsory-bytes formula stated; no byte counts in the profile (FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root); WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root))",
+      "name": "_Z13update_stressiiiifffPfS_S_S_S_iS_S_S_S_S_S_S_S_S_S_S_S_S_S_S_iiiib",
+      "params": {},
+      "peak_bw_gbs": 960.0,
+      "ratio": null
+    }
+  ],
+  "launch_signals": [
+    "3D update_stress/update_vel (41% of wall in kernels): 16x16 blocks with only 16 threads on the contiguous z axis, so each wave32 splits into two 64-byte row pieces; grid 16x16=256 blocks of 8 waves on 96 CUs, about 2.7 blocks per CU, one wave of blocks; gfx1100 is wave32"
+  ],
+  "level": "L2",
+  "point_guess": 1.9618244622695309,
+  "range": [
+    1.4809122311347656,
+    2.9236489245390618
+  ],
+  "reason": "go: Amdahl bound 2.924 over own kernels, library and init/compile against 1.05",
+  "registered_at": "2026-12-20T20:52:38Z",
+  "rule_version": 2,
+  "schema_version": "forecast.v1",
+  "threshold": 1.05,
+  "upper_bound": 2.9236489245390618
+}

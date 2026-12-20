@@ -74,7 +74,7 @@
       "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
       "changed_since_freeze": [],
       "core_copy": "not independently verified",
-      "freeze_id": "sha256:f30ab18bbb71e69e63d6a2d380866701b858d7ef904b59440b1ddd18daacd0ef",
+      "freeze_id": "sha256:f4f3db5f609469a507d62ce680d2844030c2c73e8c3adcab166e378352f54c43",
       "interpreter": "/usr/bin/python3.10",
       "scratch_of": null,
       "target_profile_hash": null,
@@ -118,5 +118,5 @@
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "common",
-  "timestamp": "2026-12-20T09:38:10+00:00"
+  "timestamp": "2026-12-20T10:44:20+00:00"
 }

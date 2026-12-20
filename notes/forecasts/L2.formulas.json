@@ -1,0 +1,18 @@
+{
+ "_Z13update_stressiiiiiiffffPfS_S_S_S_S_iS_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_iiiiiiib": {
+  "formula": "(12 + 8) * nnx * nny * nnz * 4",
+  "params": {
+   "nnx": 241,
+   "nny": 241,
+   "nnz": 241
+  }
+ },
+ "_Z10update_veliiiiiiiffffPfS_S_S_S_S_S_S_S_S_S_S_S_S_": {
+  "formula": "(5 + 3) * nnx * nny * nnz * 4",
+  "params": {
+   "nnx": 241,
+   "nny": 241,
+   "nnz": 241
+  }
+ }
+}
