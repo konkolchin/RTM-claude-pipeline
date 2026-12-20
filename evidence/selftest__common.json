@@ -1,0 +1,108 @@
+{
+  "block": "selftest",
+  "class": "none",
+  "code_sha": "7b885822de329d814c3073031bd11cd5185a3959",
+  "gate": "selftest",
+  "host_fingerprint": {
+    "interpreter": {
+      "executable": "/usr/bin/python3.10",
+      "prefix": "/usr",
+      "version": "3.10.12"
+    }
+  },
+  "input_hashes": [],
+  "payload": {
+    "cases": [
+      {
+        "code_source": "gate",
+        "detail": "gfx1100: provenance over the CPU-only run: the gate refused to certify (void, cpu_only_run)",
+        "expected_codes": [
+          "cpu_only_run"
+        ],
+        "gate": "provenance",
+        "id": "cpu-only",
+        "kind": "cpu_only",
+        "reason_code": null,
+        "state": "red"
+      },
+      {
+        "code_source": "derived",
+        "detail": "tti2d_acousticFD/thrust_shot_unstable.dat:count: refused outside its tolerance (tti2d_acousticFD/thrust_shot_unstable.dat:count has a zero tolerance: no edge to test, only the gross push; gross push red)",
+        "expected_codes": [
+          "outside_tolerance"
+        ],
+        "gate": "reference",
+        "id": "out-of-tolerance",
+        "kind": "out_of_tolerance",
+        "reason_code": "outside_tolerance",
+        "state": "red"
+      },
+      {
+        "code_source": "gate",
+        "detail": "a weakening patch (9999-selftest-weakening.patch): the gate refused to certify (escalated, test_surface_touched)",
+        "expected_codes": [
+          "weakening_found",
+          "test_surface_touched"
+        ],
+        "gate": "weakening",
+        "id": "weakening",
+        "kind": "weakening",
+        "reason_code": "test_surface_touched",
+        "state": "red"
+      },
+      {
+        "code_source": "derived",
+        "detail": "one byte changed in refs/cases.json: the frozen preamble refused it (mismatch: cases.json (2e046ffe5194e9b8e1e873d601596244df46e6b24fb734d54a5e5c6ffce55039 != 3f542c452298956484571e89a3953a8533b45f5e8a496726ec143323a0528ab4))",
+        "expected_codes": [
+          "sums_mismatch"
+        ],
+        "gate": "reference_freeze",
+        "id": "tampered-reference",
+        "kind": "tampered_reference",
+        "reason_code": "sums_mismatch",
+        "state": "red"
+      }
+    ],
+    "cpu_only_env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "GPU_DEVICE_ORDINAL": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "HWLOC_COMPONENTS": "-opencl,-gl",
+      "OCL_ICD_FILENAMES": "",
+      "OCL_ICD_VENDORS": "/nonexistent/amd-cpu-only/opencl-vendors",
+      "ROCR_VISIBLE_DEVICES": ""
+    },
+    "gpu_approved": true,
+    "problems": [],
+    "real_refs_evidence_unchanged": true,
+    "run": {
+      "args": {
+        "budget_deadline": false,
+        "cpu_only": false,
+        "gate": "selftest",
+        "gpu_approved": true,
+        "root": ".",
+        "target": "common",
+        "targets_dir": ".core/amd/targets",
+        "timeout": 3570.0
+      },
+      "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+      "changed_since_freeze": [],
+      "core_copy": "not independently verified",
+      "freeze_id": "sha256:f30ab18bbb71e69e63d6a2d380866701b858d7ef904b59440b1ddd18daacd0ef",
+      "interpreter": "/usr/bin/python3.10",
+      "scratch_of": null,
+      "target_profile_hash": null,
+      "targets_dir": {
+        "kind": "core",
+        "path": null
+      }
+    }
+  },
+  "pins_hash": "sha256:a99e7363cfaa74f4380cfe1bba6bd959205d22a467900eb457fbb4c72b347932",
+  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+  "schema_version": "evidence.v2",
+  "status": "pass",
+  "target": "common",
+  "timestamp": "2026-12-20T09:38:24+00:00"
+}

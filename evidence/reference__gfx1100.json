@@ -1,0 +1,1077 @@
+{
+  "block": "reference",
+  "class": "none",
+  "code_sha": "7b885822de329d814c3073031bd11cd5185a3959",
+  "gate": "reference",
+  "host_fingerprint": {
+    "device": {
+      "arch": "gfx1100",
+      "marketing_name": "Radeon RX 7900 XTX",
+      "pci_bus": "0000:03:00.0",
+      "uuid": "GPU-3b0e1119eaef27ea"
+    },
+    "interpreter": {
+      "executable": "/usr/bin/python3.10",
+      "prefix": "/usr",
+      "version": "3.10.12"
+    }
+  },
+  "input_hashes": [],
+  "payload": {
+    "expected_sha256": "sha256:e7fb9365a73186b084b84c89ed9752503b716fc0c8caf10c3f5915d87fbd5575",
+    "freeze_notes": [],
+    "gpu_approval_covers": "reference/gfx1100",
+    "gpu_approved": true,
+    "judged_at": "f631b8161491fb090bad89c3e2a9325f4f7a7efc",
+    "metrics": [
+      {
+        "kind": "abs",
+        "measured": 480600.0,
+        "name": "tti2d_acousticFD/thrust_shot_unstable.dat:count",
+        "ok": true,
+        "reference": 480600.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticFD/thrust_shot_unstable.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 3.452908835,
+        "name": "tti2d_acousticFD/thrust_shot_unstable.dat:l2",
+        "ok": true,
+        "reference": 3.452909384,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 6.66920174e-07,
+        "name": "tti2d_acousticFD/thrust_shot_unstable.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 8.583440008e-07,
+        "name": "tti2d_acousticFD/thrust_shot_unstable.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 2240000.0,
+        "name": "tti2d_acousticFD/thrust_snap_unstable.dat:count",
+        "ok": true,
+        "reference": 2240000.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticFD/thrust_snap_unstable.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 12.08944426,
+        "name": "tti2d_acousticFD/thrust_snap_unstable.dat:l2",
+        "ok": true,
+        "reference": 12.08944612,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 3.52684794e-06,
+        "name": "tti2d_acousticFD/thrust_snap_unstable.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.603345219e-06,
+        "name": "tti2d_acousticFD/thrust_snap_unstable.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 4978422.0,
+        "name": "tti2d_elasticFD/thrust_shot_stable.dat:count",
+        "ok": true,
+        "reference": 4978422.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_elasticFD/thrust_shot_stable.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 33049.55828,
+        "name": "tti2d_elasticFD/thrust_shot_stable.dat:l2",
+        "ok": true,
+        "reference": 33049.5751,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 2.462541709e-05,
+        "name": "tti2d_elasticFD/thrust_shot_stable.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 9.087407377e-06,
+        "name": "tti2d_elasticFD/thrust_shot_stable.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 5010500.0,
+        "name": "tti2d_elasticFD/thrust_snap_stable.dat:count",
+        "ok": true,
+        "reference": 5010500.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_elasticFD/thrust_snap_stable.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 51496.17478,
+        "name": "tti2d_elasticFD/thrust_snap_stable.dat:l2",
+        "ok": true,
+        "reference": 51496.16716,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.454891536e-05,
+        "name": "tti2d_elasticFD/thrust_snap_stable.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 3.251323993e-06,
+        "name": "tti2d_elasticFD/thrust_snap_stable.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 66410500.0,
+        "name": "tti2d_acousticRTM/BP_adcigs.dat:count",
+        "ok": true,
+        "reference": 66410500.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticRTM/BP_adcigs.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 0.853598122,
+        "name": "tti2d_acousticRTM/BP_adcigs.dat:l2",
+        "ok": true,
+        "reference": 0.8535619893,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.004298186748,
+        "name": "tti2d_acousticRTM/BP_adcigs.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009159481038,
+        "name": "tti2d_acousticRTM/BP_adcigs.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 1021700.0,
+        "name": "tti2d_acousticRTM/BP_illumination.dat:count",
+        "ok": true,
+        "reference": 1021700.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticRTM/BP_illumination.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 9315.57614,
+        "name": "tti2d_acousticRTM/BP_illumination.dat:l2",
+        "ok": true,
+        "reference": 9315.576826,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 8.50924425e-08,
+        "name": "tti2d_acousticRTM/BP_illumination.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 2.24642874e-07,
+        "name": "tti2d_acousticRTM/BP_illumination.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1021700.0,
+        "name": "tti2d_acousticRTM/BP_migration.dat:count",
+        "ok": true,
+        "reference": 1021700.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticRTM/BP_migration.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 2.824216843,
+        "name": "tti2d_acousticRTM/BP_migration.dat:l2",
+        "ok": true,
+        "reference": 2.824282485,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0004019032647,
+        "name": "tti2d_acousticRTM/BP_migration.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0006176741797,
+        "name": "tti2d_acousticRTM/BP_migration.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 30603400.0,
+        "name": "tti2d_acousticRTM/BP_shot_cal.dat:count",
+        "ok": true,
+        "reference": 30603400.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticRTM/BP_shot_cal.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 6.105711607,
+        "name": "tti2d_acousticRTM/BP_shot_cal.dat:l2",
+        "ok": true,
+        "reference": 6.105711224,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.474122422e-05,
+        "name": "tti2d_acousticRTM/BP_shot_cal.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 3.197140101e-06,
+        "name": "tti2d_acousticRTM/BP_shot_cal.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticRTM/BP_snap.dat:count",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticRTM/BP_snap.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 0.0,
+        "name": "tti2d_acousticRTM/BP_snap.dat:l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticRTM/BP_snap.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "tti2d_acousticRTM/BP_snap.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 40401.0,
+        "name": "vti2d_FD/illumination.dat:count",
+        "ok": true,
+        "reference": 40401.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti2d_FD/illumination.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 67429416.81,
+        "name": "vti2d_FD/illumination.dat:l2",
+        "ok": true,
+        "reference": 67429414.77,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 8.7974603e-08,
+        "name": "vti2d_FD/illumination.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 6.971799073e-08,
+        "name": "vti2d_FD/illumination.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 2011005.0,
+        "name": "vti2d_FD/shot.dat:count",
+        "ok": true,
+        "reference": 2011005.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti2d_FD/shot.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 967.5814533,
+        "name": "vti2d_FD/shot.dat:l2",
+        "ok": true,
+        "reference": 967.5814376,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 7.799751411e-06,
+        "name": "vti2d_FD/shot.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.919925951e-06,
+        "name": "vti2d_FD/shot.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 2828070.0,
+        "name": "vti2d_RTM/adcigs.dat:count",
+        "ok": true,
+        "reference": 2828070.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti2d_RTM/adcigs.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 0.697373595,
+        "name": "vti2d_RTM/adcigs.dat:l2",
+        "ok": true,
+        "reference": 0.697303053,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.004663366098,
+        "name": "vti2d_RTM/adcigs.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.02385414378,
+        "name": "vti2d_RTM/adcigs.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 40401.0,
+        "name": "vti2d_RTM/illumination.dat:count",
+        "ok": true,
+        "reference": 40401.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti2d_RTM/illumination.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 71916718.96,
+        "name": "vti2d_RTM/illumination.dat:l2",
+        "ok": true,
+        "reference": 71916715.86,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.018537428e-07,
+        "name": "vti2d_RTM/illumination.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.322387491e-07,
+        "name": "vti2d_RTM/illumination.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 40401.0,
+        "name": "vti2d_RTM/migration.dat:count",
+        "ok": true,
+        "reference": 40401.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti2d_RTM/migration.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 4.518489814,
+        "name": "vti2d_RTM/migration.dat:l2",
+        "ok": true,
+        "reference": 4.51832432,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.000473034273,
+        "name": "vti2d_RTM/migration.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.001290792946,
+        "name": "vti2d_RTM/migration.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 2011005.0,
+        "name": "vti2d_RTM/shot.dat:count",
+        "ok": true,
+        "reference": 2011005.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti2d_RTM/shot.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 1138.77383,
+        "name": "vti2d_RTM/shot.dat:l2",
+        "ok": true,
+        "reference": 1138.773897,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.518943699e-05,
+        "name": "vti2d_RTM/shot.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 2.041014373e-06,
+        "name": "vti2d_RTM/shot.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 113120.0,
+        "name": "vti2d_RTM/smiled_adcigs.dat:count",
+        "ok": true,
+        "reference": 113120.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti2d_RTM/smiled_adcigs.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 0.1377607759,
+        "name": "vti2d_RTM/smiled_adcigs.dat:l2",
+        "ok": true,
+        "reference": 0.1377974541,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.001986638433,
+        "name": "vti2d_RTM/smiled_adcigs.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.003415313987,
+        "name": "vti2d_RTM/smiled_adcigs.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 40401.0,
+        "name": "vti2d_RTM/stkadcigs.dat:count",
+        "ok": true,
+        "reference": 40401.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti2d_RTM/stkadcigs.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 1.916205133,
+        "name": "vti2d_RTM/stkadcigs.dat:l2",
+        "ok": true,
+        "reference": 1.915601798,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.006014176122,
+        "name": "vti2d_RTM/stkadcigs.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.02252183856,
+        "name": "vti2d_RTM/stkadcigs.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 135992101.0,
+        "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:count",
+        "ok": true,
+        "reference": 135992101.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 3.209822131,
+        "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:l2",
+        "ok": true,
+        "reference": 3.209822007,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 3.042815656e-06,
+        "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 2.716977429e-06,
+        "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Dfd/waxian_snap.dat:count",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Dfd/waxian_snap.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 0.0,
+        "name": "vti3Dfd/waxian_snap.dat:l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Dfd/waxian_snap.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Dfd/waxian_snap.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 527839065.0,
+        "name": "vti3Drtm/waxian_adcigs.dat:count",
+        "ok": true,
+        "reference": 527839065.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_adcigs.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 11.77076363,
+        "name": "vti3Drtm/waxian_adcigs.dat:l2",
+        "ok": true,
+        "reference": 11.77076801,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0007925146039,
+        "name": "vti3Drtm/waxian_adcigs.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 0.008490106358,
+        "name": "vti3Drtm/waxian_adcigs.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.03
+      },
+      {
+        "kind": "abs",
+        "measured": 8120601.0,
+        "name": "vti3Drtm/waxian_illumination.dat:count",
+        "ok": true,
+        "reference": 8120601.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_illumination.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 2982.081525,
+        "name": "vti3Drtm/waxian_illumination.dat:l2",
+        "ok": true,
+        "reference": 2982.081525,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 3.764070851e-09,
+        "name": "vti3Drtm/waxian_illumination.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.91957153e-09,
+        "name": "vti3Drtm/waxian_illumination.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 8120601.0,
+        "name": "vti3Drtm/waxian_migration.dat:count",
+        "ok": true,
+        "reference": 8120601.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_migration.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 151.5046744,
+        "name": "vti3Drtm/waxian_migration.dat:l2",
+        "ok": true,
+        "reference": 151.5046802,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 4.828870563e-07,
+        "name": "vti3Drtm/waxian_migration.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.203541145e-06,
+        "name": "vti3Drtm/waxian_migration.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 8120601.0,
+        "name": "vti3Drtm/waxian_migration_laplace.dat:count",
+        "ok": true,
+        "reference": 8120601.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_migration_laplace.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 91.37045007,
+        "name": "vti3Drtm/waxian_migration_laplace.dat:l2",
+        "ok": true,
+        "reference": 91.37044802,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 4.878343134e-06,
+        "name": "vti3Drtm/waxian_migration_laplace.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 3.547740641e-06,
+        "name": "vti3Drtm/waxian_migration_laplace.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 60641901.0,
+        "name": "vti3Drtm/waxian_shot.dat:count",
+        "ok": true,
+        "reference": 60641901.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_shot.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 5.530505623,
+        "name": "vti3Drtm/waxian_shot.dat:l2",
+        "ok": true,
+        "reference": 5.530505923,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 2.353314174e-06,
+        "name": "vti3Drtm/waxian_shot.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.13734321e-06,
+        "name": "vti3Drtm/waxian_shot.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_snap.dat:count",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_snap.dat:nonfinite",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0
+      },
+      {
+        "kind": "rel",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_snap.dat:l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_snap.dat:relerr_l2",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0,
+        "name": "vti3Drtm/waxian_snap.dat:maxerr",
+        "ok": true,
+        "reference": 0.0,
+        "tolerance": 0.001
+      }
+    ],
+    "problems": [],
+    "reason_codes": [],
+    "refs_commit": "a9bea1f5c97354d18180e7fe7238e4803988cd2b",
+    "run": {
+      "args": {
+        "budget_deadline": false,
+        "cpu_only": false,
+        "gate": "reference",
+        "gpu_approved": true,
+        "root": ".",
+        "target": "gfx1100",
+        "targets_dir": ".core/amd/targets",
+        "timeout": 3570.0
+      },
+      "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+      "changed_since_freeze": [],
+      "core_copy": "not independently verified",
+      "freeze_id": "sha256:f30ab18bbb71e69e63d6a2d380866701b858d7ef904b59440b1ddd18daacd0ef",
+      "interpreter": "/usr/bin/python3.10",
+      "scratch_of": null,
+      "target_profile_hash": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
+      "targets_dir": {
+        "kind": "core",
+        "path": null
+      }
+    },
+    "run_dir": "work/runs/gfx1100/reference",
+    "sums_sha256": "3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e",
+    "trees": {
+      "rtm": {
+        "base_sha": "8ff789ca8fb5acc08a672561722488077b50ae8a",
+        "patches": [
+          "0001-port-to-hip.patch",
+          "0002-shot-count-env-overrides.patch",
+          "0003-fix-out-of-bounds-writes.patch"
+        ],
+        "path": "work/trees/rtm",
+        "recipe_hash": "5e803231a78bd794dc52bed95c26be3155b0599c7541686adafd02dbd4e9fbfc",
+        "tree_hash": "9197fb767eee78d5b0f4b7fdfffbde2499fa9a6a3772a8f671b5b864bbd10706",
+        "tree_oid": "1bd135953f24e76a307fb452964e263e24a43ac7"
+      }
+    }
+  },
+  "pins_hash": "sha256:a99e7363cfaa74f4380cfe1bba6bd959205d22a467900eb457fbb4c72b347932",
+  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+  "schema_version": "evidence.v2",
+  "status": "pass",
+  "target": "gfx1100",
+  "timestamp": "2026-12-20T09:40:19+00:00"
+}

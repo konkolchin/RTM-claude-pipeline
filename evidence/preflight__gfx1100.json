@@ -1,0 +1,164 @@
+{
+  "block": "preflight",
+  "class": "none",
+  "code_sha": "7b885822de329d814c3073031bd11cd5185a3959",
+  "gate": "preflight",
+  "host_fingerprint": {
+    "absent": [],
+    "cpu_model": "AMD Ryzen 7 7700X 8-Core Processor",
+    "device": {
+      "arch": "gfx1100",
+      "marketing_name": "Radeon RX 7900 XTX",
+      "pci_bus": "0000:03:00.0",
+      "uuid": "GPU-3b0e1119eaef27ea"
+    },
+    "free_disk_gib": 152,
+    "gpus": [
+      {
+        "arch": "gfx1036",
+        "marketing_name": "AMD Radeon Graphics",
+        "uuid": "GPU-XX",
+        "wave_size": 32
+      },
+      {
+        "arch": "gfx1100",
+        "marketing_name": "Radeon RX 7900 XTX",
+        "uuid": "GPU-3b0e1119eaef27ea",
+        "wave_size": 32
+      }
+    ],
+    "interpreter": {
+      "executable": "/usr/bin/python3.10",
+      "prefix": "/usr",
+      "version": "3.10.12"
+    },
+    "kernel": "6.8.0-138-generic",
+    "rocm_version": "7.0.2",
+    "target": {
+      "id": "gfx1100",
+      "mask": "GPU-3b0e1119eaef27ea",
+      "uuids": [
+        "GPU-3b0e1119eaef27ea"
+      ]
+    },
+    "tools": {
+      "hipcc": {
+        "path": "/usr/bin/hipcc",
+        "sha256": "sha256:d03d71a32f813326fad9b899c85e41b017394de5c519d4e912cb5463c39c7a22"
+      },
+      "rocminfo": {
+        "path": "/usr/bin/rocminfo",
+        "sha256": "sha256:e75810dfdaf00d0a8d7508656c83a5bb756fd0328481bcb7b199bf3d03f9cd4a"
+      }
+    }
+  },
+  "input_hashes": [],
+  "payload": {
+    "assertions": {
+      "device_arch": {
+        "detail": "probe arch 'gfx1100', profile 'gfx1100'",
+        "measured": "gfx1100",
+        "verdict": "pass"
+      },
+      "device_selected": {
+        "detail": "gfx1100: GPU-3b0e1119eaef27ea",
+        "uuids": [
+          "GPU-3b0e1119eaef27ea"
+        ],
+        "verdict": "pass"
+      },
+      "device_uuid": {
+        "detail": "probe device GPU-3b0e1119eaef27ea, selected GPU-3b0e1119eaef27ea",
+        "measured": "GPU-3b0e1119eaef27ea",
+        "verdict": "pass"
+      },
+      "probe_ran": {
+        "detail": "Radeon RX 7900 XTX (GPU-3b0e1119eaef27ea)",
+        "verdict": "pass"
+      },
+      "rocm_version": {
+        "detail": "7.0.2 (build 7.0.2)",
+        "verdict": "pass"
+      },
+      "runtime_wave_size": {
+        "detail": "runtime warp size 32, profile wave_size 32",
+        "measured": 32,
+        "verdict": "pass"
+      },
+      "sole_visible": {
+        "detail": "exactly one GPU agent, gfx1100 (GPU-3b0e1119eaef27ea), target gfx1100",
+        "verdict": "pass"
+      },
+      "wavefront_agreement": {
+        "detail": "runtime warp size 32, kernel wavefront size 32",
+        "measured": 32,
+        "verdict": "pass"
+      }
+    },
+    "class": "none",
+    "device_queried": "yes",
+    "failed": [],
+    "gpu_approved": true,
+    "probe": {
+      "arch": "gfx1100",
+      "device_name": "Radeon RX 7900 XTX",
+      "kernel_wavefront_size": 32,
+      "multi_processor_count": 48,
+      "runtime_warp_size": 32,
+      "schema_version": "device_probe.v1",
+      "uuid": "GPU-3b0e1119eaef27ea",
+      "vram_bytes": 25753026560
+    },
+    "probe_binary_sha256": "sha256:ba086e20c4c6cd702d8bda4875b9e6181ccd7e65bc83ab554021539320dc5465",
+    "run": {
+      "args": {
+        "budget_deadline": false,
+        "cpu_only": false,
+        "gate": "preflight",
+        "gpu_approved": true,
+        "root": ".",
+        "target": "gfx1100",
+        "targets_dir": ".core/amd/targets",
+        "timeout": 3570.0
+      },
+      "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+      "changed_since_freeze": [],
+      "core_copy": "not independently verified",
+      "freeze_id": "sha256:f30ab18bbb71e69e63d6a2d380866701b858d7ef904b59440b1ddd18daacd0ef",
+      "interpreter": "/usr/bin/python3.10",
+      "scratch_of": null,
+      "target_profile_hash": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
+      "targets_dir": {
+        "kind": "core",
+        "path": null
+      }
+    },
+    "selection": {
+      "arch": "gfx1100",
+      "mask": "GPU-3b0e1119eaef27ea",
+      "target": "gfx1100",
+      "uuids": [
+        "GPU-3b0e1119eaef27ea"
+      ],
+      "var": "ROCR_VISIBLE_DEVICES"
+    },
+    "status": "pass",
+    "target": "gfx1100",
+    "tools": {
+      "hipcc": {
+        "path": "/usr/bin/hipcc",
+        "sha256": "sha256:d03d71a32f813326fad9b899c85e41b017394de5c519d4e912cb5463c39c7a22"
+      },
+      "rocminfo": {
+        "path": "/usr/bin/rocminfo",
+        "sha256": "sha256:e75810dfdaf00d0a8d7508656c83a5bb756fd0328481bcb7b199bf3d03f9cd4a"
+      }
+    }
+  },
+  "pins_hash": "sha256:a99e7363cfaa74f4380cfe1bba6bd959205d22a467900eb457fbb4c72b347932",
+  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+  "schema_version": "evidence.v2",
+  "status": "pass",
+  "target": "gfx1100",
+  "timestamp": "2026-12-20T09:38:09+00:00"
+}

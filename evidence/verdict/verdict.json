@@ -1,0 +1,160 @@
+{
+  "allowance": {
+    "source": "scope.yaml verification.allow_not_verified",
+    "targets": []
+  },
+  "anchors": {
+    "cells_not_verified_by_change": {},
+    "cells_profile_differs_from_freeze": [],
+    "changed_since_freeze": {
+      "computed": true,
+      "protected": [],
+      "visible": []
+    },
+    "changes": [],
+    "core_copy": {
+      "not independently verified": [
+        "build/gfx1100",
+        "delivery_isolated/gfx1100",
+        "delivery_structure/common",
+        "preflight/gfx1100",
+        "provenance/gfx1100",
+        "reference/gfx1100",
+        "selftest/common",
+        "tests/gfx1100",
+        "weakening/common"
+      ]
+    },
+    "core_copy_not_recorded": [],
+    "scope": {
+      "at_freeze": "sha256:5e305381e65d29cbcc50b399cca5e8b1a9d5545347e7b4563a189d8608611ec2",
+      "now": "sha256:5e305381e65d29cbcc50b399cca5e8b1a9d5545347e7b4563a189d8608611ec2"
+    },
+    "scratch_cells": {},
+    "target_profiles": {
+      "gfx1100": {
+        "at_freeze": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
+        "core_own": true,
+        "now": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5"
+      }
+    },
+    "targets_dir": {
+      "at_freeze": "core",
+      "now": "core"
+    },
+    "written_before_common_block": []
+  },
+  "approved_surface_changes": [],
+  "autonomy": {
+    "llm_spend": "LLM spend: not capped (the human's decision)",
+    "runs": {
+      "full": 15
+    },
+    "switch": "mode full (.aec/autonomy.yaml, set by kkolchin4 at 2026-12-19T10:53:00+00:00)"
+  },
+  "budgets": {
+    "at_freeze": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+    "changed_since_freeze": [],
+    "not_recorded": [],
+    "seen": {
+      "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219": [
+        "build/gfx1100",
+        "delivery_isolated/gfx1100",
+        "delivery_structure/common",
+        "preflight/gfx1100",
+        "provenance/gfx1100",
+        "reference/gfx1100",
+        "selftest/common",
+        "tests/gfx1100",
+        "weakening/common"
+      ]
+    }
+  },
+  "cells": {
+    "build": {
+      "gfx1100": "green"
+    },
+    "delivery_isolated": {
+      "gfx1100": "green"
+    },
+    "delivery_structure": {
+      "common": "green"
+    },
+    "preflight": {
+      "gfx1100": "green"
+    },
+    "provenance": {
+      "gfx1100": "green"
+    },
+    "reference": {
+      "gfx1100": "green"
+    },
+    "reference_freeze": {
+      "common": "green"
+    },
+    "selftest": {
+      "common": "green"
+    },
+    "tests": {
+      "gfx1100": "green"
+    },
+    "weakening": {
+      "common": "green"
+    }
+  },
+  "evidence_dir": "/home/amd/enablement/rtm-amd-enablement/evidence",
+  "failures": [],
+  "freeze": {
+    "checked": true,
+    "lineage": {
+      "at": "2026-12-20T09:37:33+00:00",
+      "decided_by": "kkolchin4",
+      "generation": 6,
+      "reason": "profile: no nested trace",
+      "supersedes": "8012e56b386eb2e8e49dc19ee91dea407f95af80"
+    },
+    "problems": []
+  },
+  "measurements": {},
+  "not_verified": [],
+  "origin": {
+    "cards": {
+      "gfx1100": [
+        "GPU-3b0e1119eaef27ea at 0000:03:00.0"
+      ]
+    },
+    "cells_off_target": [],
+    "cells_unobserved": [],
+    "cells_without_device": [
+      "build/gfx1100",
+      "provenance/gfx1100"
+    ],
+    "declared": {
+      "gfx1100": "gfx1100"
+    },
+    "devices": {
+      "gfx1100": [
+        "Radeon RX 7900 XTX"
+      ]
+    },
+    "kind": "development_target",
+    "limit": "origin is read from the device facts the amd/ layer captured into the artifacts; a process of the same user could write other facts, so origin stops a mistaken claim, not a forged one",
+    "observed": {
+      "gfx1100": [
+        "gfx1100"
+      ]
+    },
+    "roles": {
+      "gfx1100": "development"
+    }
+  },
+  "quarantined": [],
+  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+  "rejected": [],
+  "schema_version": "verdict.v2",
+  "scratch_of": null,
+  "skipped": [],
+  "stale_against_freeze": [],
+  "unverified_targets": [],
+  "verdict": "pass"
+}
