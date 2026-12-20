@@ -1,0 +1,63 @@
+{
+ "ab": {
+  "a_s": [
+   51.152551458217204
+  ],
+  "b_s": [],
+  "cv_a": null,
+  "cv_b": null,
+  "gain": null,
+  "median_a": 51.152551458217204,
+  "median_b": null,
+  "order": [
+   "A"
+  ],
+  "threshold": null
+ },
+ "accuracy": {
+  "decision": "green",
+  "worst": [
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_shot_unstable.dat:count",
+    "tolerance": 0.0
+   },
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_shot_unstable.dat:nonfinite",
+    "tolerance": 0.0
+   },
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_snap_unstable.dat:count",
+    "tolerance": 0.0
+   }
+  ]
+ },
+ "at": "2026-12-20T20:53:38Z",
+ "candidate_sha256": "0165ddb8a1455e8248e379f97367c1bf408f208ec605529f979d8ddeb7f79734",
+ "card_role": "development",
+ "detail": "A repeat 1: the card had other holders",
+ "device_uuid": "GPU-3b0e1119eaef27ea",
+ "forecast_sha256": "d8a15f5c17133063b31f5b5ab1924fe7ce6f3bfc10ca4cd9a58a73a7759fc716",
+ "kept": false,
+ "kind": "patch",
+ "level": "L2",
+ "n": 1,
+ "profile": null,
+ "profile_sha256": null,
+ "reason": "3D update_vel/update_stress in 32x8 blocks (z fast): full 128-byte rows per wave32 on gfx1100",
+ "schema_version": "try.v1",
+ "stopped_at": {
+  "cause": "void",
+  "run": 3,
+  "side": "A",
+  "warmup": false
+ },
+ "target": "gfx1100",
+ "wall_s": 250.194,
+ "why": "void-repeat"
+}
