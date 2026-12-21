@@ -1,0 +1,155 @@
+Reason: shared-memory tile for the x stencil of the 3D update_vel/update_stress: 16x(16+8) plane tile staged once per block
+Level: L3
+Gain: 0.024343
+Threshold: 0.020000
+
+From 5b848aba0a4a69f024d3f8c894748160ef5d9057 Mon Sep 17 00:00:00 2001
+From: kkolchin4 <kkolchin4@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 00:29:37 +0100
+Subject: [PATCH] L3: shared-memory tile for the x stencil of the 3D update_vel
+ (P) and update_stress (u1): each block stages its 16 z-columns by 16+8 x-rows
+ of the current plane once, instead of each thread reading 8 x-neighbours from
+ global memory
+
+---
+ Toa_gpu_3dvti_fd_1orderfunciton.cu         | 26 +++++++++++++++++-----
+ Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu | 22 ++++++++++++++----
+ 2 files changed, 38 insertions(+), 10 deletions(-)
+
+diff --git a/Toa_gpu_3dvti_fd_1orderfunciton.cu b/Toa_gpu_3dvti_fd_1orderfunciton.cu
+index 71f9145..7771b9f 100644
+--- a/Toa_gpu_3dvti_fd_1orderfunciton.cu
++++ b/Toa_gpu_3dvti_fd_1orderfunciton.cu
+@@ -96,13 +96,20 @@ __global__ void update_vel(int nx,int ny,int nz,int nnx,int nny,int nnz,int npml
+        int id,iy,im;
+ 	float dtx,dty,dtz,xx,yy,zz;
+     float qy[2*mm]; int k; const int S=nnz*nnx;  // register queue of P along y
++    // x-stencil tile in shared memory: TZ z-columns by TY+2*mm x-rows of the current plane
++    const int TZ=16, TY=16; __shared__ float tile[TY+2*mm][TZ]; const int bx0=blockIdx.y*blockDim.y;
+ 
+ 		 dtx=dt/dx;
+ 		 dty=dt/dy;
+ 		 dtz=dt/dz;
+ 
+-       for(iy=0;iy<nny;iy++)
+-        {
++       for(iy=mm;iy<nny-mm;iy++)
++    {
++        __syncthreads();   // the previous plane's tile is no longer read
++        for(int r=threadIdx.y; r<TY+2*mm; r+=TY){ int gx=bx0-mm+r;
++            tile[r][threadIdx.x] = (gx>=0&&gx<nnx&&iz<nnz) ? P[iz+gx*nnz+iy*S] : 0.0f; }
++        __syncthreads();
++
+                id=iz+ix*nnz+iy*nnz*nnx;
+                if(id>=mm&&id<nnx*nny*nnz-mm)
+                  {
+@@ -115,7 +122,7 @@ __global__ void update_vel(int nx,int ny,int nz,int nnx,int nny,int nnz,int npml
+ 	             for(im=0;im<mm;im++)
+                       {
+                         yy+=c[im]*(qy[im+mm] - qy[mm-1-im]);
+-                        xx+=c[im]*(P[id+(im+1)*nnz]     - P[id-im*nnz]);
++                        xx+=c[im]*(tile[threadIdx.y+mm+im+1][threadIdx.x] - tile[threadIdx.y+mm-im][threadIdx.x]);
+                         zz+=c[im]*(Q[id+im+1]           - Q[id-im]);
+                       }
+                      u1[id]=coffx2[ix]*u0[id]-coffx1[ix]*dtx*xx;
+@@ -144,13 +151,20 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+        int id,iy,im,rx,ry,rz,R=15,r=4;
+ 	float dtx,dty,dtz,xx,yy,zz,ee,dd;
+     float qy[2*mm]; int k; const int S=nnz*nnx;  // register queue of v1 along y
++    // x-stencil tile in shared memory: TZ z-columns by TY+2*mm x-rows of the current plane
++    const int TZ=16, TY=16; __shared__ float tile[TY+2*mm][TZ]; const int bx0=blockIdx.y*blockDim.y;
+ 
+ 		 dtx=dt/dx;
+ 		 dty=dt/dy;
+ 		 dtz=dt/dz;
+ 
+-       for(iy=0;iy<nny;iy++)
+-        {
++       for(iy=mm;iy<nny-mm;iy++)
++    {
++        __syncthreads();   // the previous plane's tile is no longer read
++        for(int r=threadIdx.y; r<TY+2*mm; r+=TY){ int gx=bx0-mm+r;
++            tile[r][threadIdx.x] = (gx>=0&&gx<nnx&&iz<nnz) ? u1[iz+gx*nnz+iy*S] : 0.0f; }
++        __syncthreads();
++
+                id=iz+ix*nnz+iy*nnz*nnx;
+                if(id>=mm&&id<nnx*nnz*nny-mm)
+                  {
+@@ -187,7 +201,7 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+ 	             for(im=0;im<mm;im++)
+                        {
+                         yy+=c[im]*(qy[im+mm] - qy[mm-1-im]);
+-                        xx+=c[im]*(u1[id+im*nnz]     - u1[id-(im+1)*nnz]);
++                        xx+=c[im]*(tile[threadIdx.y+mm+im][threadIdx.x] - tile[threadIdx.y+mm-im-1][threadIdx.x]);
+                         zz+=c[im]*(w1[id+im]         - w1[id-im-1]);
+                        }
+                      px1[id]=acoffx2[ix]*px0[id] - acoffx1[ix]*vp[id]*vp[id]*(1+2*ee)*dtx*xx;
+diff --git a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+index 396455c..5c84c6d 100644
+--- a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
++++ b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+@@ -99,13 +99,20 @@ __global__ void update_vel(int nx,int ny,int nz,int nnx,int nny,int nnz,int npml
+     int id,iy,im;
+     float dtx,dty,dtz,xx,yy,zz;
+     float qy[2*mm]; int k; const int S=nnz*nnx;  // register queue of P along y
++    // x-stencil tile in shared memory: TZ z-columns by TY+2*mm x-rows of the current plane
++    const int TZ=16, TY=16; __shared__ float tile[TY+2*mm][TZ]; const int bx0=blockIdx.y*blockDim.y;
+ 
+     dtx=dt/dx;
+     dty=dt/dy;
+     dtz=dt/dz;
+ 
+-    for(iy=0;iy<nny;iy++)
++    for(iy=mm;iy<nny-mm;iy++)
+     {
++        __syncthreads();   // the previous plane's tile is no longer read
++        for(int r=threadIdx.y; r<TY+2*mm; r+=TY){ int gx=bx0-mm+r;
++            tile[r][threadIdx.x] = (gx>=0&&gx<nnx&&iz<nnz) ? P[iz+gx*nnz+iy*S] : 0.0f; }
++        __syncthreads();
++
+         id=iz+ix*nnz+iy*nnz*nnx;
+         if(id>=mm&&id<nnx*nny*nnz-mm)
+         {
+@@ -118,7 +125,7 @@ __global__ void update_vel(int nx,int ny,int nz,int nnx,int nny,int nnz,int npml
+                 for(im=0;im<mm;im++)
+                 {
+                     yy+=c[im]*(qy[im+mm] - qy[mm-1-im]);
+-                    xx+=c[im]*(P[id+(im+1)*nnz]     - P[id-im*nnz]);
++                    xx+=c[im]*(tile[threadIdx.y+mm+im+1][threadIdx.x] - tile[threadIdx.y+mm-im][threadIdx.x]);
+                     zz+=c[im]*(Q[id+im+1]           - Q[id-im]);
+                 }
+                 u1[id]=coffx2[ix]*u0[id]-coffx1[ix]*dtx*xx;
+@@ -144,13 +151,20 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+     int id,iy,im,rx,ry,rz,R=15,r=4;
+     float dtx,dty,dtz,xx,yy,zz,ee,dd;
+     float qy[2*mm]; int k; const int S=nnz*nnx;  // register queue of v1 along y
++    // x-stencil tile in shared memory: TZ z-columns by TY+2*mm x-rows of the current plane
++    const int TZ=16, TY=16; __shared__ float tile[TY+2*mm][TZ]; const int bx0=blockIdx.y*blockDim.y;
+ 
+     dtx=dt/dx;
+     dty=dt/dy;
+     dtz=dt/dz;
+ 
+-    for(iy=0;iy<nny;iy++)
++    for(iy=mm;iy<nny-mm;iy++)
+     {
++        __syncthreads();   // the previous plane's tile is no longer read
++        for(int r=threadIdx.y; r<TY+2*mm; r+=TY){ int gx=bx0-mm+r;
++            tile[r][threadIdx.x] = (gx>=0&&gx<nnx&&iz<nnz) ? u1[iz+gx*nnz+iy*S] : 0.0f; }
++        __syncthreads();
++
+         id=iz+ix*nnz+iy*nnz*nnx;
+         if(id>=mm&&id<nnx*nnz*nny-mm)
+         {
+@@ -189,7 +203,7 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+                 for(im=0;im<mm;im++)
+                 {
+                     yy+=c[im]*(qy[im+mm] - qy[mm-1-im]);
+-                    xx+=c[im]*(u1[id+im*nnz]     - u1[id-(im+1)*nnz]);
++                    xx+=c[im]*(tile[threadIdx.y+mm+im][threadIdx.x] - tile[threadIdx.y+mm-im-1][threadIdx.x]);
+                     zz+=c[im]*(w1[id+im]         - w1[id-im-1]);
+                 }
+                 px1[id]=acoffx2[ix]*px0[id] - acoffx1[ix]*vp[id]*vp[id]*(1+2*ee)*dtx*xx;
+-- 
+2.34.1
+
