@@ -1,0 +1,84 @@
+{
+ "ab": {
+  "a_s": [
+   51.7076887562871,
+   51.8291408829391,
+   51.63104051910341,
+   51.703782144002616,
+   51.71016926318407,
+   51.55776893813163,
+   51.65999840479344
+  ],
+  "b_s": [
+   51.40933359507471,
+   51.189420144073665,
+   51.27899807319045,
+   51.2355413204059,
+   51.23020824510604,
+   51.26126556377858,
+   51.18879701476544
+  ],
+  "cv_a": 0.001618729222083065,
+  "cv_b": 0.0014708125169060622,
+  "gain": 0.009056219954907681,
+  "median_a": 51.703782144002616,
+  "median_b": 51.2355413204059,
+  "order": [
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B"
+  ],
+  "threshold": 0.02
+ },
+ "accuracy": {
+  "decision": "green",
+  "worst": [
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_shot_unstable.dat:count",
+    "tolerance": 0.0
+   },
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_shot_unstable.dat:nonfinite",
+    "tolerance": 0.0
+   },
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_snap_unstable.dat:count",
+    "tolerance": 0.0
+   }
+  ]
+ },
+ "at": "2026-12-21T06:22:31Z",
+ "candidate_sha256": "8da17b6ce1f359827667b8f0124c0549f2eec7fdf89c80732719d5a548f3915d",
+ "card_role": "development",
+ "detail": "median gain 0.9056% does not exceed the threshold 2.0000% = max(2%, 2 x max CV 0.1619%)",
+ "device_uuid": "GPU-3b0e1119eaef27ea",
+ "forecast_sha256": "d8a15f5c17133063b31f5b5ab1924fe7ce6f3bfc10ca4cd9a58a73a7759fc716",
+ "kept": false,
+ "kind": "patch",
+ "level": "L2",
+ "n": 4,
+ "profile": "evidence/profiles/L2-1.json",
+ "profile_sha256": "343ec7d6ac06efc851203cd369810712f4410d47e724da9efb29dce675b72b7b",
+ "reason": "3D update_vel/update_stress in 16x8 blocks: twice the blocks of 16x16 for these y-looping kernels (larger blocks lost in tries 2-3)",
+ "schema_version": "try.v1",
+ "target": "gfx1100",
+ "wall_s": 953.193,
+ "why": "below-threshold"
+}
