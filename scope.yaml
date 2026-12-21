@@ -59,14 +59,14 @@ answered:
   "git.agent_may": "person: kkolchin4, in chat: \"yes, push to git.remote\""
   "done.recipients": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
   "machine.sudo": "person: kkolchin4 replied \"yes\" to the batch (proposals and defaults)"
-  "optimization.level": "person: kkolchin4, in chat: \"A and continue with L2\""
+  "optimization.level": "person: kkolchin4, in chat: \"Let's resume L2 and try other possible optimizations\"; L2 is closed, so L3"
   "budgets.llm_spend": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
   "budgets.deadline": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
   "verification.rental_budget": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
   "budgets.gpu_credits": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
   "git.remote": "person: kkolchin4, in chat: \"1. unlimited. 2. none. 3. 0 4. https://github.com/konkolchin/RTM-claude-pipeline\""
   "optimization.attempt": "person: kkolchin4, in chat: chose \"always (Recommended)\""
-  "optimization.budget": "person: kkolchin4, in chat: chose \"4 hours, 10 attempts\""
+  "optimization.budget": "person: kkolchin4, in chat: chose \"4 hours, 10 attempts\" (L2), chose \"10 hours, 20 attempts\" (L3)"
 library:
   repository: "https://github.com/Rtoax/2D3D-TI-FD-RTM-cuda" # upstream repository URL
   revision: "8ff789ca8fb5acc08a672561722488077b50ae8a" # commit or release
@@ -101,12 +101,12 @@ optimization:
   hyperloom: "none"       # required | wanted | none
   metric: "none"
   gain_is_acceptance: false
-  level: "L2"             # L1 | L2 | L3: the port level aimed at; the person's answer. With L1,
+  level: "L3"             # L1 | L2 | L3: the port level aimed at; the person's answer. With L1,
                           # go_threshold, attempt, budget and machine.own_local_card need no answer
   go_threshold: {"L2": 1.05, "L3": 1.15} # per level: {L2: X, L3: Y}; a level is go when its forecast upper bound
                           # reaches it; proposed {L2: 1.05, L3: 1.15}
   attempt: "always"       # always | by_forecast: attempt every level, or only those the forecast calls go
-  budget: {"L2": {"hours": 4, "attempts": 10}} # spend, the person's only: {L2: {hours: H, attempts: N}, L3: {...}}
+  budget: {"L2": {"hours": 4, "attempts": 10}, "L3": {"hours": 10, "attempts": 20}} # spend, the person's only: {L2: {hours: H, attempts: N}, L3: {...}}
 levels:                   # the person's only, optional: how each level's try set restarts
   L2:
     restart_policy: null  # manual (default): only core.milestone restart; on_repin: also your core re-pin
