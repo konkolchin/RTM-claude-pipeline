@@ -31,20 +31,20 @@
       "test_surface": "sha256:65fa4d13b8f4fc8cc3b25186d2e30518f2ffbe41a72ddecaeac24216fefdeb1c"
     },
     "recipe_hash_at_freeze": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
-    "refs_commit": "afe5c556f1cb34b1503439030e30e396b1df317e",
-    "scope_hash": "sha256:b1eded7ab671fc2cdb12abcf68e87543e4d45077f858716fc777781478708e98",
+    "refs_commit": "9ec31d862ccbcd2e920dbed2607fabc694f88756",
+    "scope_hash": "sha256:eb4e32a820a4d8e485479bb1a7be337315c46cf0a2ecd28b6c7f577d0db28b74",
     "sums_sha256": "3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e",
     "supersedes": {
-      "artifact_commit": "f631b8161491fb090bad89c3e2a9325f4f7a7efc",
+      "artifact_commit": "81121d9fd725cce58cb5991499ce80d5b74d8ccb",
       "decision": {
-        "answer": "refreeze a9bea1f5c97354d18180e7fe7238e4803988cd2b sha256:3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e",
-        "at": "2026-12-20T10:43:49+00:00",
+        "answer": "refreeze afe5c556f1cb34b1503439030e30e396b1df317e sha256:3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e",
+        "at": "2026-12-21T22:49:30+00:00",
         "decided_by": "kkolchin4",
         "question": "refreeze_reference",
-        "rationale": "bench gate and L2 scope"
+        "rationale": "L3 scope and budget"
       },
-      "generation": 7,
-      "refs_commit": "a9bea1f5c97354d18180e7fe7238e4803988cd2b",
+      "generation": 8,
+      "refs_commit": "afe5c556f1cb34b1503439030e30e396b1df317e",
       "sums_sha256": "3acb11c92b828a486aaf3abe21a0d6b24c077ab3bc889eced178652660f7aa3e"
     },
     "target_profiles_hash": {
@@ -60,5 +60,5 @@
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "common",
-  "timestamp": "2026-12-20T10:43:53+00:00"
+  "timestamp": "2026-12-21T22:49:37+00:00"
 }
