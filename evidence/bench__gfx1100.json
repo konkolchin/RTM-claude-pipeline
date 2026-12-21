@@ -33,21 +33,21 @@
     "input_hash": "sha256:fd791831f6ec64818462bbec8e64e844a5b23466be0e8b6c46269f48951ea29a",
     "measurements": {
       "all": {
-        "max": 51.232169922441244,
-        "median": 51.20546884927899,
-        "min": 51.101873812265694,
+        "max": 51.233817882835865,
+        "median": 51.13604999613017,
+        "min": 51.115591283887625,
         "n": 5,
-        "spread": 0.13029611017554998,
-        "spread_rel": 0.0025445741070952944
+        "spread": 0.11822659894824028,
+        "spread_rel": 0.00231200100432449
       },
-      "first": 51.1771220639348,
+      "first": 51.13007980119437,
       "later": {
-        "max": 51.232169922441244,
-        "median": 51.21082563791424,
-        "min": 51.101873812265694,
+        "max": 51.233817882835865,
+        "median": 51.15814264304936,
+        "min": 51.115591283887625,
         "n": 4,
-        "spread": 0.13029611017554998,
-        "spread_rel": 0.002544307937872505
+        "spread": 0.11822659894824028,
+        "spread_rel": 0.0023110025665543437
       },
       "measure": "later.median",
       "unit": "s"
@@ -63,70 +63,70 @@
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:213b8a0d1bfc3e9a5b344bd4c275e37daf1b4fd2946168fee4ce24a3601feff4"
+          "telemetry_sha256": "sha256:1051cdd1b567bd9c61c18ce05998073507186c75ce2a59cb726ad109b46fbf2f"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 1,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 51.1771220639348
+        "seconds": 51.13007980119437
       },
       {
         "device_work": {
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:a9e189b8573acd5e2c200867a51b22ec5175acf71de2dd20e2db4ecc6c08f52a"
+          "telemetry_sha256": "sha256:caa45b93424ee1a184f44f2a4171f85eaeb0adb3f86c8ddb2f0c1030c8e509e9"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 2,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 51.20546884927899
+        "seconds": 51.13604999613017
       },
       {
         "device_work": {
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:eb5b41cf8406818dab40ef697ae2c664f6dcae8c590e2c9750abeeada6c7c34d"
+          "telemetry_sha256": "sha256:07846c639d73f89510be9b2c419e3a6bc125dc00afa86abbcab84a8f21499a2a"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 3,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 51.232169922441244
+        "seconds": 51.115591283887625
       },
       {
         "device_work": {
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:45153e6b4ca2e4478cd4cc49d0ecd80b76188cd88ed995157221c2a48ec58089"
+          "telemetry_sha256": "sha256:afb45df06cd65063633c8cd39132589177b43c0d4177f2f7376b4df75ff3f98c"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 4,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 51.101873812265694
+        "seconds": 51.233817882835865
       },
       {
         "device_work": {
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:1ab4860d1a87c860467207851beb69c0bb46c9f79f0120bfcb5f9129da273975"
+          "telemetry_sha256": "sha256:efbc69e49b8ef9e17f2ccf855f3125f72add8e393a4f9c4b7988f516cd6382f5"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 5,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 51.216182426549494
+        "seconds": 51.18023528996855
       }
     ],
     "run": {
@@ -184,5 +184,5 @@
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "gfx1100",
-  "timestamp": "2026-12-20T20:52:24+00:00"
+  "timestamp": "2026-12-21T14:59:36+00:00"
 }
