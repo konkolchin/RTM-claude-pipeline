@@ -28,7 +28,7 @@
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 16
+      "wall_clock_s": 18
     },
     "provenance.gfx1100": {
       "diff_lines": 0,
@@ -46,7 +46,7 @@
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 23
+      "wall_clock_s": 24
     },
     "selftest.common": {
       "diff_lines": 0,
@@ -64,7 +64,7 @@
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 7
+      "wall_clock_s": 8
     }
   },
   "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",

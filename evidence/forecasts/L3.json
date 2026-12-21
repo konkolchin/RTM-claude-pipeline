@@ -1,0 +1,88 @@
+{
+  "amdahl": {
+    "addressable_s": 49.8406004609602,
+    "bound": 86.06701115050437,
+    "parts": [
+      {
+        "basis": "kernel bodies, fusion across kernels and data layout; a hot kernel saves at most what its traffic ratio allows",
+        "part": "own_kernels",
+        "seconds": 32.779251066
+      },
+      {
+        "basis": "host pipeline work: overlap of copy and compute can hide a copy behind compute; pinned buffers shorten it, and data kept on the device removes it",
+        "part": "copies",
+        "seconds": 0.16393867
+      },
+      {
+        "basis": "host pipeline work: async I/O and CPU work overlapped with device work can hide it; algorithmic restructuring can remove it",
+        "part": "cpu_other",
+        "seconds": 16.897410724960196
+      }
+    ]
+  },
+  "based_on": {
+    "path": "evidence/profiles/L2-2.json",
+    "sha256": "e3edc69c837488c7d515aa17a8b41769f145ede045707ee28d2ba2b097a2bf69"
+  },
+  "cuda_original": "No tiling, no shared memory, no register window: each thread loops over all nny planes and reloads every stencil neighbour from global memory (Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu:106,118-120,147,185-187)",
+  "decided_by": "rule",
+  "decision": "go",
+  "kernels": [
+    {
+      "achieved_bw_gbs": null,
+      "actual_bytes": null,
+      "compulsory_bytes": 6723289286720.0,
+      "compulsory_bytes_formula": "(12 + 8) * nnx * nny * nnz * 4",
+      "missing": "no byte counts in the profile (FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root); WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root))",
+      "name": "_Z13update_stressiiiiiiffffPfS_S_S_S_S_iS_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_iiiiiiib",
+      "params": {
+        "nnx": 241,
+        "nny": 241,
+        "nnz": 241
+      },
+      "peak_bw_gbs": 960.0,
+      "ratio": null
+    },
+    {
+      "achieved_bw_gbs": null,
+      "actual_bytes": null,
+      "compulsory_bytes": 2689315714688.0,
+      "compulsory_bytes_formula": "(5 + 3) * nnx * nny * nnz * 4",
+      "missing": "no byte counts in the profile (FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root); WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root))",
+      "name": "_Z10update_veliiiiiiiffffPfS_S_S_S_S_S_S_S_S_S_S_S_S_",
+      "params": {
+        "nnx": 241,
+        "nny": 241,
+        "nnz": 241
+      },
+      "peak_bw_gbs": 960.0,
+      "ratio": null
+    },
+    {
+      "achieved_bw_gbs": null,
+      "actual_bytes": null,
+      "compulsory_bytes": null,
+      "compulsory_bytes_formula": "(none stated)",
+      "missing": "no compulsory-bytes formula stated; no byte counts in the profile (FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root); WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root))",
+      "name": "_Z13update_stressiiiifffPfS_S_S_S_iS_S_S_S_S_S_S_S_S_S_S_S_S_S_S_iiiib",
+      "params": {},
+      "peak_bw_gbs": 960.0,
+      "ratio": null
+    }
+  ],
+  "launch_signals": [
+    "3D update_stress/update_vel are about 40% of kernel time; 16x16 blocks, 256 blocks on 96 CUs; L2 block-shape tries: 16x8 +0.9%, larger blocks slower; -ffast-math +0.1%: memory-bound"
+  ],
+  "level": "L3",
+  "point_guess": 1.2556762043613479,
+  "range": [
+    1.1278381021806738,
+    1.5113524087226957
+  ],
+  "reason": "go: bound 1.511 (Amdahl 86.067) against threshold 1.15: own kernels have no actual/compulsory ratio and save nothing here; copies and CPU-side work, 17.061 s, count in full as host pipeline work",
+  "registered_at": "2026-12-21T22:52:29Z",
+  "rule_version": 2,
+  "schema_version": "forecast.v1",
+  "threshold": 1.15,
+  "upper_bound": 1.5113524087226957
+}
