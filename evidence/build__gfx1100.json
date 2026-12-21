@@ -41,7 +41,7 @@
       "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
       "changed_since_freeze": [],
       "core_copy": "not independently verified",
-      "freeze_id": "sha256:f4f3db5f609469a507d62ce680d2844030c2c73e8c3adcab166e378352f54c43",
+      "freeze_id": "sha256:71d88723a9d6e7e0a6e7675bc41c2ecceff4362f5e3f02995553b442f7208712",
       "interpreter": "/usr/bin/python3.10",
       "scratch_of": null,
       "target_profile_hash": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
@@ -71,5 +71,5 @@
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "gfx1100",
-  "timestamp": "2026-12-20T10:44:48+00:00"
+  "timestamp": "2026-12-21T22:57:27+00:00"
 }

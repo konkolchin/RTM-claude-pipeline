@@ -4,25 +4,25 @@
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 1067
+      "wall_clock_s": 1601
     },
     "build.gfx1100": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 90
+      "wall_clock_s": 104
     },
     "delivery_isolated.gfx1100": {
       "diff_lines": 0,
       "iterations": 1,
       "patch_count": 0,
-      "wall_clock_s": 336
+      "wall_clock_s": 446
     },
     "delivery_structure.common": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 8
+      "wall_clock_s": 10
     },
     "preflight.gfx1100": {
       "diff_lines": 0,
@@ -34,31 +34,31 @@
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 16
+      "wall_clock_s": 18
     },
     "reference.gfx1100": {
       "diff_lines": 0,
       "iterations": 1,
       "patch_count": 0,
-      "wall_clock_s": 430
+      "wall_clock_s": 482
     },
     "reference_freeze.common": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 24
+      "wall_clock_s": 26
     },
     "selftest.common": {
       "diff_lines": 0,
       "iterations": 1,
       "patch_count": 0,
-      "wall_clock_s": 99
+      "wall_clock_s": 113
     },
     "tests.gfx1100": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 292
+      "wall_clock_s": 340
     },
     "weakening.common": {
       "diff_lines": 0,

@@ -1,0 +1,157 @@
+Reason: register queue along y in the 3D update_vel/update_stress: 8 stencil planes kept in registers, one new load per plane instead of eight
+Level: L3
+Gain: 0.033944
+Threshold: 0.020000
+
+From 707c2a616d6d5f75e79faf02ca0db0c685d3fbf0 Mon Sep 17 00:00:00 2001
+From: kkolchin4 <kkolchin4@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 23:52:14 +0100
+Subject: [PATCH] L3: register queue along y in the 3D
+ update_vel/update_stress: each thread walks the y planes in order and keeps
+ the 8 planes of its y stencil (P, v1) in registers, one new load per plane
+ instead of eight
+
+---
+ Toa_gpu_3dvti_fd_1orderfunciton.cu         | 16 ++++++++++++----
+ Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu | 12 ++++++++++--
+ 2 files changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/Toa_gpu_3dvti_fd_1orderfunciton.cu b/Toa_gpu_3dvti_fd_1orderfunciton.cu
+index 9ca370b..71f9145 100644
+--- a/Toa_gpu_3dvti_fd_1orderfunciton.cu
++++ b/Toa_gpu_3dvti_fd_1orderfunciton.cu
+@@ -95,6 +95,7 @@ __global__ void update_vel(int nx,int ny,int nz,int nnx,int nny,int nnz,int npml
+ 
+        int id,iy,im;
+ 	float dtx,dty,dtz,xx,yy,zz;
++    float qy[2*mm]; int k; const int S=nnz*nnx;  // register queue of P along y
+ 
+ 		 dtx=dt/dx;
+ 		 dty=dt/dy;
+@@ -107,18 +108,21 @@ __global__ void update_vel(int nx,int ny,int nz,int nnx,int nny,int nnz,int npml
+                  {
+                    if(ix>=mm&&ix<(nnx-mm)&&iy>=mm&&iy<(nny-mm)&&iz>=mm&&iz<(nnz-mm))
+                     {
+-                     xx=0.0;
++                     if(iy==mm){ for(k=0;k<2*mm;k++) qy[k]=P[id+(k-mm+1)*S]; }
++                xx=0.0;
+                      yy=0.0;
+                      zz=0.0;
+ 	             for(im=0;im<mm;im++)
+                       {
+-                        yy+=c[im]*(P[id+(im+1)*nnz*nnx] - P[id-im*nnz*nnx]);
++                        yy+=c[im]*(qy[im+mm] - qy[mm-1-im]);
+                         xx+=c[im]*(P[id+(im+1)*nnz]     - P[id-im*nnz]);
+                         zz+=c[im]*(Q[id+im+1]           - Q[id-im]);
+                       }
+                      u1[id]=coffx2[ix]*u0[id]-coffx1[ix]*dtx*xx;
+                      v1[id]=coffy2[iy]*v0[id]-coffy1[iy]*dty*yy;
+                      w1[id]=coffz2[iz]*w0[id]-coffz1[iz]*dtz*zz;
++                for(k=0;k<2*mm-1;k++) qy[k]=qy[k+1];
++                if(iy+mm+1<nny) qy[2*mm-1]=P[id+(mm+1)*S];
+                    }
+                  }
+         }
+@@ -139,6 +143,7 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+ 
+        int id,iy,im,rx,ry,rz,R=15,r=4;
+ 	float dtx,dty,dtz,xx,yy,zz,ee,dd;
++    float qy[2*mm]; int k; const int S=nnz*nnx;  // register queue of v1 along y
+ 
+ 		 dtx=dt/dx;
+ 		 dty=dt/dy;
+@@ -175,12 +180,13 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+ /************************i****************************************/
+                    if(ix>=mm&&ix<(nnx-mm)&&iy>=mm&&iy<(nny-mm)&&iz>=mm&&iz<(nnz-mm))
+                      {
+-                     xx=0.0;
++                     if(iy==mm){ for(k=0;k<2*mm;k++) qy[k]=v1[id+(k-mm)*S]; }
++                xx=0.0;
+                      yy=0.0;
+                      zz=0.0;
+ 	             for(im=0;im<mm;im++)
+                        {
+-                        yy+=c[im]*(v1[id+im*nnz*nnx] - v1[id-(im+1)*nnz*nnx]);
++                        yy+=c[im]*(qy[im+mm] - qy[mm-1-im]);
+                         xx+=c[im]*(u1[id+im*nnz]     - u1[id-(im+1)*nnz]);
+                         zz+=c[im]*(w1[id+im]         - w1[id-im-1]);
+                        }
+@@ -194,6 +200,8 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+ 
+                      P[id]=px1[id]+py1[id]+pz1[id];
+                      Q[id]=qx1[id]+qy1[id]+qz1[id];
++                for(k=0;k<2*mm-1;k++) qy[k]=qy[k+1];
++                if(iy+mm<nny) qy[2*mm-1]=v1[id+mm*S];
+                    }
+                  }
+          }
+diff --git a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+index bc33d8b..396455c 100644
+--- a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
++++ b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+@@ -98,6 +98,7 @@ __global__ void update_vel(int nx,int ny,int nz,int nnx,int nny,int nnz,int npml
+ 
+     int id,iy,im;
+     float dtx,dty,dtz,xx,yy,zz;
++    float qy[2*mm]; int k; const int S=nnz*nnx;  // register queue of P along y
+ 
+     dtx=dt/dx;
+     dty=dt/dy;
+@@ -110,18 +111,21 @@ __global__ void update_vel(int nx,int ny,int nz,int nnx,int nny,int nnz,int npml
+         {
+             if(ix>=mm&&ix<(nnx-mm)&&iy>=mm&&iy<(nny-mm)&&iz>=mm&&iz<(nnz-mm))
+             {
++                if(iy==mm){ for(k=0;k<2*mm;k++) qy[k]=P[id+(k-mm+1)*S]; }
+                 xx=0.0;
+                 yy=0.0;
+                 zz=0.0;
+                 for(im=0;im<mm;im++)
+                 {
+-                    yy+=c[im]*(P[id+(im+1)*nnz*nnx] - P[id-im*nnz*nnx]);
++                    yy+=c[im]*(qy[im+mm] - qy[mm-1-im]);
+                     xx+=c[im]*(P[id+(im+1)*nnz]     - P[id-im*nnz]);
+                     zz+=c[im]*(Q[id+im+1]           - Q[id-im]);
+                 }
+                 u1[id]=coffx2[ix]*u0[id]-coffx1[ix]*dtx*xx;
+                 v1[id]=coffy2[iy]*v0[id]-coffy1[iy]*dty*yy;
+                 w1[id]=coffz2[iz]*w0[id]-coffz1[iz]*dtz*zz;
++                for(k=0;k<2*mm-1;k++) qy[k]=qy[k+1];
++                if(iy+mm+1<nny) qy[2*mm-1]=P[id+(mm+1)*S];
+             }
+         }
+     }
+@@ -139,6 +143,7 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+ 
+     int id,iy,im,rx,ry,rz,R=15,r=4;
+     float dtx,dty,dtz,xx,yy,zz,ee,dd;
++    float qy[2*mm]; int k; const int S=nnz*nnx;  // register queue of v1 along y
+ 
+     dtx=dt/dx;
+     dty=dt/dy;
+@@ -177,12 +182,13 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+             /************************i****************************************/
+             if(ix>=mm&&ix<(nnx-mm)&&iy>=mm&&iy<(nny-mm)&&iz>=mm&&iz<(nnz-mm))
+             {
++                if(iy==mm){ for(k=0;k<2*mm;k++) qy[k]=v1[id+(k-mm)*S]; }
+                 xx=0.0;
+                 yy=0.0;
+                 zz=0.0;
+                 for(im=0;im<mm;im++)
+                 {
+-                    yy+=c[im]*(v1[id+im*nnz*nnx] - v1[id-(im+1)*nnz*nnx]);
++                    yy+=c[im]*(qy[im+mm] - qy[mm-1-im]);
+                     xx+=c[im]*(u1[id+im*nnz]     - u1[id-(im+1)*nnz]);
+                     zz+=c[im]*(w1[id+im]         - w1[id-im-1]);
+                 }
+@@ -196,6 +202,8 @@ __global__ void update_stress(int nx,int ny,int nz,int nnx,int nny,int nnz,float
+ 
+                 P[id]=px1[id]+py1[id]+pz1[id];
+                 Q[id]=qx1[id]+qy1[id]+qz1[id];
++                for(k=0;k<2*mm-1;k++) qy[k]=qy[k+1];
++                if(iy+mm<nny) qy[2*mm-1]=v1[id+mm*S];
+             }
+         }
+     }
+-- 
+2.34.1
+
