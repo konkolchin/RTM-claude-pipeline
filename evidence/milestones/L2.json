@@ -1,0 +1,98 @@
+{
+  "accuracy": {
+    "verdict_exit": 5,
+    "worst": [
+      {
+        "deviation": 0.02385414378,
+        "kind": "abs",
+        "metric": "vti2d_RTM/adcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 0.02252183856,
+        "kind": "abs",
+        "metric": "vti2d_RTM/stkadcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 0.009159481038,
+        "kind": "abs",
+        "metric": "tti2d_acousticRTM/BP_adcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 0.008490106358,
+        "kind": "abs",
+        "metric": "vti3Drtm/waxian_adcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 2.462541709e-05,
+        "kind": "abs",
+        "metric": "tti2d_elasticFD/thrust_shot_stable.dat:relerr_l2",
+        "tolerance": 0.0001
+      }
+    ]
+  },
+  "card_role": "development",
+  "changes": {
+    "bisected_out": [],
+    "dropped": [
+      {
+        "reason": "void-repeat: 3D update_vel/update_stress in 32x8 blocks (z fast): full 128-byte rows per wave32 on gfx1100",
+        "ref": "evidence/tries/L2/1.json"
+      },
+      {
+        "reason": "below-threshold: 3D update_vel/update_stress in 32x8 blocks (z fast): full 128-byte rows per wave32 on gfx1100 (rerun: try 1's timing was void)",
+        "ref": "evidence/tries/L2/2.json"
+      },
+      {
+        "reason": "below-threshold: 3D update_vel/update_stress in 32x16 blocks (z fast): full 128-byte rows per wave32 with the 16-row x reuse of 16x16",
+        "ref": "evidence/tries/L2/3.json"
+      },
+      {
+        "reason": "below-threshold: 3D update_vel/update_stress in 16x8 blocks: twice the blocks of 16x16 for these y-looping kernels (larger blocks lost in tries 2-3)",
+        "ref": "evidence/tries/L2/4.json"
+      },
+      {
+        "reason": "below-threshold: -ffast-math for every kernel (relaxed IEEE: reassociation, contraction, no NaN/Inf guarantees)",
+        "ref": "evidence/tries/L2/5.json"
+      }
+    ],
+    "kept": []
+  },
+  "closed_at": "2026-12-21T14:59:36Z",
+  "commit": "48d02c4b8f6bfc19a53135b878c81d42e18f6bac",
+  "forecast": {
+    "path": "evidence/forecasts/L2.json",
+    "sha256": "d8a15f5c17133063b31f5b5ab1924fe7ce6f3bfc10ca4cd9a58a73a7759fc716"
+  },
+  "forecast_vs_result": {
+    "measured_speedup": 1.001029806637674,
+    "point_guess": 1.9618244622695309,
+    "upper_bound": 2.9236489245390618
+  },
+  "level": "L2",
+  "profile": {
+    "path": "evidence/profiles/L2-2.json",
+    "sha256": "e3edc69c837488c7d515aa17a8b41769f145ede045707ee28d2ba2b097a2bf69"
+  },
+  "reason": null,
+  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+  "runtime_sha256": null,
+  "schema_version": "milestone.v1",
+  "status": "closed",
+  "tag": "level/L2",
+  "target": "gfx1100",
+  "time": {
+    "bench": {
+      "path": "evidence/milestones/L2.bench.json",
+      "sha256": "adfc506ca10b7fdeee9c6ef1421c09bf6f0032b492c4af79beb4136b537d7d64"
+    },
+    "compare": {
+      "against": "L1",
+      "exit": 0,
+      "text": "A: target gfx1100 on gfx1100 (GPU-3b0e1119eaef27ea); later runs n=4 median 51.2108 s (min 51.1019, max 51.2322, spread 0.130296); first run 51.1771 s\nB: target gfx1100 on gfx1100 (GPU-3b0e1119eaef27ea); later runs n=4 median 51.1581 s (min 51.1156, max 51.2338, spread 0.118227); first run 51.1301 s\nratio of medians B/A = 0.998971; difference -0.052683 s; spreads A 0.130296 s, B 0.118227 s\nthe difference (0.052683 s) lies inside the spread of the runs (0.130296 s): neither a speed-up nor a regression is shown\n"
+    }
+  }
+}
