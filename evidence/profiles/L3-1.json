@@ -1,0 +1,905 @@
+{
+  "breakdown": {
+    "copies": 0.16284556,
+    "cpu_other": 17.57791507300034,
+    "init_compile": 0.588835805,
+    "library": 0.0,
+    "own_kernels": 29.781918406
+  },
+  "counters": {
+    "FETCH_SIZE": {
+      "reason": "it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+      "status": "unavailable"
+    },
+    "OccupancyPercent": {
+      "reason": "it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+      "status": "unavailable"
+    },
+    "WRITE_SIZE": {
+      "reason": "it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+      "status": "unavailable"
+    }
+  },
+  "device_uuid": "GPU-3b0e1119eaef27ea",
+  "kernels": [
+    {
+      "block": [
+        16,
+        16,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 6004,
+      "grid": [
+        16,
+        16,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z13update_stressiiiiiiffffPfS_S_S_S_S_iS_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_S_iiiiiiib",
+      "occupancy": null,
+      "own": true,
+      "share": 0.28160975809909594,
+      "time_s": 13.548672057
+    },
+    {
+      "block": [
+        16,
+        16,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 6004,
+      "grid": [
+        16,
+        16,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z10update_veliiiiiiiffffPfS_S_S_S_S_S_S_S_S_S_S_S_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.10158602544208772,
+      "time_s": 4.887457571
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 54807,
+      "grid": [
+        2465,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z13update_stressiiiifffPfS_S_S_S_iS_S_S_S_S_S_S_S_S_S_S_S_S_S_S_iiiib",
+      "occupancy": null,
+      "own": true,
+      "share": 0.06249036044174612,
+      "time_s": 3.006505904
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 54807,
+      "grid": [
+        2465,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z10update_veliiiiifffPfS_S_S_S_S_S_S_S_S_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.03739052143406643,
+      "time_s": 1.798914627
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 18002,
+      "grid": [
+        1996,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z15Poynting_AdcigsiiiiiiiPfS_S_S_S_S_S_S_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.028771601257793693,
+      "time_s": 1.384245321
+    },
+    {
+      "block": [
+        16,
+        16,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 1501,
+      "grid": [
+        13,
+        13,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z15Poynting_AdcigsiiiiiiiiiPfiS_S_S_S_S_S_S_S_S_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.026931996533498943,
+      "time_s": 1.295739151
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 7002,
+      "grid": [
+        890,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z6VTI_FDiiiifffPfS_S_S_S_S_iS_S_S_iiiib",
+      "occupancy": null,
+      "own": true,
+      "share": 0.01804579115446972,
+      "time_s": 0.868210349
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 7002,
+      "grid": [
+        890,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z11absorb_bndrPfS_S_S_iiiif",
+      "occupancy": null,
+      "own": true,
+      "share": 0.014508658151034024,
+      "time_s": 0.698033522
+    },
+    {
+      "block": [
+        16,
+        16,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 3002,
+      "grid": [
+        16,
+        16,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z16cal_illuminationiiiiiiiPfS_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.012163461676430181,
+      "time_s": 0.585202567
+    },
+    {
+      "block": [
+        16,
+        16,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 1501,
+      "grid": [
+        16,
+        16,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z13cal_migrationiiiiiiiPfS_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.005837703903331246,
+      "time_s": 0.280860778
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 28007,
+      "grid": [
+        1996,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z13cal_migrationiiiiPfS_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.0045985445005706305,
+      "time_s": 0.221242942
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 40020,
+      "grid": [
+        114,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z13update_stressiiiifffPfS_S_S_S_iS_S_S_S_S_S_S_S_S_S_S_S_S_S_iiiib",
+      "occupancy": null,
+      "own": true,
+      "share": 0.004488275804662762,
+      "time_s": 0.215937748
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 38012,
+      "grid": [
+        1996,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z16cal_illuminationiiiiPfS_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.003949372631813834,
+      "time_s": 0.1900103
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 94026,
+      "grid": [
+        4,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z11shot_recordiiiiiiiPfS_b",
+      "occupancy": null,
+      "own": true,
+      "share": 0.003851224048978496,
+      "time_s": 0.185288223
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 56014,
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z14wavefield_bndriiiiiiiPfS_S_S_b",
+      "occupancy": null,
+      "own": true,
+      "share": 0.0025822922932864766,
+      "time_s": 0.124237994
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 40020,
+      "grid": [
+        114,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z10update_veliiiiifffPfS_S_S_S_S_S_S_S_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.002176544645071772,
+      "time_s": 0.10471686
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 3002,
+      "grid": [
+        474,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z14wavefield_bndriiiiiiiiiPfS_S_S_b",
+      "occupancy": null,
+      "own": true,
+      "share": 0.0019764221165831336,
+      "time_s": 0.095088662
+    },
+    {
+      "block": [
+        1,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 45815,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z10add_sourcefffiiiifffiiiiPfS_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.001566584719778346,
+      "time_s": 0.075370764
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 10005,
+      "grid": [
+        79,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z15Poynting_AdcigsiiiiiiPfS_S_S_S_S_S_S_S_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.001559425768306608,
+      "time_s": 0.075026336
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 1501,
+      "grid": [
+        177,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z11shot_recordiiiiiiiiiPfS_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.001288211339862412,
+      "time_s": 0.061977799
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 3002,
+      "grid": [
+        79,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z11shot_recordiiiiiiiiiPfS_S_b",
+      "occupancy": null,
+      "own": true,
+      "share": 0.0007700620552092242,
+      "time_s": 0.037048852
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 7803,
+      "grid": [
+        2,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z11shot_recordiiiiiiiPfS_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.00031183684505978334,
+      "time_s": 0.015002943
+    },
+    {
+      "block": [
+        16,
+        16,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 2,
+      "grid": [
+        22,
+        22,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z15mute_directwaveiiifffffiiiiiiPfS_S_ii",
+      "occupancy": null,
+      "own": true,
+      "share": 0.0001999282298881824,
+      "time_s": 0.00961885
+    },
+    {
+      "block": [
+        16,
+        16,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 1,
+      "grid": [
+        13,
+        13,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z12adcigs_illumiiiiiiiiPfiS_",
+      "occupancy": null,
+      "own": true,
+      "share": 0.0001899122908440163,
+      "time_s": 0.009136968
+    },
+    {
+      "block": [
+        1,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 3002,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z10add_sourcefiiiiiiiiifffiiiiiPfS_i",
+      "occupancy": null,
+      "own": true,
+      "share": 9.146839408962778e-05,
+      "time_s": 0.004400683
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 2,
+      "grid": [
+        29887,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z15mute_directwaveiiffffiiiiPfS_S_S_i",
+      "occupancy": null,
+      "own": true,
+      "share": 3.7129074106107925e-05,
+      "time_s": 0.001786336
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 12,
+      "grid": [
+        4,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z15mute_directwaveiiffffiiiiPfS_S_i",
+      "occupancy": null,
+      "own": true,
+      "share": 2.4029403433846944e-05,
+      "time_s": 0.001156091
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 1,
+      "grid": [
+        129709,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z12adcigs_illumiiiiiPfS_",
+      "occupancy": null,
+      "own": true,
+      "share": 1.1910786884555158e-05,
+      "time_s": 0.000573046
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 14,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z13initial_coffefiPfS_S_S_i",
+      "occupancy": null,
+      "own": true,
+      "share": 4.316700496199378e-06,
+      "time_s": 0.000207683
+    },
+    {
+      "block": [
+        16,
+        16,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 1,
+      "grid": [
+        16,
+        16,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z15migration_illumiiiiiiiPfS_",
+      "occupancy": null,
+      "own": true,
+      "share": 2.975607824118484e-06,
+      "time_s": 0.000143161
+    },
+    {
+      "block": [
+        1,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 4,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z6get_d0ffiiiPf",
+      "occupancy": null,
+      "own": true,
+      "share": 1.2013755997376966e-06,
+      "time_s": 5.78e-05
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 1,
+      "grid": [
+        5524,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z12adcigs_illumiiiiPfS_",
+      "occupancy": null,
+      "own": true,
+      "share": 6.169001349518137e-07,
+      "time_s": 2.968e-05
+    },
+    {
+      "block": [
+        1,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 2,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z6get_d0fffiiiiPf",
+      "occupancy": null,
+      "own": true,
+      "share": 3.4253754124009066e-07,
+      "time_s": 1.648e-05
+    },
+    {
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "bytes_read": null,
+      "bytes_written": null,
+      "dispatches": 2,
+      "grid": [
+        1996,
+        1,
+        1
+      ],
+      "missing": {
+        "bytes_read": "FETCH_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "bytes_written": "WRITE_SIZE unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)",
+        "occupancy": "OccupancyPercent unavailable: it reads 0 on gfx1100 at perf level auto, and the card's perf level is auto; the core sets no clock (a fixed level needs root)"
+      },
+      "name": "_Z15migration_illumiiiPfS_",
+      "occupancy": null,
+      "own": true,
+      "share": 2.5357754873356227e-07,
+      "time_s": 1.22e-05
+    }
+  ],
+  "level": "L3",
+  "recipe_hash": "c16440fb2edd060a8cdd56207635dc3403097ca46f958e04b1096ebb995c50a6",
+  "runtime_sha256": null,
+  "schema_version": "profile.v1",
+  "target": "gfx1100",
+  "tool": {
+    "argv": [
+      "/opt/rocm/bin/rocprofv3",
+      "--kernel-trace",
+      "--memory-copy-trace",
+      "--hip-runtime-trace",
+      "--stats",
+      "--mangled-kernels",
+      "-f",
+      "csv",
+      "-d",
+      "/home/amd/enablement/rtm-amd-enablement/work/runs/gfx1100/profile/trace",
+      "-o",
+      "trace_%pid%"
+    ],
+    "name": "rocprofv3",
+    "processes": {
+      "counter_passes": [],
+      "trace": 7
+    },
+    "version": "1.0.0 (ROCm 7.0.2)"
+  },
+  "traced_wall_s": 64.52835611533374,
+  "wall_s": 48.11151484400034
+}

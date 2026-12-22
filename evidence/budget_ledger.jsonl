@@ -101,3 +101,16 @@
 {"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 267}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "bench.gfx1100"}
 {"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 1}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "reference_freeze.common"}
 {"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 267}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "bench.gfx1100"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 2}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "preflight.gfx1100"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 1}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "reference_freeze.common"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 1}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "weakening.common"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 14}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "selftest.common"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 12}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "build.gfx1100"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 45}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "tests.gfx1100"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 49}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "reference.gfx1100"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 2}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "provenance.gfx1100"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 2}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "delivery_structure.common"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 104}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "delivery_isolated.gfx1100"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 252}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "bench.gfx1100"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 1}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "reference_freeze.common"}
+{"amounts": {"diff_lines": 0, "iterations": 0, "patch_count": 0, "wall_clock_s": 252}, "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219", "unit": "bench.gfx1100"}

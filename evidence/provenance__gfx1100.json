@@ -12,7 +12,7 @@
   },
   "input_hashes": [
     "sha256:f0b6be2acbcbd00ee968a705cbfdd395f540ab7663850537b71c622f77085f91",
-    "sha256:71555dd148fe8b19d5b9c5d36940db70770a3a7f1af233c63d644438b51140a8"
+    "sha256:6a0a043d898a9ab33ac8fd6f2a587901857f9f709a25aabcddec0dd2e9bac852"
   ],
   "payload": {
     "basis": "signals",
@@ -189,7 +189,7 @@
         "baseline_peak_util_pct": 0,
         "baseline_samples": 3,
         "card_vram_baseline_bytes": 160894976,
-        "card_vram_delta_bytes": 8014204928,
+        "card_vram_delta_bytes": 8014213120,
         "markers_observed": [
           "tti2d_acousticFD:dispatched-on-target",
           "tti2d_acousticFD:time-loop-on-gpu",
@@ -216,7 +216,7 @@
         "own_vram_peak_bytes": 8009166848,
         "own_vram_unknown": false,
         "peak_util_pct": 100,
-        "window_samples": 120
+        "window_samples": 113
       },
       "reason_code": "certified",
       "reasons": [],
@@ -224,9 +224,9 @@
     }
   },
   "pins_hash": "sha256:a99e7363cfaa74f4380cfe1bba6bd959205d22a467900eb457fbb4c72b347932",
-  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+  "recipe_hash": "c16440fb2edd060a8cdd56207635dc3403097ca46f958e04b1096ebb995c50a6",
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "gfx1100",
-  "timestamp": "2026-12-21T22:59:08+00:00"
+  "timestamp": "2026-12-22T10:50:12+00:00"
 }

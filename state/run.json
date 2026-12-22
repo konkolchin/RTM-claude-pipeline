@@ -4,67 +4,67 @@
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 1601
+      "wall_clock_s": 2105
     },
     "build.gfx1100": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 104
+      "wall_clock_s": 116
     },
     "delivery_isolated.gfx1100": {
       "diff_lines": 0,
       "iterations": 1,
       "patch_count": 0,
-      "wall_clock_s": 446
+      "wall_clock_s": 550
     },
     "delivery_structure.common": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 10
+      "wall_clock_s": 12
     },
     "preflight.gfx1100": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 18
+      "wall_clock_s": 20
     },
     "provenance.gfx1100": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 18
+      "wall_clock_s": 20
     },
     "reference.gfx1100": {
       "diff_lines": 0,
       "iterations": 1,
       "patch_count": 0,
-      "wall_clock_s": 482
+      "wall_clock_s": 531
     },
     "reference_freeze.common": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 26
+      "wall_clock_s": 28
     },
     "selftest.common": {
       "diff_lines": 0,
       "iterations": 1,
       "patch_count": 0,
-      "wall_clock_s": 113
+      "wall_clock_s": 127
     },
     "tests.gfx1100": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 340
+      "wall_clock_s": 385
     },
     "weakening.common": {
       "diff_lines": 0,
       "iterations": 0,
       "patch_count": 0,
-      "wall_clock_s": 8
+      "wall_clock_s": 9
     }
   },
   "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",

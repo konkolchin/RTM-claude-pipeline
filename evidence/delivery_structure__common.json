@@ -11,7 +11,7 @@
     }
   },
   "input_hashes": [
-    "sha256:c0deb61f9554fb7164b1ab9b607bca065f07817d5f8b6062efc94c2f69522b26"
+    "sha256:2cacd841ae4ad253134f698e360763fca27354732c353a4d810615b35cbf4d86"
   ],
   "payload": {
     "components": {
@@ -29,13 +29,21 @@
           {
             "name": "0003-fix-out-of-bounds-writes.patch",
             "sha256": "aaf46a17ae2335e196fd8f29d4b9b551ea53f25aa9ba0ceb54a8cdc2ba5710e0"
+          },
+          {
+            "name": "0004-register-queue-along-y-in-the-3d-update.patch",
+            "sha256": "f56be862ab3dc8e63adf2f7827b42a1516fbddc50d79ae42c84a32a3466eea34"
+          },
+          {
+            "name": "0005-shared-memory-tile-for-the-x-stencil-of.patch",
+            "sha256": "9c555c902144f9e13e4c394729a4c54f64cc6eb0e1a0c940cca89eb4d2d835ec"
           }
         ],
-        "tree_hash": "9197fb767eee78d5b0f4b7fdfffbde2499fa9a6a3772a8f671b5b864bbd10706",
-        "tree_oid": "1bd135953f24e76a307fb452964e263e24a43ac7"
+        "tree_hash": "7f97895bcf1458512eee195e629c486728ea638eb25575febb6413e940022c89",
+        "tree_oid": "4d0e4bffbea069418f3df7d5e5d7105052073d76"
       }
     },
-    "delivery_hash": "sha256:c0deb61f9554fb7164b1ab9b607bca065f07817d5f8b6062efc94c2f69522b26",
+    "delivery_hash": "sha256:2cacd841ae4ad253134f698e360763fca27354732c353a4d810615b35cbf4d86",
     "imports": {
       "archives": [],
       "own": [],
@@ -67,9 +75,9 @@
     }
   },
   "pins_hash": "sha256:a99e7363cfaa74f4380cfe1bba6bd959205d22a467900eb457fbb4c72b347932",
-  "recipe_hash": "46679d3dad1b88033beb6815efea123ea78de1152202b30be73527685a649173",
+  "recipe_hash": "c16440fb2edd060a8cdd56207635dc3403097ca46f958e04b1096ebb995c50a6",
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "common",
-  "timestamp": "2026-12-21T22:59:09+00:00"
+  "timestamp": "2026-12-22T10:50:14+00:00"
 }
