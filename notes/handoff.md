@@ -2,7 +2,8 @@
 
 **Status: a working claim from a development card. Not "done".** The scope defines "done" as
 verdict 0 reproduced on an AMD Instinct card, and no Instinct card was available. The
-clean-state replay on this host is also still owed (see "Not verified").
+clean-state replay on this host did **not** reproduce the verdict: the bench gate went void
+both times (see "Not verified").
 
 ## What the AI decided for you
 
@@ -33,9 +34,23 @@ clean-state replay on this host is also still owed (see "Not verified").
 Blockers that remain:
 - **The Instinct reproduction (remote pass).** It is required by `done.definition`. There's
   no Instinct card here, and `verification.rental_budget` is 0.
-- **The clean-state replay** (`core.reproduce replay`). It was stopped on 12-22 at 12:59 by a
-  foreign process on the card: `/tmp/rtm_enablement_7900_10plus100.py` under the shared `amd`
-  account. It needs a new GPU series and the card to itself.
+- **The clean-state replay** (`core.reproduce replay`) did not reproduce the verdict. It ran
+  twice on 12-22 at f1b6364, with the card idle and no foreign process:
+  - **Clones:** `/home/amd/enablement/rtm-replay` and `/home/amd/enablement/rtm-replay2`.
+  - **Series:** sha256:f58dc920123f0c5f, passes 1 and 2.
+  - **Logs:** `work/logs/replay.log` and `work/logs/replay2.log` (local; `work/` is not tracked).
+
+  Both times every cell matched except `bench/gfx1100`. Its repeat 1 was void because "the card
+  was busy before the run (baseline utilisation 59 %): a client the pid list does not show".
+  Repeats 2-5 passed. One void repeat makes the gate void (class env), so the verdict went to
+  fail.
+  - **Timing:** the bench time itself reproduced, at 48.56 s and 48.54 s against 48.56 s
+    recorded.
+  - **Cause:** the bench runs right after the core's own `delivery_isolated` gate. The card is
+    still busy from that gate when the bench samples its baseline. It is the same void the
+    project hit 4 times in the controller, where a later rerun passed.
+  - **Who fixes it:** this is a core fault (the baseline sample needs a settle wait after the
+    previous gate). The project can't fix it without editing `.core`.
 
 The person's own decisions, and every agent decision with its reason, are in
 `notes/decision-log.md` (D01-D90; L1, L2 and L3 parts).
@@ -111,8 +126,9 @@ hash, `4d0e4bf`, equals the series applied to the pin.
 ## Not verified (said as such)
 
 - **The remote pass on an AMD Instinct card.** It's owed and required by the scope.
-- **The clean-state replay** (`core.reproduce replay` in a fresh clone,
-  `/home/amd/enablement/rtm-replay`). It has not completed (see Blockers). Until it does, the
+- **The clean-state replay.** It ran twice in fresh clones and did not reproduce, for the
+  reason under Blockers. All correctness cells (build, tests, reference, provenance,
+  delivery_isolated) reproduced green. The bench cell went void, the only difference. So the
   verdict has not been shown to reproduce from a clean state.
 - **The weakening detector:**
   - The selftest proves it goes red on one weakening (a fake `check:` target in the Makefile).
