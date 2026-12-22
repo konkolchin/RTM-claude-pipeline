@@ -1,0 +1,84 @@
+{
+ "ab": {
+  "a_s": [
+   48.361044608056545,
+   48.450187678448856,
+   48.358656050637364,
+   48.41745015885681,
+   48.54306658357382,
+   48.307125153020024,
+   48.36302741151303
+  ],
+  "b_s": [
+   48.51864535454661,
+   48.39353656582534,
+   48.449652878567576,
+   48.46872943546623,
+   48.48536202777177,
+   48.35411555785686,
+   48.48425847385079
+  ],
+  "cv_a": 0.0016117191966506714,
+  "cv_b": 0.0011876431046913024,
+  "gain": -0.0021855956835331726,
+  "median_a": 48.36302741151303,
+  "median_b": 48.46872943546623,
+  "order": [
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B",
+   "A",
+   "B"
+  ],
+  "threshold": 0.02
+ },
+ "accuracy": {
+  "decision": "green",
+  "worst": [
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_shot_unstable.dat:count",
+    "tolerance": 0.0
+   },
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_shot_unstable.dat:nonfinite",
+    "tolerance": 0.0
+   },
+   {
+    "deviation": 0.0,
+    "kind": "abs",
+    "metric": "tti2d_acousticFD/thrust_snap_unstable.dat:count",
+    "tolerance": 0.0
+   }
+  ]
+ },
+ "at": "2026-12-22T10:16:58Z",
+ "candidate_sha256": "437e462d1d12f3a1306c8882b1d20b4ad0d81386c702bd83e66d0cdf9adbd482",
+ "card_role": "development",
+ "detail": "median gain -0.2186% does not exceed the threshold 2.0000% = max(2%, 2 x max CV 0.1612%)",
+ "device_uuid": "GPU-3b0e1119eaef27ea",
+ "forecast_sha256": "a171c8eca62ae4ed95819a55a7e7ab9ace0cf12c4864fd00f69ad8ae53fe6323",
+ "kept": false,
+ "kind": "patch",
+ "level": "L3",
+ "n": 5,
+ "profile": null,
+ "profile_sha256": null,
+ "reason": "3D update_stress: advance P and Q directly in the physical domain; the 12 PML split-field arrays only in the PML and at the source cell",
+ "schema_version": "try.v1",
+ "target": "gfx1100",
+ "wall_s": 890.921,
+ "why": "below-threshold"
+}
