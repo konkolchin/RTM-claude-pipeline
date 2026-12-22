@@ -120,11 +120,51 @@ Sources:
 | 4 | 16×8 blocks, 3D kernels | green | +0.91% | no (< 2%) |
 | 5 | `-ffast-math`, all kernels | green | +0.12% | no |
 
+## Part 3: L3, code changes judged by the frozen reference
+
+| ID | When | Decided by | Decision | Why / source |
+|---|---|---|---|---|
+| D70 | 12-21 | kkolchin4 | Keep optimising after L2 ("resume L2 and try other possible optimizations"). L2 is closed and can't be reopened, so the work continues at **L3** | Chat; `core.milestone`: "L2 is already closed" |
+| D71 | 12-21 | kkolchin4 | L3 budget: **10 hours, 20 attempts**. `optimization.attempt` stays **always** | Chose "10 hours, 20 attempts" |
+| D72 | 12-21 22:49 | kkolchin4 | **Re-freeze 8** for the L3 scope and budget (reason "L3 scope and budget") | `approve-refreeze` |
+| D73 | 12-21 22:49 | kkolchin4 | GPU series approved before the re-freeze, so the re-freeze ended it; approved again at 22:49:57 | `gpu_series approve` (twice) |
+| D74 | 12-21 | agent | Do not touch the user `maxim`'s run of their own copy of the project (`/home/maxim/workspace/rtm-amd-enablement`) on the card. It stopped a series; the person was asked to agree the card time | Never signal processes we did not start |
+| D75 | 12-21 22:56 | kkolchin4 | GPU series: 20 passes, 24 h (the previous one was stopped by the foreign process) | `gpu_series approve` |
+| D76 | 12-21 | agent | L3 forecast registered: upper bound ×1.51, point guess ×1.26, threshold ×1.15, **go** | `evidence/forecasts/L3.json`, `notes/forecasts/L3.md` |
+| D77 | 12-22 | agent | Try 1: **register queue along y** in the 3D `update_vel`/`update_stress` (8 stencil planes in registers). **+3.39%** (49.65 s vs 51.40 s), accuracy green; **kept**, `patches/rtm/0004` | `tries/L3/1.json` |
+| D78 | 12-22 | agent | Try 2: **shared-memory x-stencil tile** in the same kernels. **+2.43%** (48.55 s vs 49.76 s); **kept**, `patches/rtm/0005` | `tries/L3/2.json` |
+| D79 | 12-22 | agent | Try 3: shared-memory z-stencil tile. −1.12%; not kept. The z loads are contiguous and already cached | `tries/L3/3.json` |
+| D80 | 12-22 | kkolchin4 | Next: merge the 3D imaging kernels ("2") | Chat |
+| D81 | 12-22 | agent | Try 4: illumination, migration and Poynting ADCIGs merged into one pass (dcdp = 1). +0.47%; not kept (< 2%) | `tries/L3/4.json` |
+| D82 | 12-22 | agent | Move the finished attempts' scratch (`work/tries/L2`, `work/tries/L3/1-4`, 3.6 GB) to `/home/amd/enablement/rtm-diag/tries` (moved, not deleted) | The build gate's scan of `work/` passed 8 GB again |
+| D83 | 12-22 | kkolchin4 | Next: the PML split-field rewrite ("1") | Chat |
+| D84 | 12-22 | agent | Try 5: in the physical domain, P and Q advanced directly; the 12 split-field arrays only in the PML and at the source cell. Accuracy green (reordered sums within tolerance), −0.22%; not kept. Halving the traffic gained nothing, so the kernels aren't bandwidth-bound | `tries/L3/5.json` |
+| D85 | 12-22 | kkolchin4 | Rerun the gates, profile again, then try splitting y into chunks ("yes") | Chat |
+| D86 | 12-22 | agent | L3 profile `evidence/profiles/L3-1.json`, as the core required after three dropped tries: wall 48.1 s, own kernels 29.8 s, other CPU-side 17.6 s (largely the reference adapter's own comparisons, part of the bench's clock) | `core.profile run --level L3` |
+| D87 | 12-22 | agent | Try 6: y loop split into 4 chunks across `gridDim.z` (1024 blocks). −2.26%; not kept. It probably breaks the L2-cache reuse between consecutive planes | `tries/L3/6.json` |
+| D88 | 12-22 | kkolchin4 | **Close L3**; 14 of 20 attempts unused | Chat: "close L3" |
+| D89 | 12-22 12:31 | agent | **Milestone L3 closed** on gfx1100: **×1.053 against L2**, tag `level/L3` (commit ff7abf0). Cost: 6 tries (2 kept), 91 try minutes | `core.milestone close --level L3`; `evidence/milestones/L3.json` |
+| D90 | 12-22 | agent | `/home/amd/enablement/rtm-hip` checked against the core's series: patches 0001-0005 on the pin give git tree `4d0e4bf`, the same as rtm-hip HEAD | `git apply` of `patches/rtm/*` |
+
+### L3 attempts at a glance
+
+| Try | Change | Accuracy | Median gain | Kept |
+|---|---|---|---|---|
+| 1 | Register queue along y, 3D kernels | green | **+3.39%** | **yes** (0004) |
+| 2 | Shared-memory x-stencil tile, 3D kernels | green | **+2.43%** | **yes** (0005) |
+| 3 | Shared-memory z-stencil tile | green | −1.12% | no |
+| 4 | Merged 3D imaging kernels | green | +0.47% | no (< 2%) |
+| 5 | PML split fields only in the PML and at the source | green | −0.22% | no |
+| 6 | y loop in 4 chunks (1024 blocks) | green | −2.26% | no |
+
 ---
 
 ## Open points for the handoff
 
 - **No Instinct verification.** Every verdict comes from gfx1100, a development card, so each is a working claim. The scope's "done" needs verdict 0 reproduced on an Instinct card.
 - **`core.follow_core check` can't reach** github.dxc.com without credentials, so the work continued on the current core pin.
-- **The core counted 27 recorded actions from the person**, against a budget of about 12 for level full on a shared host. Most were re-freezes and GPU run windows.
+- **The core counted 31 recorded actions from the person**, against a budget of about 16 for level full on a shared host. Most were re-freezes and GPU run windows.
+- **The bench's baseline sample keeps catching our own previous gate.** The core voided the first bench repeat four times with "card busy before the run" (59-62 %) right after delivery_isolated, with no foreign process on the card. That's a core issue, to report. A plain rerun passed every time.
+- **The card is shared with another user's copy of this project** (`maxim`), whose runs stop a GPU series.
+- **Result:** L1 is the correct port; L2 ×1.001; L3 ×1.053 against L2. The kept code changes are `patches/rtm/0004`-`0005`, also committed in `/home/amd/enablement/rtm-hip`.
 - **The monitor is on the RX 7900 XTX** (DP-3), so desktop activity can void timing runs.

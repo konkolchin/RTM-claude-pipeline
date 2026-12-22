@@ -33,21 +33,21 @@
     "input_hash": "sha256:fd791831f6ec64818462bbec8e64e844a5b23466be0e8b6c46269f48951ea29a",
     "measurements": {
       "all": {
-        "max": 48.542608473449945,
-        "median": 48.46306865662336,
-        "min": 48.2527526980266,
+        "max": 48.599643618799746,
+        "median": 48.549088736996055,
+        "min": 48.46148030553013,
         "n": 5,
-        "spread": 0.28985577542334795,
-        "spread_rel": 0.005980962069840657
+        "spread": 0.13816331326961517,
+        "spread_rel": 0.0028458477154552652
       },
-      "first": 48.2527526980266,
+      "first": 48.46148030553013,
       "later": {
-        "max": 48.542608473449945,
-        "median": 48.47459668666124,
-        "min": 48.35368486959487,
+        "max": 48.599643618799746,
+        "median": 48.56364936707541,
+        "min": 48.510007188655436,
         "n": 4,
-        "spread": 0.18892360385507345,
-        "spread_rel": 0.0038973734031511717
+        "spread": 0.08963643014431,
+        "spread_rel": 0.001845751530466337
       },
       "measure": "later.median",
       "unit": "s"
@@ -63,70 +63,70 @@
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:edd5688da3a9da1f5f791bd9f2fa3aaeff9ac14a9b2ea151659fbf92df3021d3"
+          "telemetry_sha256": "sha256:91b79a3885790cba9b461e65f1d3ce2cc5b412ab26099cd51dd2e5a115ce4b47"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 1,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 48.2527526980266
+        "seconds": 48.46148030553013
       },
       {
         "device_work": {
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:94c626c4c9b4beb074502ac651fa055a51c7a58f54c63f4cc023bd5ea080399c"
+          "telemetry_sha256": "sha256:0172b92495397f43e12bb495f69e3c02e75f6d9c07967bd8e31a8e5918ad901c"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 2,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 48.46306865662336
+        "seconds": 48.510007188655436
       },
       {
         "device_work": {
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:bd967509f86105b1dc36efcf31d19bf1394a1f81d60425348a2238da5f798ef3"
+          "telemetry_sha256": "sha256:da7c1825b4a31d112129d78ca1d30f16579e3fddedd054e92b5e34a63617e3d6"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 3,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 48.542608473449945
+        "seconds": 48.57820999715477
       },
       {
         "device_work": {
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:166851eb7b6a4530363b2c04dee18086827f0aa67f8323a774272fbfbf4dc4a5"
+          "telemetry_sha256": "sha256:053ea359600c06c25a145be572d36a3c0e841589893de1a44cc6ce206e21eaf9"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 4,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 48.48612471669912
+        "seconds": 48.599643618799746
       },
       {
         "device_work": {
           "class": "none",
           "reasons": [],
           "status": "pass",
-          "telemetry_sha256": "sha256:c827dc0159b0705f1dc224edd0c675aa67832339c0daa774d0e144e81e3896b7"
+          "telemetry_sha256": "sha256:7a15a1b3551b047799086da0b66280a661e9c814157c436d7a10b39a38ca7e59"
         },
         "escaped": [],
         "other_holders": [],
         "repeat": 5,
         "result_ok": true,
         "returncode": 0,
-        "seconds": 48.35368486959487
+        "seconds": 48.549088736996055
       }
     ],
     "run": {
@@ -138,7 +138,7 @@
         "root": ".",
         "target": "gfx1100",
         "targets_dir": ".core/amd/targets",
-        "timeout": 3570.0
+        "timeout": null
       },
       "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
       "changed_since_freeze": [],
@@ -186,5 +186,5 @@
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "gfx1100",
-  "timestamp": "2026-12-22T11:01:10+00:00"
+  "timestamp": "2026-12-22T11:31:26+00:00"
 }
