@@ -1,0 +1,103 @@
+{
+  "accuracy": {
+    "verdict_exit": 5,
+    "worst": [
+      {
+        "deviation": 0.02385414378,
+        "kind": "abs",
+        "metric": "vti2d_RTM/adcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 0.02252183856,
+        "kind": "abs",
+        "metric": "vti2d_RTM/stkadcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 0.009159481038,
+        "kind": "abs",
+        "metric": "tti2d_acousticRTM/BP_adcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 0.008490106358,
+        "kind": "abs",
+        "metric": "vti3Drtm/waxian_adcigs.dat:maxerr",
+        "tolerance": 0.03
+      },
+      {
+        "deviation": 2.462541709e-05,
+        "kind": "abs",
+        "metric": "tti2d_elasticFD/thrust_shot_stable.dat:relerr_l2",
+        "tolerance": 0.0001
+      }
+    ]
+  },
+  "card_role": "development",
+  "changes": {
+    "bisected_out": [],
+    "dropped": [
+      {
+        "reason": "below-threshold: shared-memory tile for the z stencil of the 3D update_vel/update_stress: 16x(16+8) tile staged once per block",
+        "ref": "evidence/tries/L3/3.json"
+      },
+      {
+        "reason": "below-threshold: fuse the 3D RTM backward imaging kernels (illumination, migration, Poynting ADCIGs) into one pass for dcdp == 1",
+        "ref": "evidence/tries/L3/4.json"
+      },
+      {
+        "reason": "below-threshold: 3D update_stress: advance P and Q directly in the physical domain; the 12 PML split-field arrays only in the PML and at the source cell",
+        "ref": "evidence/tries/L3/5.json"
+      },
+      {
+        "reason": "below-threshold: split the y loop of the 3D update_vel/update_stress into 4 chunks across gridDim.z: 1024 blocks instead of 256",
+        "ref": "evidence/tries/L3/6.json"
+      }
+    ],
+    "kept": [
+      {
+        "reason": "register queue along y in the 3D update_vel/update_stress: 8 stencil planes kept in registers, one new load per plane instead of eight",
+        "ref": "patches/rtm/0004-register-queue-along-y-in-the-3d-update.patch"
+      },
+      {
+        "reason": "shared-memory tile for the x stencil of the 3D update_vel/update_stress: 16x(16+8) plane tile staged once per block",
+        "ref": "patches/rtm/0005-shared-memory-tile-for-the-x-stencil-of.patch"
+      }
+    ]
+  },
+  "closed_at": "2026-12-22T11:31:26Z",
+  "commit": "b2cc2db0104ad0501f9b003e003b6a27fce29107",
+  "forecast": {
+    "path": "evidence/forecasts/L3.json",
+    "sha256": "a171c8eca62ae4ed95819a55a7e7ab9ace0cf12c4864fd00f69ad8ae53fe6323"
+  },
+  "forecast_vs_result": {
+    "measured_speedup": 1.0534245945226046,
+    "point_guess": 1.2556762043613479,
+    "upper_bound": 1.5113524087226957
+  },
+  "level": "L3",
+  "profile": {
+    "path": "evidence/profiles/L3-2.json",
+    "sha256": "b98090faefd9ae4d30ab2157376f57317dee19f6df5ec53a9b54aae88d6d59af"
+  },
+  "reason": null,
+  "recipe_hash": "c16440fb2edd060a8cdd56207635dc3403097ca46f958e04b1096ebb995c50a6",
+  "runtime_sha256": null,
+  "schema_version": "milestone.v1",
+  "status": "closed",
+  "tag": "level/L3",
+  "target": "gfx1100",
+  "time": {
+    "bench": {
+      "path": "evidence/milestones/L3.bench.json",
+      "sha256": "bf587e1789bf2bcbd2e4f7af6a2375b2c7fdf0b692652b51f354f67ce0f63cc0"
+    },
+    "compare": {
+      "against": "L2",
+      "exit": 0,
+      "text": "A: target gfx1100 on gfx1100 (GPU-3b0e1119eaef27ea); later runs n=4 median 51.1581 s (min 51.1156, max 51.2338, spread 0.118227); first run 51.1301 s\nB: target gfx1100 on gfx1100 (GPU-3b0e1119eaef27ea); later runs n=4 median 48.5636 s (min 48.51, max 48.5996, spread 0.0896364); first run 48.4615 s\nratio of medians B/A = 0.949285; difference -2.59449 s; spreads A 0.118227 s, B 0.0896364 s\nB is faster than A: median 48.5636 s against 51.1581 s (B/A = 0.949285)\n"
+    }
+  }
+}
